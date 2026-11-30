@@ -6,6 +6,7 @@ import { HeaderSearch } from "@/components/header-search";
 
 const NAV: { to: string; label: string; search?: Record<string, string>; hash?: string }[] = [
   { to: "/kotelnaya", label: "Готовое решение" },
+  { to: "/kalkulyatory", label: "Инженерный калькулятор" },
   { to: "/o-proekte", label: "О проекте" },
   { to: "/modeli/", label: "Модели", search: {} },
   { to: "/strany/", label: "Страны", search: {} },

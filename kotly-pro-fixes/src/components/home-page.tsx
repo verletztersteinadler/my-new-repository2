@@ -4,7 +4,7 @@ import { ArrowRight, Calculator, Clock3, Headset, Settings2, ShieldCheck } from 
 import { ManufacturerCard } from "@/components/manufacturer-card";
 import { SolutionBuilder } from "@/components/solution-builder";
 import { manufacturers, regions, lines, type RegionId } from "@/data/manufacturers";
-import { foldSearch } from "@/data/model-catalog";
+import { foldSearch, countryCodesOf, countriesWithBrands } from "@/data/model-catalog";
 import { publishedCatalogs } from "@/data/series-index";
 
 const routeApi = getRouteApi("/");
@@ -52,29 +52,33 @@ export function HomePage() {
   const search = routeApi.useSearch();
   const navigate = useNavigate({ from: "/" });
   const region = regions.some((item) => item.id === search.region) ? (search.region as RegionId) : undefined;
+  const country = (search.country ?? "").trim().toLowerCase() || undefined;
+  const countryList = useMemo(() => countriesWithBrands().slice().sort((a, b) => a.name.localeCompare(b.name, "ru")), []);
   const line = lines.some((item) => item.id === search.line) ? search.line : undefined;
   const q = (search.q ?? "").trim();
 
   const rows = useMemo(() => {
     const found = manufacturers.filter((item) => {
       if (region && item.region !== region) return false;
+      if (country && !countryCodesOf(item).includes(country)) return false;
       if (line === "boiler" && item.line !== "boiler") return false;
       if (line && typeFilterIds.has(line) && !typesBySlug.get(item.slug)?.has(line)) return false;
       if (!q) return true;
       return foldSearch(`${item.title} ${item.name} ${item.place}`).includes(foldSearch(q));
     });
     return found.slice().sort((a, b) => Number(b.published) - Number(a.published) || a.title.localeCompare(b.title, "ru"));
-  }, [q, region, line]);
+  }, [q, region, country, line]);
 
   const [shown, setShown] = useState(PAGE_SIZE);
-  useEffect(() => setShown(PAGE_SIZE), [q, region, line]);
+  useEffect(() => setShown(PAGE_SIZE), [q, region, country, line]);
 
-  function patch(next: { q?: string; region?: string; line?: string }) {
+  function patch(next: { q?: string; region?: string; country?: string; line?: string }) {
     navigate({
       search: (prev) => {
         const merged = { ...prev, ...next };
         if (!merged.q) delete merged.q;
         if (!merged.region) delete merged.region;
+        if (!merged.country) delete merged.country;
         if (!merged.line) delete merged.line;
         return merged;
       },
@@ -191,25 +195,23 @@ export function HomePage() {
               );
             })}
           </div>
-          <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Регион">
-            {regions.map((item) => {
-              const active = (item.id === "all" && !region) || item.id === region;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={active}
-                  className={
-                    active
-                      ? "h-10 shrink-0 rounded-sm bg-accent px-4 text-sm font-semibold text-on-accent"
-                      : "h-10 shrink-0 rounded-sm bg-chip px-4 text-sm text-ink"
-                  }
-                  onClick={() => patch({ region: item.id === "all" ? undefined : item.id })}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-2">
+            <label htmlFor="factory-country" className="text-sm text-muted">
+              Страна производства
+            </label>
+            <select
+              id="factory-country"
+              value={country ?? "all"}
+              onChange={(event) => patch({ country: event.target.value === "all" ? undefined : event.target.value })}
+              className="h-10 rounded-sm border border-line bg-surface px-3 text-sm"
+            >
+              <option value="all">Все страны</option>
+              {countryList.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.name} · {item.count}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 

@@ -5,6 +5,7 @@ import { SITE_ORIGIN } from "@/data/catalog";
 export type HomeSearch = {
   q?: string;
   region?: string;
+  country?: string;
   line?: string;
 };
 
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/")({
     q: read(search.q),
     region: regions.has(String(search.region)) ? String(search.region) : undefined,
     line: lines.has(String(search.line)) ? String(search.line) : undefined,
+    country: read(search.country, 8)?.toLowerCase(),
   }),
   component: HomePage,
   head: () => ({
