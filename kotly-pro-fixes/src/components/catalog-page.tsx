@@ -230,6 +230,7 @@ import { pemCategories, pemDocuments, pemSeries } from "@/data/pem-energo";
 import { soyuzCategories, soyuzDocuments, soyuzSeries } from "@/data/geosoyuz";
 import { zkoCategories, zkoDocuments, zkoSeries } from "@/data/oaozko";
 import { fillBySlug } from "@/data/fill-rest";
+import { reestrNewBySlug } from "@/data/reestr-new";
 import { unigasCategories, unigasDocuments, unigasSeries } from "@/data/unigas";
 import { rileyCategories, rileyDocuments, rileySeries } from "@/data/riley";
 import { wansonCategories, wansonDocuments, wansonSeries } from "@/data/wanson";
@@ -648,6 +649,8 @@ function profileFor(slug: string) {
   if (slug === "lb-white") return pack("L.B. White", lbwhiteCategories, lbwhiteSeries, lbwhiteDocuments);
   if (slug === "engineered-air") return pack("Engineered Air", engineeredAirCategories, engineeredAirSeries, engineeredAirDocuments);
   if (slug === "zzbo") return pack("ЗЗБО / TEPLO", zzboCategories, zzboSeries, zzboDocuments);
+  const generated = reestrNewBySlug.get(slug);
+  if (generated) return pack(generated.title, generated.categories, generated.series, generated.documents);
   const filled = fillBySlug(slug);
   if (filled) return pack(filled.title, filled.categories, filled.series, filled.documents);
   return emptyProfile(slug);
