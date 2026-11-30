@@ -2,8 +2,9 @@ import type { Category, Series } from "@/data/catalog";
 
 /**
  * Массовое добавление из единого реестра KOTLY.PRO (26.11.2026): жёлтые строки,
- * которых не было на сайте. Данные уровня серий/диапазонов по реестру; типоразмеры —
- * в sizesNote (паспорта производителей). Источник: KOTLY_PRO_EDINY_REESTR_26-11-2026.xlsx.
+ * которых не было на сайте. Серии и диапазоны — из реестра; типоразмеры (sizes)
+ * распарсены из колонки M там, где она даёт явные ряды (12/24/30 кВт, 8/10/12/16/20).
+ * Источник: KOTLY_PRO_EDINY_REESTR_26-11-2026.xlsx.
  */
 
 export type ReestrNewEntry = {
@@ -23,7 +24,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "navien-deluxe", name: "DELUXE", categoryId: "water", kind: "Газовые",
       image: "/catalog/firetube.jpg", summary: "Navien: DELUXE EXPERT 10–24 кВт; каскад до 3 МВт — не мощность одного котла",
-      powerMinKw: "10", powerMaxKw: "24",
+      powerMinKw: 10, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые", extra: "Явно запрошен; исключение из прежнего ограничения Азии.",
@@ -32,7 +33,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "navien-heatluxe", name: "HEATLUXE", categoryId: "water", kind: "Газовые",
       image: "/catalog/firetube.jpg", summary: "Navien: DELUXE EXPERT 10–24 кВт; каскад до 3 МВт — не мощность одного котла",
-      powerMinKw: "10", powerMaxKw: "24",
+      powerMinKw: 10, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые", extra: "Явно запрошен; исключение из прежнего ограничения Азии.",
@@ -41,7 +42,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "navien-ncb", name: "NCB", categoryId: "water", kind: "Газовые",
       image: "/catalog/firetube.jpg", summary: "Navien: DELUXE EXPERT 10–24 кВт; каскад до 3 МВт — не мощность одного котла",
-      powerMinKw: "10", powerMaxKw: "24",
+      powerMinKw: 10, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые", extra: "Явно запрошен; исключение из прежнего ограничения Азии.",
@@ -50,7 +51,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "navien-eqb", name: "EQB", categoryId: "water", kind: "Газовые",
       image: "/catalog/firetube.jpg", summary: "Navien: DELUXE EXPERT 10–24 кВт; каскад до 3 МВт — не мощность одного котла",
-      powerMinKw: "10", powerMaxKw: "24",
+      powerMinKw: 10, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые", extra: "Явно запрошен; исключение из прежнего ограничения Азии.",
@@ -59,7 +60,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "navien-lfa", name: "LFA", categoryId: "water", kind: "Газовые",
       image: "/catalog/firetube.jpg", summary: "Navien: DELUXE EXPERT 10–24 кВт; каскад до 3 МВт — не мощность одного котла",
-      powerMinKw: "10", powerMaxKw: "24",
+      powerMinKw: 10, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые", extra: "Явно запрошен; исключение из прежнего ограничения Азии.",
@@ -79,7 +80,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "heavy", "solid"], feature: "Водогрейные", extra: "Не объединять с Алтайским котельным заводом akz22.ru (baseline55) только по сокращению АКЗ. Полное юрлицо из первичного источника в этой проверке не извлечено.",
-      sizes: [], sizesNote: "Алтайский котельный завод Энергосервис: Подтверждённые свежие примеры КВр0,4/0,47/0,63 МВт; не общий диапазон завода.", aliases: ["алтайский котельный завод энер", "акз энергосервис", "энергосервис"],
+      sizes: [
+      { id: "altayskiy-kotelnyy-zavod-energoservis-kvr-s0", name: "КВр 400", powerKw: 400, steamKgH: null },
+      { id: "altayskiy-kotelnyy-zavod-energoservis-kvr-s1", name: "КВр 470", powerKw: 470, steamKgH: null },
+      { id: "altayskiy-kotelnyy-zavod-energoservis-kvr-s2", name: "КВр 630", powerKw: 630, steamKgH: null },
+    ], sizesNote: "Алтайский котельный завод Энергосервис: Подтверждённые свежие примеры КВр0,4/0,47/0,63 МВт; не общий диапазон завода.", aliases: ["алтайский котельный завод энер", "акз энергосервис", "энергосервис"],
     },
     {
       id: "altayskiy-kotelnyy-zavod-energoservis-kvm", name: "КВм", categoryId: "water", kind: "Водогрейные",
@@ -154,7 +159,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "apeks-keber", name: "КЕБЕР", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Апекс / Кебер / ANGARA-LUX: Кебер: 8–31,5 кВт; Апекс: 8–20 кВт; ANGARA-LUX: 11,6–35 кВт — линейки, перечисленные изготовителем.",
-      powerMinKw: "8", powerMaxKw: "35",
+      powerMinKw: 8, powerMaxKw: 31.5,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Ангара сохранена как название из ГИГО; актуальность этого краткого написания как отдельной серии не установлена.; Указанный в followup_gigo.json официальный сертификат КЕБЕР действительно называет ООО «АПЕКС» с ИНН 6154108069 / ОГ",
@@ -163,7 +168,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "apeks-apeks", name: "АПЕКС", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Апекс / Кебер / ANGARA-LUX: Кебер: 8–31,5 кВт; Апекс: 8–20 кВт; ANGARA-LUX: 11,6–35 кВт — линейки, перечисленные изготовителем.",
-      powerMinKw: "8", powerMaxKw: "35",
+      powerMinKw: 8, powerMaxKw: 31.5,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Ангара сохранена как название из ГИГО; актуальность этого краткого написания как отдельной серии не установлена.; Указанный в followup_gigo.json официальный сертификат КЕБЕР действительно называет ООО «АПЕКС» с ИНН 6154108069 / ОГ",
@@ -172,7 +177,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "apeks-angara-lux", name: "ANGARA-LUX", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Апекс / Кебер / ANGARA-LUX: Кебер: 8–31,5 кВт; Апекс: 8–20 кВт; ANGARA-LUX: 11,6–35 кВт — линейки, перечисленные изготовителем.",
-      powerMinKw: "8", powerMaxKw: "35",
+      powerMinKw: 8, powerMaxKw: 31.5,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Ангара сохранена как название из ГИГО; актуальность этого краткого написания как отдельной серии не установлена.; Указанный в followup_gigo.json официальный сертификат КЕБЕР действительно называет ООО «АПЕКС» с ИНН 6154108069 / ОГ",
@@ -188,7 +193,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "atb-prom-hitter-hitter-g", name: "HiTTER G", categoryId: "air", kind: "Газовые, дизельные и электрические технологические теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "HiTTER / АТБ Пром: G/D: для печей 100–350 кВт, выше — несколько модулей; E: для печей до 400 кВт; воздух 80–220 °C, отдельные решения 250–320 °C",
-      powerMinKw: "100", powerMaxKw: "350",
+      powerMinKw: 100, powerMaxKw: 350,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 220, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые, дизельные и электрические технологические теплогенераторы", extra: "Мощность указана для оснащаемых печей согласно сайту; не превращать 400 кВт в единую паспортную мощность каждой модели E.",
@@ -197,7 +202,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "atb-prom-hitter-hitter-d", name: "HiTTER D", categoryId: "air", kind: "Газовые, дизельные и электрические технологические теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "HiTTER / АТБ Пром: G/D: для печей 100–350 кВт, выше — несколько модулей; E: для печей до 400 кВт; воздух 80–220 °C, отдельные решения 250–320 °C",
-      powerMinKw: "100", powerMaxKw: "350",
+      powerMinKw: 100, powerMaxKw: 350,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 220, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые, дизельные и электрические технологические теплогенераторы", extra: "Мощность указана для оснащаемых печей согласно сайту; не превращать 400 кВт в единую паспортную мощность каждой модели E.",
@@ -206,7 +211,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "atb-prom-hitter-hitter-e", name: "HiTTER E", categoryId: "air", kind: "Газовые, дизельные и электрические технологические теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "HiTTER / АТБ Пром: G/D: для печей 100–350 кВт, выше — несколько модулей; E: для печей до 400 кВт; воздух 80–220 °C, отдельные решения 250–320 °C",
-      powerMinKw: "100", powerMaxKw: "350",
+      powerMinKw: 100, powerMaxKw: 350,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 220, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые, дизельные и электрические технологические теплогенераторы", extra: "Мощность указана для оснащаемых печей согласно сайту; не превращать 400 кВт в единую паспортную мощность каждой модели E.",
@@ -215,7 +220,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "atb-prom-hitter-hitter-ir", name: "HiTTER IR", categoryId: "air", kind: "Газовые, дизельные и электрические технологические теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "HiTTER / АТБ Пром: G/D: для печей 100–350 кВт, выше — несколько модулей; E: для печей до 400 кВт; воздух 80–220 °C, отдельные решения 250–320 °C",
-      powerMinKw: "100", powerMaxKw: "350",
+      powerMinKw: 100, powerMaxKw: 350,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 220, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые, дизельные и электрические технологические теплогенераторы", extra: "Мощность указана для оснащаемых печей согласно сайту; не превращать 400 кВт в единую паспортную мощность каждой модели E.",
@@ -224,7 +229,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "atb-prom-hitter-d250", name: "D250", categoryId: "air", kind: "Газовые, дизельные и электрические технологические теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "HiTTER / АТБ Пром: G/D: для печей 100–350 кВт, выше — несколько модулей; E: для печей до 400 кВт; воздух 80–220 °C, отдельные решения 250–320 °C",
-      powerMinKw: "100", powerMaxKw: "350",
+      powerMinKw: 100, powerMaxKw: 350,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 220, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые, дизельные и электрические технологические теплогенераторы", extra: "Мощность указана для оснащаемых печей согласно сайту; не превращать 400 кВт в единую паспортную мощность каждой модели E.",
@@ -233,7 +238,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "atb-prom-hitter-e43", name: "E43", categoryId: "air", kind: "Газовые, дизельные и электрические технологические теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "HiTTER / АТБ Пром: G/D: для печей 100–350 кВт, выше — несколько модулей; E: для печей до 400 кВт; воздух 80–220 °C, отдельные решения 250–320 °C",
-      powerMinKw: "100", powerMaxKw: "350",
+      powerMinKw: 100, powerMaxKw: 350,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 220, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые, дизельные и электрические технологические теплогенераторы", extra: "Мощность указана для оснащаемых печей согласно сайту; не превращать 400 кВт в единую паспортную мощность каждой модели E.",
@@ -396,65 +401,95 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "varm-auros-lite", name: "AUROS Lite", categoryId: "block", kind: "Водогрейные газовые",
       image: "/catalog/skid.jpg", summary: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.",
-      powerMinKw: "12", powerMaxKw: "120",
+      powerMinKw: 12, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные газовые", extra: "Санкт-Петербург. ГИГО содержит старую краткую запись Warm; линейки расширены по текущему сайту.; Проверенный официальный сайт прямо заявляет производство отопительного оборудования, а не только продажу. Противоречия привязке ООО «ВАРМ» при",
-      sizes: [], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
+      sizes: [
+      { id: "varm-auros-lite-s0", name: "AUROS Lite 12", powerKw: 12, steamKgH: null },
+      { id: "varm-auros-lite-s1", name: "AUROS Lite 24", powerKw: 24, steamKgH: null },
+      { id: "varm-auros-lite-s2", name: "AUROS Lite 30", powerKw: 30, steamKgH: null },
+    ], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
     },
     {
       id: "varm-auros", name: "AUROS", categoryId: "block", kind: "Водогрейные газовые",
       image: "/catalog/skid.jpg", summary: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.",
-      powerMinKw: "12", powerMaxKw: "120",
+      powerMinKw: 12, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные газовые", extra: "Санкт-Петербург. ГИГО содержит старую краткую запись Warm; линейки расширены по текущему сайту.; Проверенный официальный сайт прямо заявляет производство отопительного оборудования, а не только продажу. Противоречия привязке ООО «ВАРМ» при",
-      sizes: [], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
+      sizes: [
+      { id: "varm-auros-s0", name: "AUROS 12", powerKw: 12, steamKgH: null },
+      { id: "varm-auros-s1", name: "AUROS 24", powerKw: 24, steamKgH: null },
+      { id: "varm-auros-s2", name: "AUROS 30", powerKw: 30, steamKgH: null },
+    ], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
     },
     {
       id: "varm-auros-pro", name: "AUROS PRO", categoryId: "block", kind: "Водогрейные газовые",
       image: "/catalog/skid.jpg", summary: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.",
-      powerMinKw: "12", powerMaxKw: "120",
+      powerMinKw: 12, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные газовые", extra: "Санкт-Петербург. ГИГО содержит старую краткую запись Warm; линейки расширены по текущему сайту.; Проверенный официальный сайт прямо заявляет производство отопительного оборудования, а не только продажу. Противоречия привязке ООО «ВАРМ» при",
-      sizes: [], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
+      sizes: [
+      { id: "varm-auros-pro-s0", name: "AUROS PRO 12", powerKw: 12, steamKgH: null },
+      { id: "varm-auros-pro-s1", name: "AUROS PRO 24", powerKw: 24, steamKgH: null },
+      { id: "varm-auros-pro-s2", name: "AUROS PRO 30", powerKw: 30, steamKgH: null },
+    ], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
     },
     {
       id: "varm-premix", name: "PREMIX", categoryId: "block", kind: "Водогрейные газовые",
       image: "/catalog/skid.jpg", summary: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.",
-      powerMinKw: "12", powerMaxKw: "120",
+      powerMinKw: 12, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные газовые", extra: "Санкт-Петербург. ГИГО содержит старую краткую запись Warm; линейки расширены по текущему сайту.; Проверенный официальный сайт прямо заявляет производство отопительного оборудования, а не только продажу. Противоречия привязке ООО «ВАРМ» при",
-      sizes: [], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
+      sizes: [
+      { id: "varm-premix-s0", name: "PREMIX 26", powerKw: 26, steamKgH: null },
+      { id: "varm-premix-s1", name: "PREMIX 35", powerKw: 35, steamKgH: null },
+      { id: "varm-premix-s2", name: "PREMIX 49", powerKw: 49, steamKgH: null },
+      { id: "varm-premix-s3", name: "PREMIX 60", powerKw: 60, steamKgH: null },
+    ], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
     },
     {
       id: "varm-auros-exo", name: "AUROS EXO", categoryId: "block", kind: "Водогрейные газовые",
       image: "/catalog/skid.jpg", summary: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.",
-      powerMinKw: "12", powerMaxKw: "120",
+      powerMinKw: 12, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные газовые", extra: "Санкт-Петербург. ГИГО содержит старую краткую запись Warm; линейки расширены по текущему сайту.; Проверенный официальный сайт прямо заявляет производство отопительного оборудования, а не только продажу. Противоречия привязке ООО «ВАРМ» при",
-      sizes: [], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
+      sizes: [
+      { id: "varm-auros-exo-s0", name: "AUROS EXO 12", powerKw: 12, steamKgH: null },
+      { id: "varm-auros-exo-s1", name: "AUROS EXO 24", powerKw: 24, steamKgH: null },
+      { id: "varm-auros-exo-s2", name: "AUROS EXO 30", powerKw: 30, steamKgH: null },
+    ], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
     },
     {
       id: "varm-auros-exo-pro", name: "AUROS EXO PRO", categoryId: "block", kind: "Водогрейные газовые",
       image: "/catalog/skid.jpg", summary: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.",
-      powerMinKw: "12", powerMaxKw: "120",
+      powerMinKw: 12, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные газовые", extra: "Санкт-Петербург. ГИГО содержит старую краткую запись Warm; линейки расширены по текущему сайту.; Проверенный официальный сайт прямо заявляет производство отопительного оборудования, а не только продажу. Противоречия привязке ООО «ВАРМ» при",
-      sizes: [], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
+      sizes: [
+      { id: "varm-auros-exo-pro-s0", name: "AUROS EXO PRO 12", powerKw: 12, steamKgH: null },
+      { id: "varm-auros-exo-pro-s1", name: "AUROS EXO PRO 24", powerKw: 24, steamKgH: null },
+      { id: "varm-auros-exo-pro-s2", name: "AUROS EXO PRO 30", powerKw: 30, steamKgH: null },
+    ], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
     },
     {
       id: "varm-premix-exo", name: "PREMIX EXO", categoryId: "block", kind: "Водогрейные газовые",
       image: "/catalog/skid.jpg", summary: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.",
-      powerMinKw: "12", powerMaxKw: "120",
+      powerMinKw: 12, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные газовые", extra: "Санкт-Петербург. ГИГО содержит старую краткую запись Warm; линейки расширены по текущему сайту.; Проверенный официальный сайт прямо заявляет производство отопительного оборудования, а не только продажу. Противоречия привязке ООО «ВАРМ» при",
-      sizes: [], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
+      sizes: [
+      { id: "varm-premix-exo-s0", name: "PREMIX EXO 26", powerKw: 26, steamKgH: null },
+      { id: "varm-premix-exo-s1", name: "PREMIX EXO 35", powerKw: 35, steamKgH: null },
+      { id: "varm-premix-exo-s2", name: "PREMIX EXO 49", powerKw: 49, steamKgH: null },
+      { id: "varm-premix-exo-s3", name: "PREMIX EXO 60", powerKw: 60, steamKgH: null },
+    ], sizesNote: "WARM: AUROS: 12/24/30 кВт по исполнению; PREMIX: 26/35/49/60 кВт; EXO: 12–60 кВт. Каскад 48–120 кВт — установка из нескольких котлов.", aliases: ["warm", "варм", "варм", "auros", "аурос", "premix"],
     },
     ],
   },
@@ -466,7 +501,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gazinterm-iznair", name: "Изнаир", categoryId: "water", kind: "Водогрейные отопительные",
       image: "/catalog/firetube.jpg", summary: "Газинтерм: Изнаир и Изнаир-А 25–100 кВт; Изнаир-ПРО 100–200 кВт; МарК 10–20 кВт. Изнаир-Ч: каталог 30–80 кВт, баннер 25–70 — требуется паспорт конкретной модели.",
-      powerMinKw: "10", powerMaxKw: "200",
+      powerMinKw: 25, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные отопительные", extra: "Юридическое лицо дополнительно подтверждено контактной страницей: ИНН1215232525. Слово ТД здесь не повод исключать: изготовитель прямо указан в заводском паспорте. Не создавать отдельные карточки Изнаир и МарК.",
@@ -475,7 +510,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gazinterm-iznair-a", name: "Изнаир-А", categoryId: "water", kind: "Водогрейные отопительные",
       image: "/catalog/firetube.jpg", summary: "Газинтерм: Изнаир и Изнаир-А 25–100 кВт; Изнаир-ПРО 100–200 кВт; МарК 10–20 кВт. Изнаир-Ч: каталог 30–80 кВт, баннер 25–70 — требуется паспорт конкретной модели.",
-      powerMinKw: "10", powerMaxKw: "200",
+      powerMinKw: 25, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные отопительные", extra: "Юридическое лицо дополнительно подтверждено контактной страницей: ИНН1215232525. Слово ТД здесь не повод исключать: изготовитель прямо указан в заводском паспорте. Не создавать отдельные карточки Изнаир и МарК.",
@@ -484,7 +519,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gazinterm-iznair-pro", name: "Изнаир-ПРО", categoryId: "water", kind: "Водогрейные отопительные",
       image: "/catalog/firetube.jpg", summary: "Газинтерм: Изнаир и Изнаир-А 25–100 кВт; Изнаир-ПРО 100–200 кВт; МарК 10–20 кВт. Изнаир-Ч: каталог 30–80 кВт, баннер 25–70 — требуется паспорт конкретной модели.",
-      powerMinKw: "10", powerMaxKw: "200",
+      powerMinKw: 100, powerMaxKw: 200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные отопительные", extra: "Юридическое лицо дополнительно подтверждено контактной страницей: ИНН1215232525. Слово ТД здесь не повод исключать: изготовитель прямо указан в заводском паспорте. Не создавать отдельные карточки Изнаир и МарК.",
@@ -493,7 +528,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gazinterm-iznair-ch", name: "Изнаир-Ч", categoryId: "water", kind: "Водогрейные отопительные",
       image: "/catalog/firetube.jpg", summary: "Газинтерм: Изнаир и Изнаир-А 25–100 кВт; Изнаир-ПРО 100–200 кВт; МарК 10–20 кВт. Изнаир-Ч: каталог 30–80 кВт, баннер 25–70 — требуется паспорт конкретной модели.",
-      powerMinKw: "10", powerMaxKw: "200",
+      powerMinKw: 25, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные отопительные", extra: "Юридическое лицо дополнительно подтверждено контактной страницей: ИНН1215232525. Слово ТД здесь не повод исключать: изготовитель прямо указан в заводском паспорте. Не создавать отдельные карточки Изнаир и МарК.",
@@ -502,7 +537,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gazinterm-mark", name: "МарК", categoryId: "water", kind: "Водогрейные отопительные",
       image: "/catalog/firetube.jpg", summary: "Газинтерм: Изнаир и Изнаир-А 25–100 кВт; Изнаир-ПРО 100–200 кВт; МарК 10–20 кВт. Изнаир-Ч: каталог 30–80 кВт, баннер 25–70 — требуется паспорт конкретной модели.",
-      powerMinKw: "10", powerMaxKw: "200",
+      powerMinKw: 10, powerMaxKw: 20,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные отопительные", extra: "Юридическое лицо дополнительно подтверждено контактной страницей: ИНН1215232525. Слово ТД здесь не повод исключать: изготовитель прямо указан в заводском паспорте. Не создавать отдельные карточки Изнаир и МарК.",
@@ -518,7 +553,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-gefest", name: "Гефест", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 7, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -527,7 +562,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-kotly-s-otkrytoy-i-zakrytoy-kameroy", name: "котлы с открытой и закрытой камерой", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 7, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -536,7 +571,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-naruzhnye-ispolneniya", name: "наружные исполнения", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 7, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -545,7 +580,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-gefest", name: "ГЕФЕСТ", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 7, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -554,7 +589,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-gefest-m", name: "ГЕФЕСТ-М", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 7, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -563,7 +598,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-gefest-naruzhnogo-razmescheniya", name: "ГЕФЕСТ наружного размещения", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 7, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -572,7 +607,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-mikterm", name: "МИКТЕРМ", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 7, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -581,7 +616,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-dakor", name: "DAKOR", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 7, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -590,7 +625,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-ataka", name: "АТАКА", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 7, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -599,7 +634,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-brizstal-koreastar-koreastar-s-otkrytoy", name: "БРИЗСТАЛЬ\nKoreaStar: КореаСтар с открытой камерой сгорания\nAlpenhoff: Gerkules", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 50, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -608,7 +643,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gefest-vpr-gerda", name: "Gerda", categoryId: "block", kind: "Газовые напольные",
       image: "/catalog/skid.jpg", summary: "Гефест ВПР: На официальном сайте производственная гамма 7–100 кВт; Диапазоны сверять по семейству; не переносить пределы одной марки на остальные.\nKoreaStar: Семейства с маркировкой 7,5–40 и 50–100 кВт; номинал модели 7,5 по таблице 8 кВт\nAlpenhoff: Диапазон в этой проверке не св",
-      powerMinKw: "7", powerMaxKw: "100",
+      powerMinKw: 7, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые напольные", extra: "Связь KoreaStar/Alpenhoff относится только к напольным сериям, проверенным на сайте Гефест ВПР. Не переносить изготовителя на все модели этих мировых марок.; Производитель в Таганроге. На той же площадке заявлены напольные KoreaStar и Alpen",
@@ -628,7 +663,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Найден переходом из карточки «Теплорус» Димитровград. Текущий сайт указывает Нижний Новгород и другое юрлицо. НЕ объединять с Теплорус/Добрыня (tp-rus.ru) и НЕ переносить эту ссылку на старую карточку автоматически.",
-      sizes: [], sizesNote: "Гидротерм: Примеры на странице: Якутия12,5/16/20/80 кВт; Алтай11,6/17,4/29 кВт. Это примеры, не полный диапазон.", aliases: ["гидротерм", "hydrotherm", "гидротерм", "алтай", "якутия"],
+      sizes: [
+      { id: "gidroterm-gidroterm-altay-s0", name: "ГИДРОТЕРМ Алтай 12.5", powerKw: 12.5, steamKgH: null },
+      { id: "gidroterm-gidroterm-altay-s1", name: "ГИДРОТЕРМ Алтай 16", powerKw: 16, steamKgH: null },
+      { id: "gidroterm-gidroterm-altay-s2", name: "ГИДРОТЕРМ Алтай 20", powerKw: 20, steamKgH: null },
+      { id: "gidroterm-gidroterm-altay-s3", name: "ГИДРОТЕРМ Алтай 80", powerKw: 80, steamKgH: null },
+    ], sizesNote: "Гидротерм: Примеры на странице: Якутия12,5/16/20/80 кВт; Алтай11,6/17,4/29 кВт. Это примеры, не полный диапазон.", aliases: ["гидротерм", "hydrotherm", "гидротерм", "алтай", "якутия"],
     },
     {
       id: "gidroterm-gidroterm-yakutiya", name: "ГИДРОТЕРМ Якутия", categoryId: "water", kind: "Водогрейные",
@@ -637,7 +677,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Найден переходом из карточки «Теплорус» Димитровград. Текущий сайт указывает Нижний Новгород и другое юрлицо. НЕ объединять с Теплорус/Добрыня (tp-rus.ru) и НЕ переносить эту ссылку на старую карточку автоматически.",
-      sizes: [], sizesNote: "Гидротерм: Примеры на странице: Якутия12,5/16/20/80 кВт; Алтай11,6/17,4/29 кВт. Это примеры, не полный диапазон.", aliases: ["гидротерм", "hydrotherm", "гидротерм", "алтай", "якутия"],
+      sizes: [
+      { id: "gidroterm-gidroterm-yakutiya-s0", name: "ГИДРОТЕРМ Якутия 12.5", powerKw: 12.5, steamKgH: null },
+      { id: "gidroterm-gidroterm-yakutiya-s1", name: "ГИДРОТЕРМ Якутия 16", powerKw: 16, steamKgH: null },
+      { id: "gidroterm-gidroterm-yakutiya-s2", name: "ГИДРОТЕРМ Якутия 20", powerKw: 20, steamKgH: null },
+      { id: "gidroterm-gidroterm-yakutiya-s3", name: "ГИДРОТЕРМ Якутия 80", powerKw: 80, steamKgH: null },
+    ], sizesNote: "Гидротерм: Примеры на странице: Якутия12,5/16/20/80 кВт; Алтай11,6/17,4/29 кВт. Это примеры, не полный диапазон.", aliases: ["гидротерм", "hydrotherm", "гидротерм", "алтай", "якутия"],
     },
     ],
   },
@@ -942,7 +987,10 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные", extra: "Верхние границы отдельных серий расходятся между блоками сайта; поэтому сводный максимальный диапазон не утверждается.",
-      sizes: [], sizesNote: "ЗЭО ЭнергоСталь: КВр — от0,15 МВт; верхнюю границу сверить по исполнению: разные блоки сайта показывают2,5/3,0 МВт. Мощности МКУ до30/50 МВт не приравнены к мощности одного котла.", aliases: ["зэо энергосталь", "энергосталь", "завод энергетического оборудов"],
+      sizes: [
+      { id: "zeo-energostal-kvr-s0", name: "КВр 2500", powerKw: 2500, steamKgH: null },
+      { id: "zeo-energostal-kvr-s1", name: "КВр 3000", powerKw: 3000, steamKgH: null },
+    ], sizesNote: "ЗЭО ЭнергоСталь: КВр — от0,15 МВт; верхнюю границу сверить по исполнению: разные блоки сайта показывают2,5/3,0 МВт. Мощности МКУ до30/50 МВт не приравнены к мощности одного котла.", aliases: ["зэо энергосталь", "энергосталь", "завод энергетического оборудов"],
     },
     {
       id: "zeo-energostal-kvm", name: "КВм", categoryId: "water", kind: "Водогрейные",
@@ -951,7 +999,10 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные", extra: "Верхние границы отдельных серий расходятся между блоками сайта; поэтому сводный максимальный диапазон не утверждается.",
-      sizes: [], sizesNote: "ЗЭО ЭнергоСталь: КВр — от0,15 МВт; верхнюю границу сверить по исполнению: разные блоки сайта показывают2,5/3,0 МВт. Мощности МКУ до30/50 МВт не приравнены к мощности одного котла.", aliases: ["зэо энергосталь", "энергосталь", "завод энергетического оборудов"],
+      sizes: [
+      { id: "zeo-energostal-kvm-s0", name: "КВм 2500", powerKw: 2500, steamKgH: null },
+      { id: "zeo-energostal-kvm-s1", name: "КВм 3000", powerKw: 3000, steamKgH: null },
+    ], sizesNote: "ЗЭО ЭнергоСталь: КВр — от0,15 МВт; верхнюю границу сверить по исполнению: разные блоки сайта показывают2,5/3,0 МВт. Мощности МКУ до30/50 МВт не приравнены к мощности одного котла.", aliases: ["зэо энергосталь", "энергосталь", "завод энергетического оборудов"],
     },
     {
       id: "zeo-energostal-beznakipnye-ispolneniya", name: "безнакипные исполнения", categoryId: "water", kind: "Водогрейные",
@@ -960,7 +1011,10 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные", extra: "Верхние границы отдельных серий расходятся между блоками сайта; поэтому сводный максимальный диапазон не утверждается.",
-      sizes: [], sizesNote: "ЗЭО ЭнергоСталь: КВр — от0,15 МВт; верхнюю границу сверить по исполнению: разные блоки сайта показывают2,5/3,0 МВт. Мощности МКУ до30/50 МВт не приравнены к мощности одного котла.", aliases: ["зэо энергосталь", "энергосталь", "завод энергетического оборудов"],
+      sizes: [
+      { id: "zeo-energostal-beznakipnye-ispolneniya-s0", name: "безнакипные исполнения 2500", powerKw: 2500, steamKgH: null },
+      { id: "zeo-energostal-beznakipnye-ispolneniya-s1", name: "безнакипные исполнения 3000", powerKw: 3000, steamKgH: null },
+    ], sizesNote: "ЗЭО ЭнергоСталь: КВр — от0,15 МВт; верхнюю границу сверить по исполнению: разные блоки сайта показывают2,5/3,0 МВт. Мощности МКУ до30/50 МВт не приравнены к мощности одного котла.", aliases: ["зэо энергосталь", "энергосталь", "завод энергетического оборудов"],
     },
     ],
   },
@@ -1092,7 +1146,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-vektor-vodogreynye-ugolnye", name: "Водогрейные угольные", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Вектор: Уголь/древесные отходы0,1–3,5 МВт; газ/дизель/мазут0,2–7,56 МВт по заводской странице.",
-      powerMinKw: "100", powerMaxKw: "7560",
+      powerMinKw: 100, powerMaxKw: 7560,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel", "heavy", "solid"], feature: "Водогрейные", extra: "Полное наименование юрлица в первичном тексте не найдено; ООО «Вектор» из портала не использовано как независимое первичное подтверждение. Не сливать с другими заводами «Вектор».",
@@ -1101,7 +1155,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-vektor-na-drevesnyh-othodah", name: "на древесных отходах", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Вектор: Уголь/древесные отходы0,1–3,5 МВт; газ/дизель/мазут0,2–7,56 МВт по заводской странице.",
-      powerMinKw: "100", powerMaxKw: "7560",
+      powerMinKw: 100, powerMaxKw: 7560,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel", "heavy", "solid"], feature: "Водогрейные", extra: "Полное наименование юрлица в первичном тексте не найдено; ООО «Вектор» из портала не использовано как независимое первичное подтверждение. Не сливать с другими заводами «Вектор».",
@@ -1110,7 +1164,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-vektor-gazozhidkotoplivnye", name: "газожидкотопливные", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Вектор: Уголь/древесные отходы0,1–3,5 МВт; газ/дизель/мазут0,2–7,56 МВт по заводской странице.",
-      powerMinKw: "100", powerMaxKw: "7560",
+      powerMinKw: 100, powerMaxKw: 7560,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel", "heavy", "solid"], feature: "Водогрейные", extra: "Полное наименование юрлица в первичном тексте не найдено; ООО «Вектор» из портала не использовано как независимое первичное подтверждение. Не сливать с другими заводами «Вектор».",
@@ -1126,8 +1180,8 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-tehmashinzhiniring-kvr", name: "КВр", categoryId: "water", kind: "Паровые",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.",
-      powerMinKw: "100", powerMaxKw: "12000",
-      steamMinKgH: "300", steamMaxKgH: "30000",
+      powerMinKw: 120, powerMaxKw: 4000,
+      steamMinKgH: 300, steamMaxKgH: 30000,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Паровые", extra: "Юрлицо из первичного текста не извлечено, контакты web reader вернул500; не объединять с компаниями сходного названия.",
       sizes: [], sizesNote: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.", aliases: ["котельный завод техмашинжинири", "техмашинжиниринг — барнаул", "кз техмашинжиниринг"],
@@ -1135,8 +1189,8 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-tehmashinzhiniring-kvm", name: "КВм", categoryId: "water", kind: "Паровые",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.",
-      powerMinKw: "100", powerMaxKw: "12000",
-      steamMinKgH: "300", steamMaxKgH: "30000",
+      powerMinKw: 120, powerMaxKw: 4000,
+      steamMinKgH: 300, steamMaxKgH: 30000,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Паровые", extra: "Юрлицо из первичного текста не извлечено, контакты web reader вернул500; не объединять с компаниями сходного названия.",
       sizes: [], sizesNote: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.", aliases: ["котельный завод техмашинжинири", "техмашинжиниринг — барнаул", "кз техмашинжиниринг"],
@@ -1144,8 +1198,8 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-tehmashinzhiniring-kvts", name: "КВТС", categoryId: "water", kind: "Паровые",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.",
-      powerMinKw: "100", powerMaxKw: "12000",
-      steamMinKgH: "300", steamMaxKgH: "30000",
+      powerMinKw: 100, powerMaxKw: 180000,
+      steamMinKgH: 300, steamMaxKgH: 30000,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Паровые", extra: "Юрлицо из первичного текста не извлечено, контакты web reader вернул500; не объединять с компаниями сходного названия.",
       sizes: [], sizesNote: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.", aliases: ["котельный завод техмашинжинири", "техмашинжиниринг — барнаул", "кз техмашинжиниринг"],
@@ -1153,8 +1207,8 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-tehmashinzhiniring-kvgm", name: "КВГМ", categoryId: "water", kind: "Паровые",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.",
-      powerMinKw: "100", powerMaxKw: "12000",
-      steamMinKgH: "300", steamMaxKgH: "30000",
+      powerMinKw: 100, powerMaxKw: 180000,
+      steamMinKgH: 300, steamMaxKgH: 30000,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Паровые", extra: "Юрлицо из первичного текста не извлечено, контакты web reader вернул500; не объединять с компаниями сходного названия.",
       sizes: [], sizesNote: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.", aliases: ["котельный завод техмашинжинири", "техмашинжиниринг — барнаул", "кз техмашинжиниринг"],
@@ -1162,8 +1216,8 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-tehmashinzhiniring-ptvm", name: "ПТВМ", categoryId: "water", kind: "Паровые",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.",
-      powerMinKw: "100", powerMaxKw: "12000",
-      steamMinKgH: "300", steamMaxKgH: "30000",
+      powerMinKw: 100, powerMaxKw: 180000,
+      steamMinKgH: 300, steamMaxKgH: 30000,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Паровые", extra: "Юрлицо из первичного текста не извлечено, контакты web reader вернул500; не объединять с компаниями сходного названия.",
       sizes: [], sizesNote: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.", aliases: ["котельный завод техмашинжинири", "техмашинжиниринг — барнаул", "кз техмашинжиниринг"],
@@ -1171,8 +1225,8 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-tehmashinzhiniring-dse", name: "ДСЕ", categoryId: "water", kind: "Паровые",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.",
-      powerMinKw: "100", powerMaxKw: "12000",
-      steamMinKgH: "300", steamMaxKgH: "30000",
+      powerMinKw: 100, powerMaxKw: 12000,
+      steamMinKgH: 300, steamMaxKgH: 30000,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Паровые", extra: "Юрлицо из первичного текста не извлечено, контакты web reader вернул500; не объединять с компаниями сходного названия.",
       sizes: [], sizesNote: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.", aliases: ["котельный завод техмашинжинири", "техмашинжиниринг — барнаул", "кз техмашинжиниринг"],
@@ -1180,8 +1234,8 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-tehmashinzhiniring-de", name: "ДЕ", categoryId: "water", kind: "Паровые",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.",
-      powerMinKw: "100", powerMaxKw: "12000",
-      steamMinKgH: "300", steamMaxKgH: "30000",
+      powerMinKw: 100, powerMaxKw: 12000,
+      steamMinKgH: 300, steamMaxKgH: 30000,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Паровые", extra: "Юрлицо из первичного текста не извлечено, контакты web reader вернул500; не объединять с компаниями сходного названия.",
       sizes: [], sizesNote: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.", aliases: ["котельный завод техмашинжинири", "техмашинжиниринг — барнаул", "кз техмашинжиниринг"],
@@ -1189,8 +1243,8 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-tehmashinzhiniring-ke", name: "КЕ", categoryId: "water", kind: "Паровые",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.",
-      powerMinKw: "100", powerMaxKw: "12000",
-      steamMinKgH: "300", steamMaxKgH: "30000",
+      powerMinKw: 100, powerMaxKw: 12000,
+      steamMinKgH: 300, steamMaxKgH: 30000,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Паровые", extra: "Юрлицо из первичного текста не извлечено, контакты web reader вернул500; не объединять с компаниями сходного названия.",
       sizes: [], sizesNote: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.", aliases: ["котельный завод техмашинжинири", "техмашинжиниринг — барнаул", "кз техмашинжиниринг"],
@@ -1198,8 +1252,8 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotelnyy-zavod-tehmashinzhiniring-dkvr", name: "ДКВр", categoryId: "water", kind: "Паровые",
       image: "/catalog/firetube.jpg", summary: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.",
-      powerMinKw: "100", powerMaxKw: "12000",
-      steamMinKgH: "300", steamMaxKgH: "30000",
+      powerMinKw: 100, powerMaxKw: 12000,
+      steamMinKgH: 300, steamMaxKgH: 30000,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Паровые", extra: "Юрлицо из первичного текста не извлечено, контакты web reader вернул500; не объединять с компаниями сходного названия.",
       sizes: [], sizesNote: "Котельный завод Техмашинжиниринг: КВр/КВм0,12–4 МВт; жаротрубные0,1–12 МВт; пар0,3–30 т/ч. Крупные КВТС/КВГМ/ПТВМ до180 МВт — отдельный сегмент.", aliases: ["котельный завод техмашинжинири", "техмашинжиниринг — барнаул", "кз техмашинжиниринг"],
@@ -1214,7 +1268,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kotlostroyservis-micro-new-kotly-naruzhnogo-razmescheniya", name: "MICRO New — котлы наружного размещения", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "Котлостройсервис / MICRO New: MICRO NR: 10–40 кВт; наружные исполнения MICRO NEW NR заявлены в диапазоне 50–600 кВт, при этом 600 кВт на сайте прямо показано как строенная установка 200+200+200 кВт. Газовые водогрейные MICRO NEW: 50–200 кВт. БМК: 0,1–5 МВт — мощность установки.",
-      powerMinKw: "10", powerMaxKw: "5000",
+      powerMinKw: 10, powerMaxKw: 40,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Самара. Старое имя Микро сохранено для поиска вместе с MICRO New.",
@@ -1255,7 +1309,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "piramida-alterm-alterm", name: "ALTERM", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Пирамида / ALTERM: Страница электрокотлов указывает1,6–96 кВт.",
-      powerMinKw: "1", powerMaxKw: "96",
+      powerMinKw: 1.6, powerMaxKw: 96,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не объединять с ALLTHERM / Аллтерм baseline156: иной бренд и иное написание/изготовитель.",
@@ -1264,7 +1318,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "piramida-alterm-evn", name: "ЭВН", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Пирамида / ALTERM: Страница электрокотлов указывает1,6–96 кВт.",
-      powerMinKw: "1", powerMaxKw: "96",
+      powerMinKw: 1.6, powerMaxKw: 96,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не объединять с ALLTHERM / Аллтерм baseline156: иной бренд и иное написание/изготовитель.",
@@ -1273,7 +1327,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "piramida-alterm-evn-a", name: "ЭВН-А", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Пирамида / ALTERM: Страница электрокотлов указывает1,6–96 кВт.",
-      powerMinKw: "1", powerMaxKw: "96",
+      powerMinKw: 1.6, powerMaxKw: 96,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не объединять с ALLTHERM / Аллтерм baseline156: иной бренд и иное написание/изготовитель.",
@@ -1427,7 +1481,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "rusflam-proizvodstvennaya-gruppa-izgotov-rf-mb-g-em", name: "RF-MB G EM", categoryId: "auto", kind: "Промышленные газовые и газодизельные горелки",
       image: "/catalog/cabinet.jpg", summary: "RUSFLAM / РУСФЛАМ: Моноблочные: 90–14200 кВт; двухблочные: 2800–90000 кВт — отдельные диапазоны по официальному предкаталогу.",
-      powerMinKw: "90", powerMaxKw: "90000",
+      powerMinKw: 90, powerMaxKw: 90000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Промышленные газовые и газодизельные горелки", extra: "Не найден ни в 681 исходных строках, ни в 260 подробных. Не обозначать весь ассортимент как исключительно российское производство и не объединять два названных юрлица в одно. Общая карточка бренда должна содержать связь с производственными",
@@ -1436,7 +1490,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "rusflam-proizvodstvennaya-gruppa-izgotov-monoblochnye-mb", name: "моноблочные MB", categoryId: "auto", kind: "Промышленные газовые и газодизельные горелки",
       image: "/catalog/cabinet.jpg", summary: "RUSFLAM / РУСФЛАМ: Моноблочные: 90–14200 кВт; двухблочные: 2800–90000 кВт — отдельные диапазоны по официальному предкаталогу.",
-      powerMinKw: "90", powerMaxKw: "90000",
+      powerMinKw: 90, powerMaxKw: 14200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Промышленные газовые и газодизельные горелки", extra: "Не найден ни в 681 исходных строках, ни в 260 подробных. Не обозначать весь ассортимент как исключительно российское производство и не объединять два названных юрлица в одно. Общая карточка бренда должна содержать связь с производственными",
@@ -1445,7 +1499,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "rusflam-proizvodstvennaya-gruppa-izgotov-dvuhblochnye-db", name: "двухблочные DB", categoryId: "auto", kind: "Промышленные газовые и газодизельные горелки",
       image: "/catalog/cabinet.jpg", summary: "RUSFLAM / РУСФЛАМ: Моноблочные: 90–14200 кВт; двухблочные: 2800–90000 кВт — отдельные диапазоны по официальному предкаталогу.",
-      powerMinKw: "90", powerMaxKw: "90000",
+      powerMinKw: 2800, powerMaxKw: 90000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Промышленные газовые и газодизельные горелки", extra: "Не найден ни в 681 исходных строках, ни в 260 подробных. Не обозначать весь ассортимент как исключительно российское производство и не объединять два названных юрлица в одно. Общая карточка бренда должна содержать связь с производственными",
@@ -1454,7 +1508,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "rusflam-proizvodstvennaya-gruppa-izgotov-specialnoe-ispolnenie-sf-s-korotkim-plam", name: "специальное исполнение SF с коротким пламенем", categoryId: "auto", kind: "Промышленные газовые и газодизельные горелки",
       image: "/catalog/cabinet.jpg", summary: "RUSFLAM / РУСФЛАМ: Моноблочные: 90–14200 кВт; двухблочные: 2800–90000 кВт — отдельные диапазоны по официальному предкаталогу.",
-      powerMinKw: "90", powerMaxKw: "90000",
+      powerMinKw: 90, powerMaxKw: 90000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Промышленные газовые и газодизельные горелки", extra: "Не найден ни в 681 исходных строках, ни в 260 подробных. Не обозначать весь ассортимент как исключительно российское производство и не объединять два названных юрлица в одно. Общая карточка бренда должна содержать связь с производственными",
@@ -1470,7 +1524,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-premium-lite", name: "PREMIUM LITE", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 4, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1479,7 +1533,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-optima-plus", name: "OPTIMA PLUS", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 4, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1488,7 +1542,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-standart-plus", name: "STANDART PLUS", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 4, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1497,7 +1551,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-control-x-lite", name: "CONTROL X/LITE", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 4, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1506,7 +1560,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-lux-lite", name: "LUX LITE", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 4, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1515,7 +1569,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-ultra-lite", name: "ULTRA LITE", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 4, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1524,7 +1578,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-mini-plus", name: "MINI PLUS", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 4, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1533,7 +1587,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-classic-plus", name: "CLASSIC PLUS", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 4, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1542,7 +1596,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-monoblock-x", name: "MONOBLOCK X", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 4, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1551,7 +1605,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-max-24-48-plus", name: "MAX 24-48 PLUS", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 60, powerMaxKw: 144,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1560,16 +1614,18 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "savitr-max-60-144-x", name: "MAX 60-144 X", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 60, powerMaxKw: 144,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
-      sizes: [], sizesNote: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.", aliases: ["савитр", "savitr", "савитр"],
+      sizes: [
+      { id: "savitr-max-60-144-x-s0", name: "MAX 60-144 X", powerKw: 144, steamKgH: null },
+    ], sizesNote: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.", aliases: ["савитр", "savitr", "савитр"],
     },
     {
       id: "savitr-prof-24-48-lite", name: "PROF 24-48 LITE", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "САВИТР: В официальном каталоге промышленные исполнения MAX/PROF24–48 и60–144 кВт; общий диапазон компании на странице «О компании»4–240 кВт не приравнен к диапазону каждой серии.",
-      powerMinKw: "4", powerMaxKw: "240",
+      powerMinKw: 60, powerMaxKw: 144,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал называет ООО «Савитр.Ру», ИНН5017125818. Изготовителем на первичном сайте названо ООО «САВИТР»; одноимённое торговое юрлицо не вводить отдельным производителем без паспорта.",
@@ -1691,7 +1747,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "serviskomplekt-feniks-odinarnyy-sdvoennyy-stroennyy", name: "Феникс одинарный / сдвоенный / строенный", categoryId: "block", kind: "Водотрубные водогрейные",
       image: "/catalog/skid.jpg", summary: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.",
-      powerMinKw: "40", powerMaxKw: "1200",
+      powerMinKw: 40, powerMaxKw: 1200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водотрубные водогрейные", extra: "ИНН3604012082. Феникс — наружная сборка на базе LUTEX AR-S/AR-P/AR-D; LUTEX сохраняется самостоятельным изготовителем. Сам сайт servicekomplekt36.ru недоступен. Изготовителя нынешнего S-CLASS без паспорта однозначно не приравнивать к Сервис",
@@ -1700,47 +1756,57 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "serviskomplekt-vst-5", name: "ВСТ-5", categoryId: "block", kind: "Водотрубные водогрейные",
       image: "/catalog/skid.jpg", summary: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.",
-      powerMinKw: "40", powerMaxKw: "1200",
+      powerMinKw: 40, powerMaxKw: 1200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водотрубные водогрейные", extra: "ИНН3604012082. Феникс — наружная сборка на базе LUTEX AR-S/AR-P/AR-D; LUTEX сохраняется самостоятельным изготовителем. Сам сайт servicekomplekt36.ru недоступен. Изготовителя нынешнего S-CLASS без паспорта однозначно не приравнивать к Сервис",
-      sizes: [], sizesNote: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.", aliases: ["сервискомплект (котлы феникс)", "сервискомплект", "феникс", "феникс кнр"],
+      sizes: [
+      { id: "serviskomplekt-vst-5-s0", name: "ВСТ-5", powerKw: 5, steamKgH: null },
+    ], sizesNote: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.", aliases: ["сервискомплект (котлы феникс)", "сервискомплект", "феникс", "феникс кнр"],
     },
     {
       id: "serviskomplekt-svib-3m", name: "СВИБ-3М", categoryId: "block", kind: "Водотрубные водогрейные",
       image: "/catalog/skid.jpg", summary: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.",
-      powerMinKw: "40", powerMaxKw: "1200",
+      powerMinKw: 40, powerMaxKw: 1200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водотрубные водогрейные", extra: "ИНН3604012082. Феникс — наружная сборка на базе LUTEX AR-S/AR-P/AR-D; LUTEX сохраняется самостоятельным изготовителем. Сам сайт servicekomplekt36.ru недоступен. Изготовителя нынешнего S-CLASS без паспорта однозначно не приравнивать к Сервис",
-      sizes: [], sizesNote: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.", aliases: ["сервискомплект (котлы феникс)", "сервискомплект", "феникс", "феникс кнр"],
+      sizes: [
+      { id: "serviskomplekt-svib-3m-s0", name: "СВИБ-3М", powerKw: 3, steamKgH: null },
+    ], sizesNote: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.", aliases: ["сервискомплект (котлы феникс)", "сервискомплект", "феникс", "феникс кнр"],
     },
     {
       id: "serviskomplekt-nr-18", name: "НР-18", categoryId: "block", kind: "Водотрубные водогрейные",
       image: "/catalog/skid.jpg", summary: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.",
-      powerMinKw: "40", powerMaxKw: "1200",
+      powerMinKw: 40, powerMaxKw: 1200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водотрубные водогрейные", extra: "ИНН3604012082. Феникс — наружная сборка на базе LUTEX AR-S/AR-P/AR-D; LUTEX сохраняется самостоятельным изготовителем. Сам сайт servicekomplekt36.ru недоступен. Изготовителя нынешнего S-CLASS без паспорта однозначно не приравнивать к Сервис",
-      sizes: [], sizesNote: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.", aliases: ["сервискомплект (котлы феникс)", "сервискомплект", "феникс", "феникс кнр"],
+      sizes: [
+      { id: "serviskomplekt-nr-18-s0", name: "НР-18", powerKw: 18, steamKgH: null },
+    ], sizesNote: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.", aliases: ["сервискомплект (котлы феникс)", "сервискомплект", "феникс", "феникс кнр"],
     },
     {
       id: "serviskomplekt-zio-60", name: "ЗИО-60", categoryId: "block", kind: "Водотрубные водогрейные",
       image: "/catalog/skid.jpg", summary: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.",
-      powerMinKw: "40", powerMaxKw: "1200",
+      powerMinKw: 40, powerMaxKw: 1200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водотрубные водогрейные", extra: "ИНН3604012082. Феникс — наружная сборка на базе LUTEX AR-S/AR-P/AR-D; LUTEX сохраняется самостоятельным изготовителем. Сам сайт servicekomplekt36.ru недоступен. Изготовителя нынешнего S-CLASS без паспорта однозначно не приравнивать к Сервис",
-      sizes: [], sizesNote: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.", aliases: ["сервискомплект (котлы феникс)", "сервискомплект", "феникс", "феникс кнр"],
+      sizes: [
+      { id: "serviskomplekt-zio-60-s0", name: "ЗИО-60", powerKw: 60, steamKgH: null },
+    ], sizesNote: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.", aliases: ["сервискомплект (котлы феникс)", "сервискомплект", "феникс", "феникс кнр"],
     },
     {
       id: "serviskomplekt-niistu-5", name: "НИИСТУ-5", categoryId: "block", kind: "Водотрубные водогрейные",
       image: "/catalog/skid.jpg", summary: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.",
-      powerMinKw: "40", powerMaxKw: "1200",
+      powerMinKw: 40, powerMaxKw: 1200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водотрубные водогрейные", extra: "ИНН3604012082. Феникс — наружная сборка на базе LUTEX AR-S/AR-P/AR-D; LUTEX сохраняется самостоятельным изготовителем. Сам сайт servicekomplekt36.ru недоступен. Изготовителя нынешнего S-CLASS без паспорта однозначно не приравнивать к Сервис",
-      sizes: [], sizesNote: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.", aliases: ["сервискомплект (котлы феникс)", "сервискомплект", "феникс", "феникс кнр"],
+      sizes: [
+      { id: "serviskomplekt-niistu-5-s0", name: "НИИСТУ-5", powerKw: 5, steamKgH: null },
+    ], sizesNote: "СервисКомплект (котлы Феникс): В собственном описании группы: Феникс одинарные40–500 кВт, двойные80–1200 кВт. Диапазон модуля, не отдельного теплообменника.", aliases: ["сервискомплект (котлы феникс)", "сервискомплект", "феникс", "феникс кнр"],
     },
     ],
   },
@@ -1858,7 +1924,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-s-term", name: "S-Term", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1867,7 +1933,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-s-term-2-0", name: "S-Term 2.0", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1876,7 +1942,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-zhar", name: "ЖАР", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1885,7 +1951,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-komfort", name: "Комфорт", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1894,7 +1960,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-neoclassic", name: "NEOCLASSIC", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1903,7 +1969,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-s-term", name: "S-Term", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1912,7 +1978,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-s-term2-0", name: "S-Term2.0", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1921,7 +1987,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-zhar", name: "ЖАР", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1930,7 +1996,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-komfort", name: "Комфорт", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1939,7 +2005,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-neoclassic", name: "NEOCLASSIC", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1948,7 +2014,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-kov-signal", name: "КОВ «Сигнал»", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1957,7 +2023,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "signal-teplotehnika-kov-sk-v-se-smart-m-smart-m", name: "КОВ-СК(В)Се SMART M / SMART M+", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "Сигнал-Теплотехника: Диапазон в этой проверке не сверен; Паспорт КОВ «Сигнал» — теплопроизводительность до500 кВт; КОВ80=80кВт, КОВ100=98кВт. Не подменять мощность модели её индексом. КОВ SMART M — до25кВт.",
-      powerMinKw: null, powerMaxKw: "500",
+      powerMinKw: null, powerMaxKw: 25,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Основной сайт с антиботом; официальный каталог/PDF в поиске доступен.; КОВ — общее обозначение. Чугунные КОВ Боринского и стальные КОВ «Сигнал» принадлежат разным изготовителям.",
@@ -1973,7 +2039,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sp-merkuriy-rugas", name: "RUGAS", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Меркурий / RUGAS / Юнкер: ALMAZ: 7,5–50 кВт; TOPAZ: 7,5–50 кВт; базовая серия RUGAS: 10–50 кВт — разные линейки по текущей главной странице изготовителя. Диапазон Юнкер в этой проверке отдельно не пересмотрен.",
-      powerMinKw: "7", powerMaxKw: "50",
+      powerMinKw: 7.5, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Названия ALMAZ, TOPAZ и Юнкер включены в общую карточку. Связь с Печкин по совпадению ТУ не утверждается.",
@@ -1982,7 +2048,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sp-merkuriy-almaz", name: "ALMAZ", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Меркурий / RUGAS / Юнкер: ALMAZ: 7,5–50 кВт; TOPAZ: 7,5–50 кВт; базовая серия RUGAS: 10–50 кВт — разные линейки по текущей главной странице изготовителя. Диапазон Юнкер в этой проверке отдельно не пересмотрен.",
-      powerMinKw: "7", powerMaxKw: "50",
+      powerMinKw: 7.5, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Названия ALMAZ, TOPAZ и Юнкер включены в общую карточку. Связь с Печкин по совпадению ТУ не утверждается.",
@@ -1991,7 +2057,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sp-merkuriy-topaz", name: "TOPAZ", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Меркурий / RUGAS / Юнкер: ALMAZ: 7,5–50 кВт; TOPAZ: 7,5–50 кВт; базовая серия RUGAS: 10–50 кВт — разные линейки по текущей главной странице изготовителя. Диапазон Юнкер в этой проверке отдельно не пересмотрен.",
-      powerMinKw: "7", powerMaxKw: "50",
+      powerMinKw: 7.5, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Названия ALMAZ, TOPAZ и Юнкер включены в общую карточку. Связь с Печкин по совпадению ТУ не утверждается.",
@@ -2000,7 +2066,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sp-merkuriy-aogv", name: "АОГВ", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Меркурий / RUGAS / Юнкер: ALMAZ: 7,5–50 кВт; TOPAZ: 7,5–50 кВт; базовая серия RUGAS: 10–50 кВт — разные линейки по текущей главной странице изготовителя. Диапазон Юнкер в этой проверке отдельно не пересмотрен.",
-      powerMinKw: "7", powerMaxKw: "50",
+      powerMinKw: 7.5, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Названия ALMAZ, TOPAZ и Юнкер включены в общую карточку. Связь с Печкин по совпадению ТУ не утверждается.",
@@ -2009,16 +2075,18 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sp-merkuriy-ksg-100", name: "КСГ-100", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Меркурий / RUGAS / Юнкер: ALMAZ: 7,5–50 кВт; TOPAZ: 7,5–50 кВт; базовая серия RUGAS: 10–50 кВт — разные линейки по текущей главной странице изготовителя. Диапазон Юнкер в этой проверке отдельно не пересмотрен.",
-      powerMinKw: "7", powerMaxKw: "50",
+      powerMinKw: 7.5, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Названия ALMAZ, TOPAZ и Юнкер включены в общую карточку. Связь с Печкин по совпадению ТУ не утверждается.",
-      sizes: [], sizesNote: "Меркурий / RUGAS / Юнкер: ALMAZ: 7,5–50 кВт; TOPAZ: 7,5–50 кВт; базовая серия RUGAS: 10–50 кВт — разные линейки по текущей главной странице изготовителя. Диапазон Юнкер в этой проверке отдельно не пересмотрен.", aliases: ["меркурий / rugas / юнкер", "меркурий", "сп меркурий", "rugas", "ругас", "юнкер"],
+      sizes: [
+      { id: "sp-merkuriy-ksg-100-s0", name: "КСГ-100", powerKw: 100, steamKgH: null },
+    ], sizesNote: "Меркурий / RUGAS / Юнкер: ALMAZ: 7,5–50 кВт; TOPAZ: 7,5–50 кВт; базовая серия RUGAS: 10–50 кВт — разные линейки по текущей главной странице изготовителя. Диапазон Юнкер в этой проверке отдельно не пересмотрен.", aliases: ["меркурий / rugas / юнкер", "меркурий", "сп меркурий", "rugas", "ругас", "юнкер"],
     },
     {
       id: "sp-merkuriy-yunker", name: "Юнкер", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Меркурий / RUGAS / Юнкер: ALMAZ: 7,5–50 кВт; TOPAZ: 7,5–50 кВт; базовая серия RUGAS: 10–50 кВт — разные линейки по текущей главной странице изготовителя. Диапазон Юнкер в этой проверке отдельно не пересмотрен.",
-      powerMinKw: "7", powerMaxKw: "50",
+      powerMinKw: 7.5, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Названия ALMAZ, TOPAZ и Юнкер включены в общую карточку. Связь с Печкин по совпадению ТУ не утверждается.",
@@ -2059,7 +2127,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "td-veles-elektro-electrovel-electrovel", name: "ElectroVel", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "ТД Велес Электро / ElectroVel: На первичном сайте: ЭВПМ3–60 кВт; Prom100–400 кВт; МК-Combo — отдельные исполнения4,5/9 кВт.",
-      powerMinKw: "3", powerMaxKw: "400",
+      powerMinKw: 3, powerMaxKw: 60,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Первичный сайт прочитан прямым HTTP; web reader вернул502. Само название «Торговый дом» не исключает изготовления: здесь производство котлов заявлено прямо. Снимок текста сохранён.",
@@ -2068,7 +2136,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "td-veles-elektro-electrovel-evpm-m", name: "ЭВПМ М", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "ТД Велес Электро / ElectroVel: На первичном сайте: ЭВПМ3–60 кВт; Prom100–400 кВт; МК-Combo — отдельные исполнения4,5/9 кВт.",
-      powerMinKw: "3", powerMaxKw: "400",
+      powerMinKw: 3, powerMaxKw: 60,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Первичный сайт прочитан прямым HTTP; web reader вернул502. Само название «Торговый дом» не исключает изготовления: здесь производство котлов заявлено прямо. Снимок текста сохранён.",
@@ -2077,16 +2145,19 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "td-veles-elektro-electrovel-mk-combo", name: "МК-Combo", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "ТД Велес Электро / ElectroVel: На первичном сайте: ЭВПМ3–60 кВт; Prom100–400 кВт; МК-Combo — отдельные исполнения4,5/9 кВт.",
-      powerMinKw: "3", powerMaxKw: "400",
+      powerMinKw: 3, powerMaxKw: 400,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Первичный сайт прочитан прямым HTTP; web reader вернул502. Само название «Торговый дом» не исключает изготовления: здесь производство котлов заявлено прямо. Снимок текста сохранён.",
-      sizes: [], sizesNote: "ТД Велес Электро / ElectroVel: На первичном сайте: ЭВПМ3–60 кВт; Prom100–400 кВт; МК-Combo — отдельные исполнения4,5/9 кВт.", aliases: ["тд велес электро / electrovel", "велес электро", "electrovel", "электровел"],
+      sizes: [
+      { id: "td-veles-elektro-electrovel-mk-combo-s0", name: "МК-Combo 4.5", powerKw: 4.5, steamKgH: null },
+      { id: "td-veles-elektro-electrovel-mk-combo-s1", name: "МК-Combo 9", powerKw: 9, steamKgH: null },
+    ], sizesNote: "ТД Велес Электро / ElectroVel: На первичном сайте: ЭВПМ3–60 кВт; Prom100–400 кВт; МК-Combo — отдельные исполнения4,5/9 кВт.", aliases: ["тд велес электро / electrovel", "велес электро", "electrovel", "электровел"],
     },
     {
       id: "td-veles-elektro-electrovel-prom", name: "Prom", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "ТД Велес Электро / ElectroVel: На первичном сайте: ЭВПМ3–60 кВт; Prom100–400 кВт; МК-Combo — отдельные исполнения4,5/9 кВт.",
-      powerMinKw: "3", powerMaxKw: "400",
+      powerMinKw: 100, powerMaxKw: 400,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Первичный сайт прочитан прямым HTTP; web reader вернул502. Само название «Торговый дом» не исключает изготовления: здесь производство котлов заявлено прямо. Снимок текста сохранён.",
@@ -2106,7 +2177,9 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные водогрейные", extra: "Главные страницы тепловъ.рф и prodamkotel.ru при открытии пусты. Kotelsales связывает бренд с ООО «Волга» ИНН4401184049; это не совпадает с юрлицом в первичном паспорте. Не объявлять ООО «Волга» изготовителем без нового паспорта. Сохранить",
-      sizes: [], sizesNote: "Тепловъ: Автономъ ТФ: тепловая мощность 10,15,25,35,45,55 кВт по таблице паспорта05.2021.", aliases: ["тепловъ", "тепловъ", "теплов", "автономъ", "модерн"],
+      sizes: [
+      { id: "teplov-avtonom-tf10-55-s0", name: "Автономъ ТФ10–55", powerKw: 55, steamKgH: null },
+    ], sizesNote: "Тепловъ: Автономъ ТФ: тепловая мощность 10,15,25,35,45,55 кВт по таблице паспорта05.2021.", aliases: ["тепловъ", "тепловъ", "теплов", "автономъ", "модерн"],
     },
     {
       id: "teplov-modern-ttm10-50", name: "Модерн ТТМ10–50", categoryId: "water", kind: "Твердотопливные водогрейные",
@@ -2115,7 +2188,9 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные водогрейные", extra: "Главные страницы тепловъ.рф и prodamkotel.ru при открытии пусты. Kotelsales связывает бренд с ООО «Волга» ИНН4401184049; это не совпадает с юрлицом в первичном паспорте. Не объявлять ООО «Волга» изготовителем без нового паспорта. Сохранить",
-      sizes: [], sizesNote: "Тепловъ: Автономъ ТФ: тепловая мощность 10,15,25,35,45,55 кВт по таблице паспорта05.2021.", aliases: ["тепловъ", "тепловъ", "теплов", "автономъ", "модерн"],
+      sizes: [
+      { id: "teplov-modern-ttm10-50-s0", name: "Модерн ТТМ10–50", powerKw: 50, steamKgH: null },
+    ], sizesNote: "Тепловъ: Автономъ ТФ: тепловая мощность 10,15,25,35,45,55 кВт по таблице паспорта05.2021.", aliases: ["тепловъ", "тепловъ", "теплов", "автономъ", "модерн"],
     },
     ],
   },
@@ -2127,43 +2202,55 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ural-mikma-term-evpm-sangay", name: "ЭВПМ Сангай", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.",
-      powerMinKw: "3", powerMaxKw: "72",
+      powerMinKw: 3, powerMaxKw: 72,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал использует НАО, сайт — ЗАО; это не два изготовителя. Текущую организационно-правовую форму сверить по официальной выписке перед заведением юркарточки.",
-      sizes: [], sizesNote: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.", aliases: ["урал-микма-терм", "умт", "микма", "сангай", "эльбрус"],
+      sizes: [
+      { id: "ural-mikma-term-evpm-sangay-s0", name: "ЭВПМ Сангай 2", powerKw: 2, steamKgH: null },
+      { id: "ural-mikma-term-evpm-sangay-s1", name: "ЭВПМ Сангай 3", powerKw: 3, steamKgH: null },
+    ], sizesNote: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.", aliases: ["урал-микма-терм", "умт", "микма", "сангай", "эльбрус"],
     },
     {
       id: "ural-mikma-term-sangay-mk", name: "Сангай-МК", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.",
-      powerMinKw: "3", powerMaxKw: "72",
+      powerMinKw: 3, powerMaxKw: 72,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал использует НАО, сайт — ЗАО; это не два изготовителя. Текущую организационно-правовую форму сверить по официальной выписке перед заведением юркарточки.",
-      sizes: [], sizesNote: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.", aliases: ["урал-микма-терм", "умт", "микма", "сангай", "эльбрус"],
+      sizes: [
+      { id: "ural-mikma-term-sangay-mk-s0", name: "Сангай-МК 2", powerKw: 2, steamKgH: null },
+      { id: "ural-mikma-term-sangay-mk-s1", name: "Сангай-МК 3", powerKw: 3, steamKgH: null },
+    ], sizesNote: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.", aliases: ["урал-микма-терм", "умт", "микма", "сангай", "эльбрус"],
     },
     {
       id: "ural-mikma-term-elbrus", name: "Эльбрус", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.",
-      powerMinKw: "3", powerMaxKw: "72",
+      powerMinKw: 3, powerMaxKw: 72,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал использует НАО, сайт — ЗАО; это не два изготовителя. Текущую организационно-правовую форму сверить по официальной выписке перед заведением юркарточки.",
-      sizes: [], sizesNote: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.", aliases: ["урал-микма-терм", "умт", "микма", "сангай", "эльбрус"],
+      sizes: [
+      { id: "ural-mikma-term-elbrus-s0", name: "Эльбрус 2", powerKw: 2, steamKgH: null },
+      { id: "ural-mikma-term-elbrus-s1", name: "Эльбрус 3", powerKw: 3, steamKgH: null },
+    ], sizesNote: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.", aliases: ["урал-микма-терм", "умт", "микма", "сангай", "эльбрус"],
     },
     {
       id: "ural-mikma-term-rezerv", name: "Резерв", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.",
-      powerMinKw: "3", powerMaxKw: "72",
+      powerMinKw: 3, powerMaxKw: 72,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал использует НАО, сайт — ЗАО; это не два изготовителя. Текущую организационно-правовую форму сверить по официальной выписке перед заведением юркарточки.",
-      sizes: [], sizesNote: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.", aliases: ["урал-микма-терм", "умт", "микма", "сангай", "эльбрус"],
+      sizes: [
+      { id: "ural-mikma-term-rezerv-s0", name: "Резерв 2", powerKw: 2, steamKgH: null },
+      { id: "ural-mikma-term-rezerv-s1", name: "Резерв 3", powerKw: 3, steamKgH: null },
+    ], sizesNote: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.", aliases: ["урал-микма-терм", "умт", "микма", "сангай", "эльбрус"],
     },
     {
       id: "ural-mikma-term-evp", name: "ЭВП", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Урал-Микма-Терм: В перечислении: Резерв2/3 кВт, Сангай3–24 кВт, Эльбрус3–72 кВт; уточнять исполнение.",
-      powerMinKw: "3", powerMaxKw: "72",
+      powerMinKw: 3, powerMaxKw: 72,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Портал использует НАО, сайт — ЗАО; это не два изготовителя. Текущую организационно-правовую форму сверить по официальной выписке перед заведением юркарточки.",
@@ -2312,7 +2399,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Армавир. Не смешивать с одноимёнными организациями в других городах. Viltherm из ГИГО сохранено как вариант написания.; Связь изготовителя подтверждается не только контактами сайта, но и заводским руководством именно котла VilTerm 24T и мат",
-      sizes: [], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
+      sizes: [
+      { id: "yugenergoprom-a-11-14-18-24-t-s0", name: "A 11/14/18/24 T 11", powerKw: 11, steamKgH: null },
+      { id: "yugenergoprom-a-11-14-18-24-t-s1", name: "A 11/14/18/24 T 14", powerKw: 14, steamKgH: null },
+      { id: "yugenergoprom-a-11-14-18-24-t-s2", name: "A 11/14/18/24 T 18", powerKw: 18, steamKgH: null },
+      { id: "yugenergoprom-a-11-14-18-24-t-s3", name: "A 11/14/18/24 T 24", powerKw: 24, steamKgH: null },
+    ], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
     },
     {
       id: "yugenergoprom-a-11-14-18-24-tc", name: "A 11/14/18/24 TC", categoryId: "water", kind: "Водогрейные",
@@ -2321,7 +2413,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Армавир. Не смешивать с одноимёнными организациями в других городах. Viltherm из ГИГО сохранено как вариант написания.; Связь изготовителя подтверждается не только контактами сайта, но и заводским руководством именно котла VilTerm 24T и мат",
-      sizes: [], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
+      sizes: [
+      { id: "yugenergoprom-a-11-14-18-24-tc-s0", name: "A 11/14/18/24 TC 11", powerKw: 11, steamKgH: null },
+      { id: "yugenergoprom-a-11-14-18-24-tc-s1", name: "A 11/14/18/24 TC 14", powerKw: 14, steamKgH: null },
+      { id: "yugenergoprom-a-11-14-18-24-tc-s2", name: "A 11/14/18/24 TC 18", powerKw: 18, steamKgH: null },
+      { id: "yugenergoprom-a-11-14-18-24-tc-s3", name: "A 11/14/18/24 TC 24", powerKw: 24, steamKgH: null },
+    ], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
     },
     {
       id: "yugenergoprom-a-11-14-18-24-tc-plus", name: "A 11/14/18/24 TC Plus", categoryId: "water", kind: "Водогрейные",
@@ -2330,7 +2427,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Армавир. Не смешивать с одноимёнными организациями в других городах. Viltherm из ГИГО сохранено как вариант написания.; Связь изготовителя подтверждается не только контактами сайта, но и заводским руководством именно котла VilTerm 24T и мат",
-      sizes: [], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
+      sizes: [
+      { id: "yugenergoprom-a-11-14-18-24-tc-plus-s0", name: "A 11/14/18/24 TC Plus 11", powerKw: 11, steamKgH: null },
+      { id: "yugenergoprom-a-11-14-18-24-tc-plus-s1", name: "A 11/14/18/24 TC Plus 14", powerKw: 14, steamKgH: null },
+      { id: "yugenergoprom-a-11-14-18-24-tc-plus-s2", name: "A 11/14/18/24 TC Plus 18", powerKw: 18, steamKgH: null },
+      { id: "yugenergoprom-a-11-14-18-24-tc-plus-s3", name: "A 11/14/18/24 TC Plus 24", powerKw: 24, steamKgH: null },
+    ], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
     },
     {
       id: "yugenergoprom-atmo", name: "Atmo", categoryId: "water", kind: "Водогрейные",
@@ -2339,7 +2441,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Армавир. Не смешивать с одноимёнными организациями в других городах. Viltherm из ГИГО сохранено как вариант написания.; Связь изготовителя подтверждается не только контактами сайта, но и заводским руководством именно котла VilTerm 24T и мат",
-      sizes: [], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
+      sizes: [
+      { id: "yugenergoprom-atmo-s0", name: "Atmo 11", powerKw: 11, steamKgH: null },
+      { id: "yugenergoprom-atmo-s1", name: "Atmo 14", powerKw: 14, steamKgH: null },
+      { id: "yugenergoprom-atmo-s2", name: "Atmo 18", powerKw: 18, steamKgH: null },
+      { id: "yugenergoprom-atmo-s3", name: "Atmo 24", powerKw: 24, steamKgH: null },
+    ], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
     },
     {
       id: "yugenergoprom-comfort", name: "Comfort", categoryId: "water", kind: "Водогрейные",
@@ -2348,7 +2455,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Армавир. Не смешивать с одноимёнными организациями в других городах. Viltherm из ГИГО сохранено как вариант написания.; Связь изготовителя подтверждается не только контактами сайта, но и заводским руководством именно котла VilTerm 24T и мат",
-      sizes: [], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
+      sizes: [
+      { id: "yugenergoprom-comfort-s0", name: "Comfort 11", powerKw: 11, steamKgH: null },
+      { id: "yugenergoprom-comfort-s1", name: "Comfort 14", powerKw: 14, steamKgH: null },
+      { id: "yugenergoprom-comfort-s2", name: "Comfort 18", powerKw: 18, steamKgH: null },
+      { id: "yugenergoprom-comfort-s3", name: "Comfort 24", powerKw: 24, steamKgH: null },
+    ], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
     },
     {
       id: "yugenergoprom-comfort-plus", name: "Comfort Plus", categoryId: "water", kind: "Водогрейные",
@@ -2357,7 +2469,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Армавир. Не смешивать с одноимёнными организациями в других городах. Viltherm из ГИГО сохранено как вариант написания.; Связь изготовителя подтверждается не только контактами сайта, но и заводским руководством именно котла VilTerm 24T и мат",
-      sizes: [], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
+      sizes: [
+      { id: "yugenergoprom-comfort-plus-s0", name: "Comfort Plus 11", powerKw: 11, steamKgH: null },
+      { id: "yugenergoprom-comfort-plus-s1", name: "Comfort Plus 14", powerKw: 14, steamKgH: null },
+      { id: "yugenergoprom-comfort-plus-s2", name: "Comfort Plus 18", powerKw: 18, steamKgH: null },
+      { id: "yugenergoprom-comfort-plus-s3", name: "Comfort Plus 24", powerKw: 24, steamKgH: null },
+    ], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
     },
     {
       id: "yugenergoprom-turbo", name: "Turbo", categoryId: "water", kind: "Водогрейные",
@@ -2366,7 +2483,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Армавир. Не смешивать с одноимёнными организациями в других городах. Viltherm из ГИГО сохранено как вариант написания.; Связь изготовителя подтверждается не только контактами сайта, но и заводским руководством именно котла VilTerm 24T и мат",
-      sizes: [], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
+      sizes: [
+      { id: "yugenergoprom-turbo-s0", name: "Turbo 11", powerKw: 11, steamKgH: null },
+      { id: "yugenergoprom-turbo-s1", name: "Turbo 14", powerKw: 14, steamKgH: null },
+      { id: "yugenergoprom-turbo-s2", name: "Turbo 18", powerKw: 18, steamKgH: null },
+      { id: "yugenergoprom-turbo-s3", name: "Turbo 24", powerKw: 24, steamKgH: null },
+    ], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
     },
     {
       id: "yugenergoprom-odnokonturnye-ispolneniya", name: "одноконтурные исполнения", categoryId: "water", kind: "Водогрейные",
@@ -2375,7 +2497,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Армавир. Не смешивать с одноимёнными организациями в других городах. Viltherm из ГИГО сохранено как вариант написания.; Связь изготовителя подтверждается не только контактами сайта, но и заводским руководством именно котла VilTerm 24T и мат",
-      sizes: [], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
+      sizes: [
+      { id: "yugenergoprom-odnokonturnye-ispolneniya-s0", name: "одноконтурные исполнения 11", powerKw: 11, steamKgH: null },
+      { id: "yugenergoprom-odnokonturnye-ispolneniya-s1", name: "одноконтурные исполнения 14", powerKw: 14, steamKgH: null },
+      { id: "yugenergoprom-odnokonturnye-ispolneniya-s2", name: "одноконтурные исполнения 18", powerKw: 18, steamKgH: null },
+      { id: "yugenergoprom-odnokonturnye-ispolneniya-s3", name: "одноконтурные исполнения 24", powerKw: 24, steamKgH: null },
+    ], sizesNote: "ЮгЭнергоПром / VilTerm: Проверенные модели A: 11/14/18/24 кВт по отоплению. В фильтре каталога есть другие значения; общий максимум по нему не выводится.", aliases: ["югэнергопром / vilterm", "югэнергопром", "vilterm", "вильтерм", "вилтерм", "viltherm"],
     },
     ],
   },
@@ -2387,7 +2514,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "blowtherm-ih-ar", name: "IH/AR", categoryId: "water", kind: "Воздушные теплогенераторы",
       image: "/catalog/firetube.jpg", summary: "Blowtherm: IH/AR ERP: номинальная отдаваемая мощность 42,3–1058 кВт; PACK-P AR: полезная номинальная мощность 93–1240 кВт по таблице, остальные серии имеют свои диапазоны",
-      powerMinKw: "42", powerMaxKw: "1240",
+      powerMinKw: 42.3, powerMaxKw: 1240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Объединить воздушные и котельные серии внутри Blowtherm S.p.A.; «Фрамосс-Волга» — канал поставки. Не смешивать максимальную тепловую нагрузку горелки и отдаваемую мощность IH/AR.",
@@ -2396,7 +2523,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "blowtherm-ih-ar-k", name: "IH/AR K", categoryId: "water", kind: "Воздушные теплогенераторы",
       image: "/catalog/firetube.jpg", summary: "Blowtherm: IH/AR ERP: номинальная отдаваемая мощность 42,3–1058 кВт; PACK-P AR: полезная номинальная мощность 93–1240 кВт по таблице, остальные серии имеют свои диапазоны",
-      powerMinKw: "42", powerMaxKw: "1240",
+      powerMinKw: 42.3, powerMaxKw: 1240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Объединить воздушные и котельные серии внутри Blowtherm S.p.A.; «Фрамосс-Волга» — канал поставки. Не смешивать максимальную тепловую нагрузку горелки и отдаваемую мощность IH/AR.",
@@ -2405,7 +2532,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "blowtherm-ihptm", name: "IHPTM", categoryId: "water", kind: "Воздушные теплогенераторы",
       image: "/catalog/firetube.jpg", summary: "Blowtherm: IH/AR ERP: номинальная отдаваемая мощность 42,3–1058 кВт; PACK-P AR: полезная номинальная мощность 93–1240 кВт по таблице, остальные серии имеют свои диапазоны",
-      powerMinKw: "42", powerMaxKw: "1240",
+      powerMinKw: 42.3, powerMaxKw: 1240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Объединить воздушные и котельные серии внутри Blowtherm S.p.A.; «Фрамосс-Волга» — канал поставки. Не смешивать максимальную тепловую нагрузку горелки и отдаваемую мощность IH/AR.",
@@ -2414,7 +2541,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "blowtherm-pack-p-ar", name: "PACK-P AR", categoryId: "water", kind: "Воздушные теплогенераторы",
       image: "/catalog/firetube.jpg", summary: "Blowtherm: IH/AR ERP: номинальная отдаваемая мощность 42,3–1058 кВт; PACK-P AR: полезная номинальная мощность 93–1240 кВт по таблице, остальные серии имеют свои диапазоны",
-      powerMinKw: "42", powerMaxKw: "1240",
+      powerMinKw: 93, powerMaxKw: 1240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Объединить воздушные и котельные серии внутри Blowtherm S.p.A.; «Фрамосс-Волга» — канал поставки. Не смешивать максимальную тепловую нагрузку горелки и отдаваемую мощность IH/AR.",
@@ -2423,7 +2550,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "blowtherm-pack-p-ar-2f", name: "PACK-P AR 2F", categoryId: "water", kind: "Воздушные теплогенераторы",
       image: "/catalog/firetube.jpg", summary: "Blowtherm: IH/AR ERP: номинальная отдаваемая мощность 42,3–1058 кВт; PACK-P AR: полезная номинальная мощность 93–1240 кВт по таблице, остальные серии имеют свои диапазоны",
-      powerMinKw: "42", powerMaxKw: "1240",
+      powerMinKw: 93, powerMaxKw: 1240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Объединить воздушные и котельные серии внутри Blowtherm S.p.A.; «Фрамосс-Волга» — канал поставки. Не смешивать максимальную тепловую нагрузку горелки и отдаваемую мощность IH/AR.",
@@ -2432,7 +2559,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "blowtherm-pack-p-ar-3s", name: "PACK-P AR 3S", categoryId: "water", kind: "Воздушные теплогенераторы",
       image: "/catalog/firetube.jpg", summary: "Blowtherm: IH/AR ERP: номинальная отдаваемая мощность 42,3–1058 кВт; PACK-P AR: полезная номинальная мощность 93–1240 кВт по таблице, остальные серии имеют свои диапазоны",
-      powerMinKw: "42", powerMaxKw: "1240",
+      powerMinKw: 93, powerMaxKw: 1240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Объединить воздушные и котельные серии внутри Blowtherm S.p.A.; «Фрамосс-Волга» — канал поставки. Не смешивать максимальную тепловую нагрузку горелки и отдаваемую мощность IH/AR.",
@@ -2441,7 +2568,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "blowtherm-pack-p-trs", name: "PACK-P TRS", categoryId: "water", kind: "Воздушные теплогенераторы",
       image: "/catalog/firetube.jpg", summary: "Blowtherm: IH/AR ERP: номинальная отдаваемая мощность 42,3–1058 кВт; PACK-P AR: полезная номинальная мощность 93–1240 кВт по таблице, остальные серии имеют свои диапазоны",
-      powerMinKw: "42", powerMaxKw: "1240",
+      powerMinKw: 93, powerMaxKw: 1240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Объединить воздушные и котельные серии внутри Blowtherm S.p.A.; «Фрамосс-Волга» — канал поставки. Не смешивать максимальную тепловую нагрузку горелки и отдаваемую мощность IH/AR.",
@@ -2450,7 +2577,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "blowtherm-pack-p-trs-3s", name: "PACK-P TRS 3S", categoryId: "water", kind: "Воздушные теплогенераторы",
       image: "/catalog/firetube.jpg", summary: "Blowtherm: IH/AR ERP: номинальная отдаваемая мощность 42,3–1058 кВт; PACK-P AR: полезная номинальная мощность 93–1240 кВт по таблице, остальные серии имеют свои диапазоны",
-      powerMinKw: "42", powerMaxKw: "1240",
+      powerMinKw: 93, powerMaxKw: 1240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Объединить воздушные и котельные серии внутри Blowtherm S.p.A.; «Фрамосс-Волга» — канал поставки. Не смешивать максимальную тепловую нагрузку горелки и отдаваемую мощность IH/AR.",
@@ -2459,7 +2586,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "blowtherm-pack-p-trs-ts", name: "PACK-P TRS TS", categoryId: "water", kind: "Воздушные теплогенераторы",
       image: "/catalog/firetube.jpg", summary: "Blowtherm: IH/AR ERP: номинальная отдаваемая мощность 42,3–1058 кВт; PACK-P AR: полезная номинальная мощность 93–1240 кВт по таблице, остальные серии имеют свои диапазоны",
-      powerMinKw: "42", powerMaxKw: "1240",
+      powerMinKw: 93, powerMaxKw: 1240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Объединить воздушные и котельные серии внутри Blowtherm S.p.A.; «Фрамосс-Волга» — канал поставки. Не смешивать максимальную тепловую нагрузку горелки и отдаваемую мощность IH/AR.",
@@ -2468,7 +2595,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "blowtherm-pack-p-ic", name: "PACK-P IC", categoryId: "water", kind: "Воздушные теплогенераторы",
       image: "/catalog/firetube.jpg", summary: "Blowtherm: IH/AR ERP: номинальная отдаваемая мощность 42,3–1058 кВт; PACK-P AR: полезная номинальная мощность 93–1240 кВт по таблице, остальные серии имеют свои диапазоны",
-      powerMinKw: "42", powerMaxKw: "1240",
+      powerMinKw: 93, powerMaxKw: 1240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Объединить воздушные и котельные серии внутри Blowtherm S.p.A.; «Фрамосс-Волга» — канал поставки. Не смешивать максимальную тепловую нагрузку горелки и отдаваемую мощность IH/AR.",
@@ -2484,7 +2611,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-ge", name: "GE", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2493,7 +2620,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-go", name: "GO", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2502,7 +2629,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-geo", name: "GEO", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2511,7 +2638,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-lp", name: "LP", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2520,7 +2647,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-xm", name: "XM", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2529,7 +2656,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-gp", name: "GP", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2538,7 +2665,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-xp", name: "XP", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2547,7 +2674,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-gr", name: "GR", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2556,7 +2683,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-xr", name: "XR", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2565,7 +2692,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-tv-to", name: "TV/TO", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2574,7 +2701,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-tvp", name: "TVP", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2583,7 +2710,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "cmt-clima-igea", name: "IGEA", categoryId: "air", kind: "Воздушные теплогенераторы",
       image: "/catalog/web-air.jpg", summary: "CMT Clima: G/GE/GO/GEO: 29,7–1047 кВт; расход воздуха 1950–69500 м³/ч. Остальные семейства — отдельные диапазоны",
-      powerMinKw: "29", powerMaxKw: "1047",
+      powerMinKw: 29.7, powerMaxKw: 1047,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные теплогенераторы", extra: "Серия G из скриншота дополнена GE/GO/GEO и другими сериями того же изготовителя. Это воздушное отопление, водогрейные котлы по этим страницам не заявлены.",
@@ -2599,7 +2726,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "combat-heating-solutions-elite-pro", name: "Elite Pro", categoryId: "air", kind: "Шкафные и подвесные воздушные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Combat Heating Solutions: Elite Pro / ELO шкафные: 75–235 кВт по актуальной странице; диапазоны ECO / EPWH / EPEH отдельно в этой проверке не сведены",
-      powerMinKw: "75", powerMaxKw: "235",
+      powerMinKw: 75, powerMaxKw: 235,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Шкафные и подвесные воздушные нагреватели", extra: "Найдена при проверке исторического Combat со скриншота. Новые серии отделены от архивных POP/PGP Roberts-Gordon UK; юридическое правопреемство в этой проверке не установлено.",
@@ -2608,7 +2735,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "combat-heating-solutions-elo", name: "ELO", categoryId: "air", kind: "Шкафные и подвесные воздушные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Combat Heating Solutions: Elite Pro / ELO шкафные: 75–235 кВт по актуальной странице; диапазоны ECO / EPWH / EPEH отдельно в этой проверке не сведены",
-      powerMinKw: "75", powerMaxKw: "235",
+      powerMinKw: 75, powerMaxKw: 235,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Шкафные и подвесные воздушные нагреватели", extra: "Найдена при проверке исторического Combat со скриншота. Новые серии отделены от архивных POP/PGP Roberts-Gordon UK; юридическое правопреемство в этой проверке не установлено.",
@@ -2617,7 +2744,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "combat-heating-solutions-eco", name: "ECO", categoryId: "air", kind: "Шкафные и подвесные воздушные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Combat Heating Solutions: Elite Pro / ELO шкафные: 75–235 кВт по актуальной странице; диапазоны ECO / EPWH / EPEH отдельно в этой проверке не сведены",
-      powerMinKw: "75", powerMaxKw: "235",
+      powerMinKw: 75, powerMaxKw: 235,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Шкафные и подвесные воздушные нагреватели", extra: "Найдена при проверке исторического Combat со скриншота. Новые серии отделены от архивных POP/PGP Roberts-Gordon UK; юридическое правопреемство в этой проверке не установлено.",
@@ -2626,7 +2753,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "combat-heating-solutions-epwh", name: "EPWH", categoryId: "air", kind: "Шкафные и подвесные воздушные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Combat Heating Solutions: Elite Pro / ELO шкафные: 75–235 кВт по актуальной странице; диапазоны ECO / EPWH / EPEH отдельно в этой проверке не сведены",
-      powerMinKw: "75", powerMaxKw: "235",
+      powerMinKw: 75, powerMaxKw: 235,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Шкафные и подвесные воздушные нагреватели", extra: "Найдена при проверке исторического Combat со скриншота. Новые серии отделены от архивных POP/PGP Roberts-Gordon UK; юридическое правопреемство в этой проверке не установлено.",
@@ -2635,7 +2762,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "combat-heating-solutions-epeh", name: "EPEH", categoryId: "air", kind: "Шкафные и подвесные воздушные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Combat Heating Solutions: Elite Pro / ELO шкафные: 75–235 кВт по актуальной странице; диапазоны ECO / EPWH / EPEH отдельно в этой проверке не сведены",
-      powerMinKw: "75", powerMaxKw: "235",
+      powerMinKw: 75, powerMaxKw: 235,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Шкафные и подвесные воздушные нагреватели", extra: "Найдена при проверке исторического Combat со скриншота. Новые серии отделены от архивных POP/PGP Roberts-Gordon UK; юридическое правопреемство в этой проверке не установлено.",
@@ -2676,7 +2803,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-tehowatti", name: "Tehowatti", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 3, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2685,7 +2812,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-econature", name: "Econature", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 3, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2694,7 +2821,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-ecopuu-25", name: "Ecopuu 25", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 3, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2703,7 +2830,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-ypv40", name: "YPV40", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 3, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2712,16 +2839,19 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-apuwatti", name: "Apuwatti", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 3, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
-      sizes: [], sizesNote: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.", aliases: ["jäspi", "jaspi", "яспи", "kaukora", "jämä", "jama"],
+      sizes: [
+      { id: "kaukora-oy-apuwatti-s0", name: "Apuwatti 3", powerKw: 3, steamKgH: null },
+      { id: "kaukora-oy-apuwatti-s1", name: "Apuwatti 6", powerKw: 6, steamKgH: null },
+    ], sizesNote: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.", aliases: ["jäspi", "jaspi", "яспи", "kaukora", "jämä", "jama"],
     },
     {
       id: "kaukora-oy-lis-watti", name: "Lisäwatti", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 3, powerMaxKw: 8.5,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2730,7 +2860,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-fil", name: "FIL", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 31.5, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2739,7 +2869,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-fil-spl", name: "FIL SPL", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 31.5, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2748,7 +2878,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-fil-b", name: "FIL B", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 31.5, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2757,7 +2887,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-fil-mini", name: "FIL Mini", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 3, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2766,7 +2896,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-fil-sg", name: "FIL SG", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 31.5, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2775,7 +2905,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kaukora-oy-pikkuwatti-pw13", name: "Pikkuwatti PW13", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Jäspi: Диапазон не сверен.; FIL: 31,5–1600 кВт; FIL Mini: 42 кВт; FIL SG: 150–1600 кВт. Apuwatti: 3/6 кВт; Lisäwatti: 3–8,5 кВт.",
-      powerMinKw: "3", powerMaxKw: "1600",
+      powerMinKw: 3, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные", extra: "Не включать накопительные водонагреватели как самостоятельные отопительные котлы.; Все названия сохранить внутри карточки Kaukora. Не приписывать автоматически каждую линейку тепловых насосов Jämä к котлам. Ранее записанные Econature/Ecopuu",
@@ -2791,7 +2921,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "norgas-izgotovitel-utochnyaetsya-cp", name: "CP", categoryId: "air", kind: "Шкафные воздухонагреватели",
       image: "/catalog/web-air.jpg", summary: "Norgas: CP / CP/NCA: 29,3–586,2 кВт заявлено на странице Нортех; диапазон не является результатом независимой паспортной сверки",
-      powerMinKw: "29", powerMaxKw: "586",
+      powerMinKw: 29.3, powerMaxKw: 586.2,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Шкафные воздухонагреватели", extra: "Домен nor-gas.ru недоступен инструменту; соответствующая страница найдена на nortech-eg.ru. Не сливать с Powrmatic только по совпадению серии или контроллера Powrtrol.",
@@ -2800,7 +2930,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "norgas-izgotovitel-utochnyaetsya-cp-nca", name: "CP/NCA", categoryId: "air", kind: "Шкафные воздухонагреватели",
       image: "/catalog/web-air.jpg", summary: "Norgas: CP / CP/NCA: 29,3–586,2 кВт заявлено на странице Нортех; диапазон не является результатом независимой паспортной сверки",
-      powerMinKw: "29", powerMaxKw: "586",
+      powerMinKw: 29.3, powerMaxKw: 586.2,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Шкафные воздухонагреватели", extra: "Домен nor-gas.ru недоступен инструменту; соответствующая страница найдена на nortech-eg.ru. Не сливать с Powrmatic только по совпадению серии или контроллера Powrtrol.",
@@ -2809,7 +2939,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "norgas-izgotovitel-utochnyaetsya-nv", name: "NV", categoryId: "air", kind: "Шкафные воздухонагреватели",
       image: "/catalog/web-air.jpg", summary: "Norgas: CP / CP/NCA: 29,3–586,2 кВт заявлено на странице Нортех; диапазон не является результатом независимой паспортной сверки",
-      powerMinKw: "29", powerMaxKw: "586",
+      powerMinKw: 29.3, powerMaxKw: 586.2,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Шкафные воздухонагреватели", extra: "Домен nor-gas.ru недоступен инструменту; соответствующая страница найдена на nortech-eg.ru. Не сливать с Powrmatic только по совпадению серии или контроллера Powrtrol.",
@@ -2818,7 +2948,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "norgas-izgotovitel-utochnyaetsya-cph", name: "CPH", categoryId: "air", kind: "Шкафные воздухонагреватели",
       image: "/catalog/web-air.jpg", summary: "Norgas: CP / CP/NCA: 29,3–586,2 кВт заявлено на странице Нортех; диапазон не является результатом независимой паспортной сверки",
-      powerMinKw: "29", powerMaxKw: "586",
+      powerMinKw: 29.3, powerMaxKw: 586.2,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Шкафные воздухонагреватели", extra: "Домен nor-gas.ru недоступен инструменту; соответствующая страница найдена на nortech-eg.ru. Не сливать с Powrmatic только по совпадению серии или контроллера Powrtrol.",
@@ -2834,7 +2964,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "roberts-gordon-uk-ltd-istoricheskie-comb-combat-pgp-pgph", name: "Combat PGP / PGPH", categoryId: "air", kind: "Воздушные шкафные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Roberts-Gordon UK / Combat (исторические модели): В архивном руководстве X523E указан диапазон семейства 47,3–290 кВт; конкретное POPV-080 требует своего паспорта",
-      powerMinKw: "47", powerMaxKw: "290",
+      powerMinKw: 47.3, powerMaxKw: 290,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные шкафные нагреватели", extra: "Сохранена историческая марка и поисковый индекс пользователя. Не утверждать, что архивный POPV-080 выпускается сейчас. Текущая компания Combat Heating Solutions Limited внесена отдельно, связь указана без юридического слияния.",
@@ -2843,7 +2973,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "roberts-gordon-uk-ltd-istoricheskie-comb-pop-poph", name: "POP / POPH", categoryId: "air", kind: "Воздушные шкафные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Roberts-Gordon UK / Combat (исторические модели): В архивном руководстве X523E указан диапазон семейства 47,3–290 кВт; конкретное POPV-080 требует своего паспорта",
-      powerMinKw: "47", powerMaxKw: "290",
+      powerMinKw: 47.3, powerMaxKw: 290,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные шкафные нагреватели", extra: "Сохранена историческая марка и поисковый индекс пользователя. Не утверждать, что архивный POPV-080 выпускается сейчас. Текущая компания Combat Heating Solutions Limited внесена отдельно, связь указана без юридического слияния.",
@@ -2852,7 +2982,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "roberts-gordon-uk-ltd-istoricheskie-comb-pgpe-pope", name: "PGPE / POPE", categoryId: "air", kind: "Воздушные шкафные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Roberts-Gordon UK / Combat (исторические модели): В архивном руководстве X523E указан диапазон семейства 47,3–290 кВт; конкретное POPV-080 требует своего паспорта",
-      powerMinKw: "47", powerMaxKw: "290",
+      powerMinKw: 47.3, powerMaxKw: 290,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные шкафные нагреватели", extra: "Сохранена историческая марка и поисковый индекс пользователя. Не утверждать, что архивный POPV-080 выпускается сейчас. Текущая компания Combat Heating Solutions Limited внесена отдельно, связь указана без юридического слияния.",
@@ -2861,7 +2991,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "roberts-gordon-uk-ltd-istoricheskie-comb-hf", name: "HF", categoryId: "air", kind: "Воздушные шкафные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Roberts-Gordon UK / Combat (исторические модели): В архивном руководстве X523E указан диапазон семейства 47,3–290 кВт; конкретное POPV-080 требует своего паспорта",
-      powerMinKw: "47", powerMaxKw: "290",
+      powerMinKw: 47.3, powerMaxKw: 290,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные шкафные нагреватели", extra: "Сохранена историческая марка и поисковый индекс пользователя. Не утверждать, что архивный POPV-080 выпускается сейчас. Текущая компания Combat Heating Solutions Limited внесена отдельно, связь указана без юридического слияния.",
@@ -2870,7 +3000,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "roberts-gordon-uk-ltd-istoricheskie-comb-pgp-eca-pop-eca", name: "PGP-ECA / POP-ECA", categoryId: "air", kind: "Воздушные шкафные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Roberts-Gordon UK / Combat (исторические модели): В архивном руководстве X523E указан диапазон семейства 47,3–290 кВт; конкретное POPV-080 требует своего паспорта",
-      powerMinKw: "47", powerMaxKw: "290",
+      powerMinKw: 47.3, powerMaxKw: 290,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные шкафные нагреватели", extra: "Сохранена историческая марка и поисковый индекс пользователя. Не утверждать, что архивный POPV-080 выпускается сейчас. Текущая компания Combat Heating Solutions Limited внесена отдельно, связь указана без юридического слияния.",
@@ -2879,7 +3009,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "roberts-gordon-uk-ltd-istoricheskie-comb-ctu", name: "CTU", categoryId: "air", kind: "Воздушные шкафные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Roberts-Gordon UK / Combat (исторические модели): В архивном руководстве X523E указан диапазон семейства 47,3–290 кВт; конкретное POPV-080 требует своего паспорта",
-      powerMinKw: "47", powerMaxKw: "290",
+      powerMinKw: 47.3, powerMaxKw: 290,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные шкафные нагреватели", extra: "Сохранена историческая марка и поисковый индекс пользователя. Не утверждать, что архивный POPV-080 выпускается сейчас. Текущая компания Combat Heating Solutions Limited внесена отдельно, связь указана без юридического слияния.",
@@ -2888,11 +3018,13 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "roberts-gordon-uk-ltd-istoricheskie-comb-poiskovoe-oboznachenie-iz-skrinshota-pop", name: "поисковое обозначение из скриншота POPV-080", categoryId: "air", kind: "Воздушные шкафные нагреватели",
       image: "/catalog/web-air.jpg", summary: "Roberts-Gordon UK / Combat (исторические модели): В архивном руководстве X523E указан диапазон семейства 47,3–290 кВт; конкретное POPV-080 требует своего паспорта",
-      powerMinKw: "47", powerMaxKw: "290",
+      powerMinKw: 47.3, powerMaxKw: 290,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Воздушные шкафные нагреватели", extra: "Сохранена историческая марка и поисковый индекс пользователя. Не утверждать, что архивный POPV-080 выпускается сейчас. Текущая компания Combat Heating Solutions Limited внесена отдельно, связь указана без юридического слияния.",
-      sizes: [], sizesNote: "Roberts-Gordon UK / Combat (исторические модели): В архивном руководстве X523E указан диапазон семейства 47,3–290 кВт; конкретное POPV-080 требует своего паспорта", aliases: ["roberts-gordon uk / combat (ис", "roberts gordon", "roberts-gordon", "roberts gorden", "combat", "combat popv-080"],
+      sizes: [
+      { id: "roberts-gordon-uk-ltd-istoricheskie-comb-poiskovoe-oboznachenie-iz-skrinshota-pop-s0", name: "поисковое обозначение из скриншота POPV-080", powerKw: 80, steamKgH: null },
+    ], sizesNote: "Roberts-Gordon UK / Combat (исторические модели): В архивном руководстве X523E указан диапазон семейства 47,3–290 кВт; конкретное POPV-080 требует своего паспорта", aliases: ["roberts-gordon uk / combat (ис", "roberts gordon", "roberts-gordon", "roberts gorden", "combat", "combat popv-080"],
     },
     ],
   },
@@ -2904,7 +3036,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sirius-izgotovitel-utochnyaetsya-ksg-20-nr", name: "КСГ-20 НР", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "SIRIUS / СИРИУС: 20–100 кВт — названы в заголовке заводского паспорта и линейке на сайте.",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Оператор сайта — ИП Бочко С.И.; это само по себе не доказывает изготовителя в паспорте. ГИГО связывает SIRIUS и КОМПАС с Ростгазтех; текущий КОМПАС не объединять без подтверждения общего юрлица. Паспорт по публичной ссылке Google",
@@ -2913,7 +3045,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sirius-izgotovitel-utochnyaetsya-ksg-25-nr", name: "КСГ-25 НР", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "SIRIUS / СИРИУС: 20–100 кВт — названы в заголовке заводского паспорта и линейке на сайте.",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Оператор сайта — ИП Бочко С.И.; это само по себе не доказывает изготовителя в паспорте. ГИГО связывает SIRIUS и КОМПАС с Ростгазтех; текущий КОМПАС не объединять без подтверждения общего юрлица. Паспорт по публичной ссылке Google",
@@ -2922,7 +3054,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sirius-izgotovitel-utochnyaetsya-ksg-30-nr", name: "КСГ-30 НР", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "SIRIUS / СИРИУС: 20–100 кВт — названы в заголовке заводского паспорта и линейке на сайте.",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Оператор сайта — ИП Бочко С.И.; это само по себе не доказывает изготовителя в паспорте. ГИГО связывает SIRIUS и КОМПАС с Ростгазтех; текущий КОМПАС не объединять без подтверждения общего юрлица. Паспорт по публичной ссылке Google",
@@ -2931,7 +3063,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sirius-izgotovitel-utochnyaetsya-ksg-40-nr", name: "КСГ-40 НР", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "SIRIUS / СИРИУС: 20–100 кВт — названы в заголовке заводского паспорта и линейке на сайте.",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Оператор сайта — ИП Бочко С.И.; это само по себе не доказывает изготовителя в паспорте. ГИГО связывает SIRIUS и КОМПАС с Ростгазтех; текущий КОМПАС не объединять без подтверждения общего юрлица. Паспорт по публичной ссылке Google",
@@ -2940,7 +3072,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sirius-izgotovitel-utochnyaetsya-ksg-50-nr", name: "КСГ-50 НР", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "SIRIUS / СИРИУС: 20–100 кВт — названы в заголовке заводского паспорта и линейке на сайте.",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Оператор сайта — ИП Бочко С.И.; это само по себе не доказывает изготовителя в паспорте. ГИГО связывает SIRIUS и КОМПАС с Ростгазтех; текущий КОМПАС не объединять без подтверждения общего юрлица. Паспорт по публичной ссылке Google",
@@ -2949,7 +3081,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sirius-izgotovitel-utochnyaetsya-ksg-60-nr", name: "КСГ-60 НР", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "SIRIUS / СИРИУС: 20–100 кВт — названы в заголовке заводского паспорта и линейке на сайте.",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Оператор сайта — ИП Бочко С.И.; это само по себе не доказывает изготовителя в паспорте. ГИГО связывает SIRIUS и КОМПАС с Ростгазтех; текущий КОМПАС не объединять без подтверждения общего юрлица. Паспорт по публичной ссылке Google",
@@ -2958,7 +3090,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sirius-izgotovitel-utochnyaetsya-ksg-70-nr", name: "КСГ-70 НР", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "SIRIUS / СИРИУС: 20–100 кВт — названы в заголовке заводского паспорта и линейке на сайте.",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Оператор сайта — ИП Бочко С.И.; это само по себе не доказывает изготовителя в паспорте. ГИГО связывает SIRIUS и КОМПАС с Ростгазтех; текущий КОМПАС не объединять без подтверждения общего юрлица. Паспорт по публичной ссылке Google",
@@ -2967,7 +3099,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sirius-izgotovitel-utochnyaetsya-ksg-80-nr", name: "КСГ-80 НР", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "SIRIUS / СИРИУС: 20–100 кВт — названы в заголовке заводского паспорта и линейке на сайте.",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Оператор сайта — ИП Бочко С.И.; это само по себе не доказывает изготовителя в паспорте. ГИГО связывает SIRIUS и КОМПАС с Ростгазтех; текущий КОМПАС не объединять без подтверждения общего юрлица. Паспорт по публичной ссылке Google",
@@ -2976,7 +3108,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sirius-izgotovitel-utochnyaetsya-ksg-90-nr", name: "КСГ-90 НР", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "SIRIUS / СИРИУС: 20–100 кВт — названы в заголовке заводского паспорта и линейке на сайте.",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Оператор сайта — ИП Бочко С.И.; это само по себе не доказывает изготовителя в паспорте. ГИГО связывает SIRIUS и КОМПАС с Ростгазтех; текущий КОМПАС не объединять без подтверждения общего юрлица. Паспорт по публичной ссылке Google",
@@ -2985,7 +3117,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sirius-izgotovitel-utochnyaetsya-ksg-100-nr", name: "КСГ-100 НР", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "SIRIUS / СИРИУС: 20–100 кВт — названы в заголовке заводского паспорта и линейке на сайте.",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Таганрог. Оператор сайта — ИП Бочко С.И.; это само по себе не доказывает изготовителя в паспорте. ГИГО связывает SIRIUS и КОМПАС с Ростгазтех; текущий КОМПАС не объединять без подтверждения общего юрлица. Паспорт по публичной ссылке Google",
@@ -3080,7 +3212,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-turbo-e-nevalux-katalog-kotlov-nevalux", name: "Turbo E\nNevaLux: Каталог котлов NevaLux", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3089,7 +3221,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-nevalux-8210-8210m", name: "NEVALUX 8210/8210M", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3098,7 +3230,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-8211m", name: "8211M", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3107,7 +3239,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-8212", name: "8212", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3116,7 +3248,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-8213", name: "8213", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3125,7 +3257,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-8214-8214m", name: "8214/8214M", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3134,7 +3266,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-8215", name: "8215", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3143,7 +3275,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-8216-8216m", name: "8216/8216M", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3152,7 +3284,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-8217", name: "8217", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3161,7 +3293,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-8218-8218m", name: "8218/8218M", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3170,7 +3302,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-8219", name: "8219", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3179,7 +3311,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baltgaz-8224-8224m", name: "8224/8224M", categoryId: "water", kind: "Газовые настенные",
       image: "/catalog/firetube.jpg", summary: "BaltGaz: Turbo E 24 — 24 кВт\nNevaLux: Диапазон в этой проверке не сверен",
-      powerMinKw: "24", powerMaxKw: "24",
+      powerMinKw: 24, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные", extra: "NEVALUX 82XX/82XXM и BaltGaz Turbo E имеют изготовителя ООО «БалтГаз». Исторические водонагреватели Армавирского завода и продавец ООО «БАЛТГАЗКОМ» не приписаны этому юридическому лицу.; Каталог продаёт сторонние марки: не приписывать BaltG",
@@ -3199,7 +3331,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические водогрейные", extra: "Один изготовитель Бастион и переходящие обозначения линейки; прайс2025 на bast.ru содержит SKAT SILVER. teplodom.ru относится к автомобильным нагревателям и не является первоисточником этих котлов.",
-      sizes: [], sizesNote: "Бастион / TEPLODOM / SKAT: TEPLODOM i-TRM SILVER 3/6/9/12 кВт по заводскому паспорту", aliases: ["бастион / teplodom / skat", "бастион", "teplodom", "теплодом i-trm", "skat silver", "скат"],
+      sizes: [
+      { id: "bastion-teplodom-skat-teplodom-i-trm-silver-s0", name: "TEPLODOM i-TRM SILVER 3", powerKw: 3, steamKgH: null },
+      { id: "bastion-teplodom-skat-teplodom-i-trm-silver-s1", name: "TEPLODOM i-TRM SILVER 6", powerKw: 6, steamKgH: null },
+      { id: "bastion-teplodom-skat-teplodom-i-trm-silver-s2", name: "TEPLODOM i-TRM SILVER 9", powerKw: 9, steamKgH: null },
+      { id: "bastion-teplodom-skat-teplodom-i-trm-silver-s3", name: "TEPLODOM i-TRM SILVER 12", powerKw: 12, steamKgH: null },
+    ], sizesNote: "Бастион / TEPLODOM / SKAT: TEPLODOM i-TRM SILVER 3/6/9/12 кВт по заводскому паспорту", aliases: ["бастион / teplodom / skat", "бастион", "teplodom", "теплодом i-trm", "skat silver", "скат"],
     },
     {
       id: "bastion-teplodom-skat-silver-sts", name: "SILVER StS", categoryId: "water", kind: "Электрические водогрейные",
@@ -3208,7 +3345,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические водогрейные", extra: "Один изготовитель Бастион и переходящие обозначения линейки; прайс2025 на bast.ru содержит SKAT SILVER. teplodom.ru относится к автомобильным нагревателям и не является первоисточником этих котлов.",
-      sizes: [], sizesNote: "Бастион / TEPLODOM / SKAT: TEPLODOM i-TRM SILVER 3/6/9/12 кВт по заводскому паспорту", aliases: ["бастион / teplodom / skat", "бастион", "teplodom", "теплодом i-trm", "skat silver", "скат"],
+      sizes: [
+      { id: "bastion-teplodom-skat-silver-sts-s0", name: "SILVER StS 3", powerKw: 3, steamKgH: null },
+      { id: "bastion-teplodom-skat-silver-sts-s1", name: "SILVER StS 6", powerKw: 6, steamKgH: null },
+      { id: "bastion-teplodom-skat-silver-sts-s2", name: "SILVER StS 9", powerKw: 9, steamKgH: null },
+      { id: "bastion-teplodom-skat-silver-sts-s3", name: "SILVER StS 12", powerKw: 12, steamKgH: null },
+    ], sizesNote: "Бастион / TEPLODOM / SKAT: TEPLODOM i-TRM SILVER 3/6/9/12 кВт по заводскому паспорту", aliases: ["бастион / teplodom / skat", "бастион", "teplodom", "теплодом i-trm", "skat silver", "скат"],
     },
     {
       id: "bastion-teplodom-skat-gold", name: "GOLD", categoryId: "water", kind: "Электрические водогрейные",
@@ -3226,7 +3368,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические водогрейные", extra: "Один изготовитель Бастион и переходящие обозначения линейки; прайс2025 на bast.ru содержит SKAT SILVER. teplodom.ru относится к автомобильным нагревателям и не является первоисточником этих котлов.",
-      sizes: [], sizesNote: "Бастион / TEPLODOM / SKAT: TEPLODOM i-TRM SILVER 3/6/9/12 кВт по заводскому паспорту", aliases: ["бастион / teplodom / skat", "бастион", "teplodom", "теплодом i-trm", "skat silver", "скат"],
+      sizes: [
+      { id: "bastion-teplodom-skat-skat-silver-sts-s0", name: "SKAT SILVER StS 3", powerKw: 3, steamKgH: null },
+      { id: "bastion-teplodom-skat-skat-silver-sts-s1", name: "SKAT SILVER StS 6", powerKw: 6, steamKgH: null },
+      { id: "bastion-teplodom-skat-skat-silver-sts-s2", name: "SKAT SILVER StS 9", powerKw: 9, steamKgH: null },
+      { id: "bastion-teplodom-skat-skat-silver-sts-s3", name: "SKAT SILVER StS 12", powerKw: 12, steamKgH: null },
+    ], sizesNote: "Бастион / TEPLODOM / SKAT: TEPLODOM i-TRM SILVER 3/6/9/12 кВт по заводскому паспорту", aliases: ["бастион / teplodom / skat", "бастион", "teplodom", "теплодом i-trm", "skat silver", "скат"],
     },
     ],
   },
@@ -3290,7 +3437,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "galan-ochag", name: "Очаг", categoryId: "water", kind: "Электрические электродные",
       image: "/catalog/firetube.jpg", summary: "ГАЛАН: Очаг 2–6; Гейзер 4,5–15; Вулкан 18–50 кВт",
-      powerMinKw: "18", powerMaxKw: "50",
+      powerMinKw: 18, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические электродные", extra: "Названия Очаг/Гейзер/Вулкан — серии; не смешивать с одноимёнными отдельными брендами.",
@@ -3299,7 +3446,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "galan-geyzer", name: "Гейзер", categoryId: "water", kind: "Электрические электродные",
       image: "/catalog/firetube.jpg", summary: "ГАЛАН: Очаг 2–6; Гейзер 4,5–15; Вулкан 18–50 кВт",
-      powerMinKw: "18", powerMaxKw: "50",
+      powerMinKw: 18, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические электродные", extra: "Названия Очаг/Гейзер/Вулкан — серии; не смешивать с одноимёнными отдельными брендами.",
@@ -3308,7 +3455,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "galan-vulkan", name: "Вулкан", categoryId: "water", kind: "Электрические электродные",
       image: "/catalog/firetube.jpg", summary: "ГАЛАН: Очаг 2–6; Гейзер 4,5–15; Вулкан 18–50 кВт",
-      powerMinKw: "18", powerMaxKw: "50",
+      powerMinKw: 18, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические электродные", extra: "Названия Очаг/Гейзер/Вулкан — серии; не смешивать с одноимёнными отдельными брендами.",
@@ -3401,7 +3548,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kelet-alatau", name: "ALATAU", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "КЕЛЕТ: Официальные паспорта ЭВН-К включают4,5–48 кВт; газовый диапазон отдельно не сводился.",
-      powerMinKw: "4", powerMaxKw: "48",
+      powerMinKw: 4.5, powerMaxKw: 48,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Официальная электрическая линейка: https://ipv4.kelet.kz/heating/electric-boilers-electric-water-heaters/176-electric-boilers-kelet-evnk.html. Сайт одновременно продаёт сторонние марки — их не приписывать заводу КЕЛЕТ.",
@@ -3410,7 +3557,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kelet-ksg", name: "КСГ", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "КЕЛЕТ: Официальные паспорта ЭВН-К включают4,5–48 кВт; газовый диапазон отдельно не сводился.",
-      powerMinKw: "4", powerMaxKw: "48",
+      powerMinKw: 4.5, powerMaxKw: 48,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Официальная электрическая линейка: https://ipv4.kelet.kz/heating/electric-boilers-electric-water-heaters/176-electric-boilers-kelet-evnk.html. Сайт одновременно продаёт сторонние марки — их не приписывать заводу КЕЛЕТ.",
@@ -3419,7 +3566,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kelet-ksgv", name: "КСГВ", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "КЕЛЕТ: Официальные паспорта ЭВН-К включают4,5–48 кВт; газовый диапазон отдельно не сводился.",
-      powerMinKw: "4", powerMaxKw: "48",
+      powerMinKw: 4.5, powerMaxKw: 48,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Официальная электрическая линейка: https://ipv4.kelet.kz/heating/electric-boilers-electric-water-heaters/176-electric-boilers-kelet-evnk.html. Сайт одновременно продаёт сторонние марки — их не приписывать заводу КЕЛЕТ.",
@@ -3428,7 +3575,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kelet-aogv", name: "АОГВ", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "КЕЛЕТ: Официальные паспорта ЭВН-К включают4,5–48 кВт; газовый диапазон отдельно не сводился.",
-      powerMinKw: "4", powerMaxKw: "48",
+      powerMinKw: 4.5, powerMaxKw: 48,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Официальная электрическая линейка: https://ipv4.kelet.kz/heating/electric-boilers-electric-water-heaters/176-electric-boilers-kelet-evnk.html. Сайт одновременно продаёт сторонние марки — их не приписывать заводу КЕЛЕТ.",
@@ -3437,7 +3584,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kelet-evn-k", name: "ЭВН-К", categoryId: "water", kind: "Газовые водогрейные",
       image: "/catalog/firetube.jpg", summary: "КЕЛЕТ: Официальные паспорта ЭВН-К включают4,5–48 кВт; газовый диапазон отдельно не сводился.",
-      powerMinKw: "4", powerMaxKw: "48",
+      powerMinKw: 4.5, powerMaxKw: 48,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые водогрейные", extra: "Официальная электрическая линейка: https://ipv4.kelet.kz/heating/electric-boilers-electric-water-heaters/176-electric-boilers-kelet-evnk.html. Сайт одновременно продаёт сторонние марки — их не приписывать заводу КЕЛЕТ.",
@@ -3469,7 +3616,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "lemaks-premium", name: "Премиум", categoryId: "block", kind: "Газовые настенные, напольные, парапетные",
       image: "/catalog/skid.jpg", summary: "Лемакс: Prime-V HO 10–55 кВт; Prime-V двухконтурные 10–32 кВт",
-      powerMinKw: "10", powerMaxKw: "55",
+      powerMinKw: 10, powerMaxKw: 55,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, напольные, парапетные", extra: "Подробная проверка 25.11.2026; границы — в статусе и источниках",
@@ -3478,7 +3625,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "lemaks-prime-v", name: "Prime-V", categoryId: "block", kind: "Газовые настенные, напольные, парапетные",
       image: "/catalog/skid.jpg", summary: "Лемакс: Prime-V HO 10–55 кВт; Prime-V двухконтурные 10–32 кВт",
-      powerMinKw: "10", powerMaxKw: "55",
+      powerMinKw: 10, powerMaxKw: 55,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, напольные, парапетные", extra: "Подробная проверка 25.11.2026; границы — в статусе и источниках",
@@ -3487,7 +3634,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "lemaks-prime-ma", name: "Prime-MA", categoryId: "block", kind: "Газовые настенные, напольные, парапетные",
       image: "/catalog/skid.jpg", summary: "Лемакс: Prime-V HO 10–55 кВт; Prime-V двухконтурные 10–32 кВт",
-      powerMinKw: "10", powerMaxKw: "55",
+      powerMinKw: 10, powerMaxKw: 55,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, напольные, парапетные", extra: "Подробная проверка 25.11.2026; границы — в статусе и источниках",
@@ -3496,7 +3643,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "lemaks-omega", name: "Omega", categoryId: "block", kind: "Газовые настенные, напольные, парапетные",
       image: "/catalog/skid.jpg", summary: "Лемакс: Prime-V HO 10–55 кВт; Prime-V двухконтурные 10–32 кВт",
-      powerMinKw: "10", powerMaxKw: "55",
+      powerMinKw: 10, powerMaxKw: 55,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, напольные, парапетные", extra: "Подробная проверка 25.11.2026; границы — в статусе и источниках",
@@ -3505,7 +3652,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "lemaks-patriot", name: "Патриот", categoryId: "block", kind: "Газовые настенные, напольные, парапетные",
       image: "/catalog/skid.jpg", summary: "Лемакс: Prime-V HO 10–55 кВт; Prime-V двухконтурные 10–32 кВт",
-      powerMinKw: "10", powerMaxKw: "55",
+      powerMinKw: 10, powerMaxKw: 55,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, напольные, парапетные", extra: "Подробная проверка 25.11.2026; границы — в статусе и источниках",
@@ -3514,7 +3661,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "lemaks-prime-st", name: "Prime-ST", categoryId: "block", kind: "Газовые настенные, напольные, парапетные",
       image: "/catalog/skid.jpg", summary: "Лемакс: Prime-V HO 10–55 кВт; Prime-V двухконтурные 10–32 кВт",
-      powerMinKw: "10", powerMaxKw: "55",
+      powerMinKw: 10, powerMaxKw: 55,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, напольные, парапетные", extra: "Подробная проверка 25.11.2026; границы — в статусе и источниках",
@@ -3607,7 +3754,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "neo-term-ekt-pro", name: "ЭКТ PRO", categoryId: "block", kind: "Электрические водогрейные",
       image: "/catalog/skid.jpg", summary: "Нео-Терм: В таблицах ЭКТ PRO подтверждены исполнения150–2340 кВт.",
-      powerMinKw: "150", powerMaxKw: "2340",
+      powerMinKw: 150, powerMaxKw: 2340,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические водогрейные", extra: "Паспорт: https://neo-term.ru/upload/kotly/ruk.pdf. Включать котлы, а не прочие электронагреватели каталога.",
@@ -3648,7 +3795,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "promobespechenie-promobespechenie", name: "Промобеспечение", categoryId: "water", kind: "Водогрейные твердотопливные",
       image: "/catalog/firetube.jpg", summary: "Промобеспечение: Официальный сайт заявляет изготовление водогрейных котлов мощностью до3,5 МВт; нижняя граница не зафиксирована.",
-      powerMinKw: null, powerMaxKw: "3500",
+      powerMinKw: null, powerMaxKw: 3500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные твердотопливные", extra: "Не считать общий торговый сайт Сибпромэнерго вторым заводом; серии и нижнюю мощность уточнять по паспорту.",
@@ -3741,7 +3888,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "russkie-kotly-beril-rk-uyut", name: "РК УЮТ", categoryId: "water", kind: "Электрические ТЭНовые и электродные (ионные)",
       image: "/catalog/firetube.jpg", summary: "Русские котлы / BERIL: Однофазные РК 2–9 кВт; в каталоге трёхфазные до 133 кВт по серии ЭНЕРГИЯ",
-      powerMinKw: "2", powerMaxKw: "9",
+      powerMinKw: 2, powerMaxKw: 9,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические ТЭНовые и электродные (ионные)", extra: "Сайт прямо заявляет производство ООО «Русские котлы» и показывает BERIL в номенклатуре. Сохраняется одной учётной позицией завод/марки; не объединять с Галан только по похожей технологии.",
@@ -3750,7 +3897,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "russkie-kotly-beril-luch", name: "ЛУЧ", categoryId: "water", kind: "Электрические ТЭНовые и электродные (ионные)",
       image: "/catalog/firetube.jpg", summary: "Русские котлы / BERIL: Однофазные РК 2–9 кВт; в каталоге трёхфазные до 133 кВт по серии ЭНЕРГИЯ",
-      powerMinKw: "2", powerMaxKw: "9",
+      powerMinKw: 2, powerMaxKw: 9,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические ТЭНовые и электродные (ионные)", extra: "Сайт прямо заявляет производство ООО «Русские котлы» и показывает BERIL в номенклатуре. Сохраняется одной учётной позицией завод/марки; не объединять с Галан только по похожей технологии.",
@@ -3759,7 +3906,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "russkie-kotly-beril-energiya", name: "ЭНЕРГИЯ", categoryId: "water", kind: "Электрические ТЭНовые и электродные (ионные)",
       image: "/catalog/firetube.jpg", summary: "Русские котлы / BERIL: Однофазные РК 2–9 кВт; в каталоге трёхфазные до 133 кВт по серии ЭНЕРГИЯ",
-      powerMinKw: "2", powerMaxKw: "9",
+      powerMinKw: 2, powerMaxKw: 133,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические ТЭНовые и электродные (ионные)", extra: "Сайт прямо заявляет производство ООО «Русские котлы» и показывает BERIL в номенклатуре. Сохраняется одной учётной позицией завод/марки; не объединять с Галан только по похожей технологии.",
@@ -3768,7 +3915,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "russkie-kotly-beril-beril", name: "BERIL", categoryId: "water", kind: "Электрические ТЭНовые и электродные (ионные)",
       image: "/catalog/firetube.jpg", summary: "Русские котлы / BERIL: Однофазные РК 2–9 кВт; в каталоге трёхфазные до 133 кВт по серии ЭНЕРГИЯ",
-      powerMinKw: "2", powerMaxKw: "9",
+      powerMinKw: 2, powerMaxKw: 9,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические ТЭНовые и электродные (ионные)", extra: "Сайт прямо заявляет производство ООО «Русские котлы» и показывает BERIL в номенклатуре. Сохраняется одной учётной позицией завод/марки; не объединять с Галан только по похожей технологии.",
@@ -3777,7 +3924,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "russkie-kotly-beril-beril-ion", name: "BERIL Ion", categoryId: "water", kind: "Электрические ТЭНовые и электродные (ионные)",
       image: "/catalog/firetube.jpg", summary: "Русские котлы / BERIL: Однофазные РК 2–9 кВт; в каталоге трёхфазные до 133 кВт по серии ЭНЕРГИЯ",
-      powerMinKw: "2", powerMaxKw: "9",
+      powerMinKw: 2, powerMaxKw: 9,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические ТЭНовые и электродные (ионные)", extra: "Сайт прямо заявляет производство ООО «Русские котлы» и показывает BERIL в номенклатуре. Сохраняется одной учётной позицией завод/марки; не объединять с Галан только по похожей технологии.",
@@ -3906,7 +4053,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "teplodar-kupper-pro", name: "Куппер ПРО", categoryId: "water", kind: "Твердотопливные",
       image: "/catalog/firetube.jpg", summary: "Теплодар: ПРО-16 — 16 кВт; ЭКСПЕРТ-15 — 15 кВт; СПУТНИК-9 — 9 кВт",
-      powerMinKw: "9", powerMaxKw: "16",
+      powerMinKw: 16, powerMaxKw: 16,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "solid"], feature: "Твердотопливные", extra: "Куппер — линейка Теплодар, не самостоятельный производитель.",
@@ -3915,7 +4062,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "teplodar-ekspert", name: "ЭКСПЕРТ", categoryId: "water", kind: "Твердотопливные",
       image: "/catalog/firetube.jpg", summary: "Теплодар: ПРО-16 — 16 кВт; ЭКСПЕРТ-15 — 15 кВт; СПУТНИК-9 — 9 кВт",
-      powerMinKw: "9", powerMaxKw: "16",
+      powerMinKw: 15, powerMaxKw: 15,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "solid"], feature: "Твердотопливные", extra: "Куппер — линейка Теплодар, не самостоятельный производитель.",
@@ -3924,7 +4071,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "teplodar-praktik", name: "ПРАКТИК", categoryId: "water", kind: "Твердотопливные",
       image: "/catalog/firetube.jpg", summary: "Теплодар: ПРО-16 — 16 кВт; ЭКСПЕРТ-15 — 15 кВт; СПУТНИК-9 — 9 кВт",
-      powerMinKw: "9", powerMaxKw: "16",
+      powerMinKw: 9, powerMaxKw: 16,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "solid"], feature: "Твердотопливные", extra: "Куппер — линейка Теплодар, не самостоятельный производитель.",
@@ -3933,7 +4080,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "teplodar-karbo", name: "КАРБО", categoryId: "water", kind: "Твердотопливные",
       image: "/catalog/firetube.jpg", summary: "Теплодар: ПРО-16 — 16 кВт; ЭКСПЕРТ-15 — 15 кВт; СПУТНИК-9 — 9 кВт",
-      powerMinKw: "9", powerMaxKw: "16",
+      powerMinKw: 9, powerMaxKw: 16,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "solid"], feature: "Твердотопливные", extra: "Куппер — линейка Теплодар, не самостоятельный производитель.",
@@ -3942,7 +4089,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "teplodar-sputnik", name: "СПУТНИК", categoryId: "water", kind: "Твердотопливные",
       image: "/catalog/firetube.jpg", summary: "Теплодар: ПРО-16 — 16 кВт; ЭКСПЕРТ-15 — 15 кВт; СПУТНИК-9 — 9 кВт",
-      powerMinKw: "9", powerMaxKw: "16",
+      powerMinKw: 9, powerMaxKw: 9,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "solid"], feature: "Твердотопливные", extra: "Куппер — линейка Теплодар, не самостоятельный производитель.",
@@ -4001,7 +4148,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "trayan-tr", name: "ТР", categoryId: "water", kind: "Твердотопливные длительного горения",
       image: "/catalog/firetube.jpg", summary: "ТРАЯН: На главной: бытовые 10–30; промышленные 120–300 кВт",
-      powerMinKw: "120", powerMaxKw: "300",
+      powerMinKw: 120, powerMaxKw: 300,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные длительного горения", extra: "Подробная проверка 25.11.2026; границы — в статусе и источниках",
@@ -4010,7 +4157,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "trayan-tm", name: "Тм", categoryId: "water", kind: "Твердотопливные длительного горения",
       image: "/catalog/firetube.jpg", summary: "ТРАЯН: На главной: бытовые 10–30; промышленные 120–300 кВт",
-      powerMinKw: "120", powerMaxKw: "300",
+      powerMinKw: 120, powerMaxKw: 300,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные длительного горения", extra: "Подробная проверка 25.11.2026; границы — в статусе и источниках",
@@ -4189,7 +4336,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "aic-nesta", name: "Nesta", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "AIC: Nesta: 120–300 кВт (диапазон серии по официальной карточке)",
-      powerMinKw: "120", powerMaxKw: "300",
+      powerMinKw: 120, powerMaxKw: 300,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные, конденсационные", extra: "Изготовление в Польше прямо описано производителем; Nesta — серия, не отдельный изготовитель.",
@@ -4205,7 +4352,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "alarko-aldens-w", name: "Aldens W", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Alarko: Aldens W: 65–150 кВт на единицу; каскад до 2400 кВт отдельно",
-      powerMinKw: "65", powerMaxKw: "150",
+      powerMinKw: 65, powerMaxKw: 150,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные, конденсационные", extra: "Не выводить мощность одного котла 2400 кВт из мощности каскада.",
@@ -4255,7 +4402,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "atag-xl", name: "XL", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "ATAG: XL: максимальные мощности типоразмеров 65,4–180,3 кВт при 80/60°C по технической документации",
-      powerMinKw: "65", powerMaxKw: "180",
+      powerMinKw: 65.4, powerMaxKw: 180.3,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 60, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные, конденсационные", extra: "Документ содержит названия исполнений F/W; разнести варианты. Мощность зависит от температурного режима.",
@@ -4361,7 +4508,15 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные", extra: "Не путать название газогенераторный с природным газом: топливо — древесина.",
-      sizes: [], sizesNote: "ATTACK: DPX: номиналы 25/30/35/40/45/80/100 кВт", aliases: ["attack"],
+      sizes: [
+      { id: "attack-dpx-s0", name: "DPX 25", powerKw: 25, steamKgH: null },
+      { id: "attack-dpx-s1", name: "DPX 30", powerKw: 30, steamKgH: null },
+      { id: "attack-dpx-s2", name: "DPX 35", powerKw: 35, steamKgH: null },
+      { id: "attack-dpx-s3", name: "DPX 40", powerKw: 40, steamKgH: null },
+      { id: "attack-dpx-s4", name: "DPX 45", powerKw: 45, steamKgH: null },
+      { id: "attack-dpx-s5", name: "DPX 80", powerKw: 80, steamKgH: null },
+      { id: "attack-dpx-s6", name: "DPX 100", powerKw: 100, steamKgH: null },
+    ], sizesNote: "ATTACK: DPX: номиналы 25/30/35/40/45/80/100 кВт", aliases: ["attack"],
     },
     {
       id: "attack-dpx-combi-pellet", name: "DPX COMBI PELLET", categoryId: "water", kind: "Водогрейные",
@@ -4370,7 +4525,15 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные", extra: "Не путать название газогенераторный с природным газом: топливо — древесина.",
-      sizes: [], sizesNote: "ATTACK: DPX: номиналы 25/30/35/40/45/80/100 кВт", aliases: ["attack"],
+      sizes: [
+      { id: "attack-dpx-combi-pellet-s0", name: "DPX COMBI PELLET 25", powerKw: 25, steamKgH: null },
+      { id: "attack-dpx-combi-pellet-s1", name: "DPX COMBI PELLET 30", powerKw: 30, steamKgH: null },
+      { id: "attack-dpx-combi-pellet-s2", name: "DPX COMBI PELLET 35", powerKw: 35, steamKgH: null },
+      { id: "attack-dpx-combi-pellet-s3", name: "DPX COMBI PELLET 40", powerKw: 40, steamKgH: null },
+      { id: "attack-dpx-combi-pellet-s4", name: "DPX COMBI PELLET 45", powerKw: 45, steamKgH: null },
+      { id: "attack-dpx-combi-pellet-s5", name: "DPX COMBI PELLET 80", powerKw: 80, steamKgH: null },
+      { id: "attack-dpx-combi-pellet-s6", name: "DPX COMBI PELLET 100", powerKw: 100, steamKgH: null },
+    ], sizesNote: "ATTACK: DPX: номиналы 25/30/35/40/45/80/100 кВт", aliases: ["attack"],
     },
     ],
   },
@@ -4425,7 +4588,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baymak-duotec", name: "DUOTEC", categoryId: "water", kind: "Газовые конденсационные",
       image: "/catalog/firetube.jpg", summary: "Baymak: DUOTEC — заявленная линейка до 45 кВт; DUOTEC 42 DHW: отопление 42 кВт при 50/30 °C, 38,7 кВт при 80/60 °C.",
-      powerMinKw: null, powerMaxKw: "45",
+      powerMinKw: null, powerMaxKw: 45,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 30, pressureNote: null,
       fuels: ["gas"], feature: "Газовые конденсационные", extra: "Сохранять отдельный бренд.",
@@ -4434,7 +4597,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baymak-duotec-plus", name: "DUOTEC PLUS", categoryId: "water", kind: "Газовые конденсационные",
       image: "/catalog/firetube.jpg", summary: "Baymak: DUOTEC — заявленная линейка до 45 кВт; DUOTEC 42 DHW: отопление 42 кВт при 50/30 °C, 38,7 кВт при 80/60 °C.",
-      powerMinKw: null, powerMaxKw: "45",
+      powerMinKw: null, powerMaxKw: 45,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 30, pressureNote: null,
       fuels: ["gas"], feature: "Газовые конденсационные", extra: "Сохранять отдельный бренд.",
@@ -4443,7 +4606,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baymak-duotec-compact", name: "DUOTEC COMPACT", categoryId: "water", kind: "Газовые конденсационные",
       image: "/catalog/firetube.jpg", summary: "Baymak: DUOTEC — заявленная линейка до 45 кВт; DUOTEC 42 DHW: отопление 42 кВт при 50/30 °C, 38,7 кВт при 80/60 °C.",
-      powerMinKw: null, powerMaxKw: "45",
+      powerMinKw: null, powerMaxKw: 45,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 30, pressureNote: null,
       fuels: ["gas"], feature: "Газовые конденсационные", extra: "Сохранять отдельный бренд.",
@@ -4452,7 +4615,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "baymak-lunatec", name: "LUNATEC", categoryId: "water", kind: "Газовые конденсационные",
       image: "/catalog/firetube.jpg", summary: "Baymak: DUOTEC — заявленная линейка до 45 кВт; DUOTEC 42 DHW: отопление 42 кВт при 50/30 °C, 38,7 кВт при 80/60 °C.",
-      powerMinKw: null, powerMaxKw: "45",
+      powerMinKw: null, powerMaxKw: 45,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 30, pressureNote: null,
       fuels: ["gas"], feature: "Газовые конденсационные", extra: "Сохранять отдельный бренд.",
@@ -4500,7 +4663,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "br-tje-wgb", name: "WGB", categoryId: "water", kind: "Газовые конденсационные",
       image: "/catalog/firetube.jpg", summary: "Brötje: WGB 2,9–38 кВт — диапазон работы семейства",
-      powerMinKw: "2", powerMaxKw: "38",
+      powerMinKw: 2.9, powerMaxKw: 38,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые конденсационные", extra: "Собственное производство WGB в Rastede.",
@@ -4509,7 +4672,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "br-tje-wgb-k", name: "WGB-K", categoryId: "water", kind: "Газовые конденсационные",
       image: "/catalog/firetube.jpg", summary: "Brötje: WGB 2,9–38 кВт — диапазон работы семейства",
-      powerMinKw: "2", powerMaxKw: "38",
+      powerMinKw: 2.9, powerMaxKw: 38,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые конденсационные", extra: "Собственное производство WGB в Rastede.",
@@ -4525,7 +4688,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "bsg-caldaie-a-gas-rinnova-adaptive", name: "RinNova Adaptive", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Biasi: RinNova Adaptive: исполнения 16/20/30 SV и 25/30/35 S. Пример 30S A+: отопление 25,6 кВт при 60/80 °C или 28,3 кВт при 30/50 °C; мощность ГВС отдельно.\nSavio: Futura 3: 35–150 кВт; Powercond: 115–620 кВт — отдельные котельные серии.",
-      powerMinKw: "35", powerMaxKw: "620",
+      powerMinKw: 35, powerMaxKw: 620,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 80, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Объединить карточки изготовителя; сохранить все ранее собранные серии и диапазоны раздельно по марке. Не заменять завод на материнскую BSG Group S.r.l.; Не смешивать действующие модели с разделом fuori produzione. Числа в обозначениях S не",
@@ -4534,7 +4697,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "bsg-caldaie-a-gas-rinnova-adaptive-tank-savio-inoxdens-moo", name: "RinNova Adaptive Tank\nSavio: InoxDens Moon", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Biasi: RinNova Adaptive: исполнения 16/20/30 SV и 25/30/35 S. Пример 30S A+: отопление 25,6 кВт при 60/80 °C или 28,3 кВт при 30/50 °C; мощность ГВС отдельно.\nSavio: Futura 3: 35–150 кВт; Powercond: 115–620 кВт — отдельные котельные серии.",
-      powerMinKw: "35", powerMaxKw: "620",
+      powerMinKw: 35, powerMaxKw: 620,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 80, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Объединить карточки изготовителя; сохранить все ранее собранные серии и диапазоны раздельно по марке. Не заменять завод на материнскую BSG Group S.r.l.; Не смешивать действующие модели с разделом fuori produzione. Числа в обозначениях S не",
@@ -4543,7 +4706,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "bsg-caldaie-a-gas-idrogenius", name: "Idrogenius", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Biasi: RinNova Adaptive: исполнения 16/20/30 SV и 25/30/35 S. Пример 30S A+: отопление 25,6 кВт при 60/80 °C или 28,3 кВт при 30/50 °C; мощность ГВС отдельно.\nSavio: Futura 3: 35–150 кВт; Powercond: 115–620 кВт — отдельные котельные серии.",
-      powerMinKw: "35", powerMaxKw: "620",
+      powerMinKw: 35, powerMaxKw: 620,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 80, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Объединить карточки изготовителя; сохранить все ранее собранные серии и диапазоны раздельно по марке. Не заменять завод на материнскую BSG Group S.r.l.; Не смешивать действующие модели с разделом fuori produzione. Числа в обозначениях S не",
@@ -4552,7 +4715,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "bsg-caldaie-a-gas-futura-3", name: "Futura 3", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Biasi: RinNova Adaptive: исполнения 16/20/30 SV и 25/30/35 S. Пример 30S A+: отопление 25,6 кВт при 60/80 °C или 28,3 кВт при 30/50 °C; мощность ГВС отдельно.\nSavio: Futura 3: 35–150 кВт; Powercond: 115–620 кВт — отдельные котельные серии.",
-      powerMinKw: "35", powerMaxKw: "620",
+      powerMinKw: 35, powerMaxKw: 150,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 80, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Объединить карточки изготовителя; сохранить все ранее собранные серии и диапазоны раздельно по марке. Не заменять завод на материнскую BSG Group S.r.l.; Не смешивать действующие модели с разделом fuori produzione. Числа в обозначениях S не",
@@ -4561,7 +4724,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "bsg-caldaie-a-gas-powercond", name: "Powercond", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Biasi: RinNova Adaptive: исполнения 16/20/30 SV и 25/30/35 S. Пример 30S A+: отопление 25,6 кВт при 60/80 °C или 28,3 кВт при 30/50 °C; мощность ГВС отдельно.\nSavio: Futura 3: 35–150 кВт; Powercond: 115–620 кВт — отдельные котельные серии.",
-      powerMinKw: "35", powerMaxKw: "620",
+      powerMinKw: 115, powerMaxKw: 620,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: 80, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Объединить карточки изготовителя; сохранить все ранее собранные серии и диапазоны раздельно по марке. Не заменять завод на материнскую BSG Group S.r.l.; Не смешивать действующие модели с разделом fuori produzione. Числа в обозначениях S не",
@@ -4611,7 +4774,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "centrometal-eko-ck-p", name: "EKO-CK P", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Centrometal: EKO-CK P: 14–110 кВт",
-      powerMinKw: "14", powerMaxKw: "110",
+      powerMinKw: 14, powerMaxKw: 110,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["diesel", "solid"], feature: "Водогрейные", extra: "EKO-CK P — модельная серия Centrometal, не отдельная марка/производитель.",
@@ -4620,7 +4783,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "centrometal-eko-ckb-p", name: "EKO-CKB P", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Centrometal: EKO-CK P: 14–110 кВт",
-      powerMinKw: "14", powerMaxKw: "110",
+      powerMinKw: 14, powerMaxKw: 110,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["diesel", "solid"], feature: "Водогрейные", extra: "EKO-CK P — модельная серия Centrometal, не отдельная марка/производитель.",
@@ -4738,20 +4901,30 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ctc-ecominiel", name: "EcoMiniEl", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "CTC: EcoMiniEl до9 кВт; CTC EL 9/15/26/42 кВт как дополнительный нагрев.",
-      powerMinKw: null, powerMaxKw: "9",
+      powerMinKw: null, powerMaxKw: 9,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "В карточках разделять полноценный котёл и блок дополнительного нагрева теплового насоса.",
-      sizes: [], sizesNote: "CTC: EcoMiniEl до9 кВт; CTC EL 9/15/26/42 кВт как дополнительный нагрев.", aliases: ["ctc", "стс", "ctc heating"],
+      sizes: [
+      { id: "ctc-ecominiel-s0", name: "EcoMiniEl 9", powerKw: 9, steamKgH: null },
+      { id: "ctc-ecominiel-s1", name: "EcoMiniEl 15", powerKw: 15, steamKgH: null },
+      { id: "ctc-ecominiel-s2", name: "EcoMiniEl 26", powerKw: 26, steamKgH: null },
+      { id: "ctc-ecominiel-s3", name: "EcoMiniEl 42", powerKw: 42, steamKgH: null },
+    ], sizesNote: "CTC: EcoMiniEl до9 кВт; CTC EL 9/15/26/42 кВт как дополнительный нагрев.", aliases: ["ctc", "стс", "ctc heating"],
     },
     {
       id: "ctc-el", name: "EL", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "CTC: EcoMiniEl до9 кВт; CTC EL 9/15/26/42 кВт как дополнительный нагрев.",
-      powerMinKw: null, powerMaxKw: "9",
+      powerMinKw: null, powerMaxKw: 9,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "В карточках разделять полноценный котёл и блок дополнительного нагрева теплового насоса.",
-      sizes: [], sizesNote: "CTC: EcoMiniEl до9 кВт; CTC EL 9/15/26/42 кВт как дополнительный нагрев.", aliases: ["ctc", "стс", "ctc heating"],
+      sizes: [
+      { id: "ctc-el-s0", name: "EL 9", powerKw: 9, steamKgH: null },
+      { id: "ctc-el-s1", name: "EL 15", powerKw: 15, steamKgH: null },
+      { id: "ctc-el-s2", name: "EL 26", powerKw: 26, steamKgH: null },
+      { id: "ctc-el-s3", name: "EL 42", powerKw: 42, steamKgH: null },
+    ], sizesNote: "CTC: EcoMiniEl до9 кВт; CTC EL 9/15/26/42 кВт как дополнительный нагрев.", aliases: ["ctc", "стс", "ctc heating"],
     },
     ],
   },
@@ -5041,7 +5214,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ecotermal-eco-ts", name: "ECO TS", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "Ecotermal: ECO TS: 2–24 кВт; ECO LCD: 3–24 кВт",
-      powerMinKw: "2", powerMaxKw: "24",
+      powerMinKw: 2, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Разделять отопительный, комбинированный и модуль для ГВС по паспортному назначению.",
@@ -5050,7 +5223,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ecotermal-eco-ts-combi", name: "ECO TS Combi", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "Ecotermal: ECO TS: 2–24 кВт; ECO LCD: 3–24 кВт",
-      powerMinKw: "2", powerMaxKw: "24",
+      powerMinKw: 2, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Разделять отопительный, комбинированный и модуль для ГВС по паспортному назначению.",
@@ -5059,7 +5232,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ecotermal-eco-lcd", name: "ECO LCD", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "Ecotermal: ECO TS: 2–24 кВт; ECO LCD: 3–24 кВт",
-      powerMinKw: "2", powerMaxKw: "24",
+      powerMinKw: 3, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Разделять отопительный, комбинированный и модуль для ГВС по паспортному назначению.",
@@ -5281,7 +5454,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "fondital-itaca", name: "ITACA", categoryId: "water", kind: "Газовые традиционные и конденсационные",
       image: "/catalog/firetube.jpg", summary: "Fondital: ITACA CH KR: 45–150 кВт; каскад до 900 кВт\nNova Florida: Диапазон в этой проверке не сверен",
-      powerMinKw: "45", powerMaxKw: "150",
+      powerMinKw: 45, powerMaxKw: 150,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые традиционные и конденсационные", extra: "Сохранены разные марки и их ряды. Российская площадка/ООО «Фондиталь» не отождествляется автоматически с итальянским юрлицом; изготовитель конкретной локальной серии уточняется по паспорту.; Nova Florida — отдельный бренд; каскадную мощност",
@@ -5290,7 +5463,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "fondital-bali-nova-florida-drago-dual", name: "BALI\nNova Florida: Drago Dual", categoryId: "water", kind: "Газовые традиционные и конденсационные",
       image: "/catalog/firetube.jpg", summary: "Fondital: ITACA CH KR: 45–150 кВт; каскад до 900 кВт\nNova Florida: Диапазон в этой проверке не сверен",
-      powerMinKw: "45", powerMaxKw: "150",
+      powerMinKw: 45, powerMaxKw: 150,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые традиционные и конденсационные", extra: "Сохранены разные марки и их ряды. Российская площадка/ООО «Фондиталь» не отождествляется автоматически с итальянским юрлицом; изготовитель конкретной локальной серии уточняется по паспорту.; Nova Florida — отдельный бренд; каскадную мощност",
@@ -5299,7 +5472,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "fondital-gazovye-nastennye-i-kondensacionnye-seri", name: "газовые настенные и конденсационные серии каталога", categoryId: "water", kind: "Газовые традиционные и конденсационные",
       image: "/catalog/firetube.jpg", summary: "Fondital: ITACA CH KR: 45–150 кВт; каскад до 900 кВт\nNova Florida: Диапазон в этой проверке не сверен",
-      powerMinKw: "45", powerMaxKw: "150",
+      powerMinKw: 45, powerMaxKw: 150,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые традиционные и конденсационные", extra: "Сохранены разные марки и их ряды. Российская площадка/ООО «Фондиталь» не отождествляется автоматически с итальянским юрлицом; изготовитель конкретной локальной серии уточняется по паспорту.; Nova Florida — отдельный бренд; каскадную мощност",
@@ -5335,7 +5508,13 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные пеллетные", extra: "У бренда есть также баки/водонагреватели; выделять именно kotły c.o. В каталоге встречаются более крупные типоразмеры, их проверять отдельно.",
-      sizes: [], sizesNote: "Galmet: Genesis Plus KPP: 10/15/20/25/34 кВт на проверенной карточке", aliases: ["galmet"],
+      sizes: [
+      { id: "galmet-genesis-plus-kpp-s0", name: "Genesis Plus KPP 10", powerKw: 10, steamKgH: null },
+      { id: "galmet-genesis-plus-kpp-s1", name: "Genesis Plus KPP 15", powerKw: 15, steamKgH: null },
+      { id: "galmet-genesis-plus-kpp-s2", name: "Genesis Plus KPP 20", powerKw: 20, steamKgH: null },
+      { id: "galmet-genesis-plus-kpp-s3", name: "Genesis Plus KPP 25", powerKw: 25, steamKgH: null },
+      { id: "galmet-genesis-plus-kpp-s4", name: "Genesis Plus KPP 34", powerKw: 34, steamKgH: null },
+    ], sizesNote: "Galmet: Genesis Plus KPP: 10/15/20/25/34 кВт на проверенной карточке", aliases: ["galmet"],
     },
     ],
   },
@@ -5347,7 +5526,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ghidini-benvenuto-maxi-16", name: "Maxi 16", categoryId: "water", kind: "Электрические парогенераторы",
       image: "/catalog/firetube.jpg", summary: "Ghidini Benvenuto: Maxi 24: 6–22 кВт; Maxi 60: 15–60 кВт (электрическая мощность, не кг/ч)",
-      powerMinKw: "6", powerMaxKw: "60",
+      powerMinKw: 6, powerMaxKw: 22,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические парогенераторы", extra: "Малые технологические парогенераторы вести отдельным подтипом; утюги и гладильные столы не добавлять как котлы.",
@@ -5356,7 +5535,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ghidini-benvenuto-maxi-24", name: "Maxi 24", categoryId: "water", kind: "Электрические парогенераторы",
       image: "/catalog/firetube.jpg", summary: "Ghidini Benvenuto: Maxi 24: 6–22 кВт; Maxi 60: 15–60 кВт (электрическая мощность, не кг/ч)",
-      powerMinKw: "6", powerMaxKw: "60",
+      powerMinKw: 6, powerMaxKw: 22,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические парогенераторы", extra: "Малые технологические парогенераторы вести отдельным подтипом; утюги и гладильные столы не добавлять как котлы.",
@@ -5365,7 +5544,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ghidini-benvenuto-maxi-60", name: "Maxi 60", categoryId: "water", kind: "Электрические парогенераторы",
       image: "/catalog/firetube.jpg", summary: "Ghidini Benvenuto: Maxi 24: 6–22 кВт; Maxi 60: 15–60 кВт (электрическая мощность, не кг/ч)",
-      powerMinKw: "6", powerMaxKw: "60",
+      powerMinKw: 6, powerMaxKw: 22,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические парогенераторы", extra: "Малые технологические парогенераторы вести отдельным подтипом; утюги и гладильные столы не добавлять как котлы.",
@@ -5374,7 +5553,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ghidini-benvenuto-maxi-60-combi", name: "Maxi 60 Combi", categoryId: "water", kind: "Электрические парогенераторы",
       image: "/catalog/firetube.jpg", summary: "Ghidini Benvenuto: Maxi 24: 6–22 кВт; Maxi 60: 15–60 кВт (электрическая мощность, не кг/ч)",
-      powerMinKw: "6", powerMaxKw: "60",
+      powerMinKw: 6, powerMaxKw: 22,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические парогенераторы", extra: "Малые технологические парогенераторы вести отдельным подтипом; утюги и гладильные столы не добавлять как котлы.",
@@ -5383,7 +5562,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ghidini-benvenuto-maxi-120", name: "Maxi 120", categoryId: "water", kind: "Электрические парогенераторы",
       image: "/catalog/firetube.jpg", summary: "Ghidini Benvenuto: Maxi 24: 6–22 кВт; Maxi 60: 15–60 кВт (электрическая мощность, не кг/ч)",
-      powerMinKw: "6", powerMaxKw: "60",
+      powerMinKw: 6, powerMaxKw: 22,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические парогенераторы", extra: "Малые технологические парогенераторы вести отдельным подтипом; утюги и гладильные столы не добавлять как котлы.",
@@ -5392,7 +5571,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ghidini-benvenuto-maxi-180", name: "Maxi 180", categoryId: "water", kind: "Электрические парогенераторы",
       image: "/catalog/firetube.jpg", summary: "Ghidini Benvenuto: Maxi 24: 6–22 кВт; Maxi 60: 15–60 кВт (электрическая мощность, не кг/ч)",
-      powerMinKw: "6", powerMaxKw: "60",
+      powerMinKw: 6, powerMaxKw: 22,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические парогенераторы", extra: "Малые технологические парогенераторы вести отдельным подтипом; утюги и гладильные столы не добавлять как котлы.",
@@ -5412,7 +5591,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Отдельная марка Vaillant Group UK; не дублировать по написанию Glowworm.",
-      sizes: [], sizesNote: "Glow-worm: В бытовой Energy есть 12/15/18 кВт; это примеры, не весь диапазон.", aliases: ["glow-worm", "глоу-ворм"],
+      sizes: [
+      { id: "glow-worm-energy-s0", name: "Energy 12", powerKw: 12, steamKgH: null },
+      { id: "glow-worm-energy-s1", name: "Energy 15", powerKw: 15, steamKgH: null },
+      { id: "glow-worm-energy-s2", name: "Energy 18", powerKw: 18, steamKgH: null },
+    ], sizesNote: "Glow-worm: В бытовой Energy есть 12/15/18 кВт; это примеры, не весь диапазон.", aliases: ["glow-worm", "глоу-ворм"],
     },
     {
       id: "glow-worm-ultimate", name: "Ultimate₃", categoryId: "water", kind: "Водогрейные",
@@ -5442,7 +5625,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "grant-vortex-pro", name: "Vortex Pro", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "Grant: Vortex: 15–70 кВт по официальной странице серии.",
-      powerMinKw: "15", powerMaxKw: "70",
+      powerMinKw: 15, powerMaxKw: 70,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["diesel"], feature: "Водогрейные", extra: "Страна указана для бренда/рыночного представительства. Вид жидкого топлива задаётся по паспорту исполнения.",
@@ -5451,7 +5634,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "grant-vortex-eco", name: "Vortex Eco", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "Grant: Vortex: 15–70 кВт по официальной странице серии.",
-      powerMinKw: "15", powerMaxKw: "70",
+      powerMinKw: 15, powerMaxKw: 70,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["diesel"], feature: "Водогрейные", extra: "Страна указана для бренда/рыночного представительства. Вид жидкого топлива задаётся по паспорту исполнения.",
@@ -5460,7 +5643,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "grant-vortex-boiler-house", name: "Vortex Boiler House", categoryId: "block", kind: "Водогрейные",
       image: "/catalog/skid.jpg", summary: "Grant: Vortex: 15–70 кВт по официальной странице серии.",
-      powerMinKw: "15", powerMaxKw: "70",
+      powerMinKw: 15, powerMaxKw: 70,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["diesel"], feature: "Водогрейные", extra: "Страна указана для бренда/рыночного представительства. Вид жидкого топлива задаётся по паспорту исполнения.",
@@ -5476,7 +5659,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gretel-scav", name: "SCAV", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "GRETEL: MINI: 3–6 кВт; CYLAE: 39–130 и 143–260 кВт; TRT1000: 90–350 кВт; TRT2000: 390–740 кВт",
-      powerMinKw: "3", powerMaxKw: "740",
+      powerMinKw: 3, powerMaxKw: 740,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Проверены бытовые и промышленные электрокотлы одного производителя.",
@@ -5485,7 +5668,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gretel-dcsv", name: "DCSV", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "GRETEL: MINI: 3–6 кВт; CYLAE: 39–130 и 143–260 кВт; TRT1000: 90–350 кВт; TRT2000: 390–740 кВт",
-      powerMinKw: "3", powerMaxKw: "740",
+      powerMinKw: 3, powerMaxKw: 740,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Проверены бытовые и промышленные электрокотлы одного производителя.",
@@ -5494,7 +5677,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gretel-mini", name: "MINI", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "GRETEL: MINI: 3–6 кВт; CYLAE: 39–130 и 143–260 кВт; TRT1000: 90–350 кВт; TRT2000: 390–740 кВт",
-      powerMinKw: "3", powerMaxKw: "740",
+      powerMinKw: 3, powerMaxKw: 6,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Проверены бытовые и промышленные электрокотлы одного производителя.",
@@ -5503,7 +5686,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gretel-cylae", name: "CYLAE", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "GRETEL: MINI: 3–6 кВт; CYLAE: 39–130 и 143–260 кВт; TRT1000: 90–350 кВт; TRT2000: 390–740 кВт",
-      powerMinKw: "3", powerMaxKw: "740",
+      powerMinKw: 143, powerMaxKw: 260,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Проверены бытовые и промышленные электрокотлы одного производителя.",
@@ -5512,7 +5695,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gretel-trt1000", name: "TRT1000", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "GRETEL: MINI: 3–6 кВт; CYLAE: 39–130 и 143–260 кВт; TRT1000: 90–350 кВт; TRT2000: 390–740 кВт",
-      powerMinKw: "3", powerMaxKw: "740",
+      powerMinKw: 90, powerMaxKw: 350,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Проверены бытовые и промышленные электрокотлы одного производителя.",
@@ -5521,7 +5704,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gretel-trt2000", name: "TRT2000", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "GRETEL: MINI: 3–6 кВт; CYLAE: 39–130 и 143–260 кВт; TRT1000: 90–350 кВт; TRT2000: 390–740 кВт",
-      powerMinKw: "3", powerMaxKw: "740",
+      powerMinKw: 390, powerMaxKw: 740,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Проверены бытовые и промышленные электрокотлы одного производителя.",
@@ -5605,7 +5788,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hansa-heiztechnik-pega", name: "PEGA", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "HANSA Heiztechnik: Диапазон не сверен по текущему каталогу.\nHB 13–56 кВт; 5: 12–60; HBG 15–100; 18: 100–240 кВт",
-      powerMinKw: "13", powerMaxKw: "240",
+      powerMinKw: 13, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные", extra: "Не путать с одноимёнными марками бытовой техники или арматуры.\nДополнить существующую карточку котлов HANSA.",
@@ -5614,7 +5797,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hansa-heiztechnik-tantum", name: "TANTUM", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "HANSA Heiztechnik: Диапазон не сверен по текущему каталогу.\nHB 13–56 кВт; 5: 12–60; HBG 15–100; 18: 100–240 кВт",
-      powerMinKw: "13", powerMaxKw: "240",
+      powerMinKw: 13, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные", extra: "Не путать с одноимёнными марками бытовой техники или арматуры.\nДополнить существующую карточку котлов HANSA.",
@@ -5623,7 +5806,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hansa-heiztechnik-integra", name: "Integra", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "HANSA Heiztechnik: Диапазон не сверен по текущему каталогу.\nHB 13–56 кВт; 5: 12–60; HBG 15–100; 18: 100–240 кВт",
-      powerMinKw: "13", powerMaxKw: "240",
+      powerMinKw: 13, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные", extra: "Не путать с одноимёнными марками бытовой техники или арматуры.\nДополнить существующую карточку котлов HANSA.",
@@ -5632,7 +5815,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hansa-heiztechnik-snd-hb", name: "SND\nHB", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "HANSA Heiztechnik: Диапазон не сверен по текущему каталогу.\nHB 13–56 кВт; 5: 12–60; HBG 15–100; 18: 100–240 кВт",
-      powerMinKw: "13", powerMaxKw: "240",
+      powerMinKw: 13, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные", extra: "Не путать с одноимёнными марками бытовой техники или арматуры.\nДополнить существующую карточку котлов HANSA.",
@@ -5641,7 +5824,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hansa-heiztechnik-hbg", name: "HBG", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "HANSA Heiztechnik: Диапазон не сверен по текущему каталогу.\nHB 13–56 кВт; 5: 12–60; HBG 15–100; 18: 100–240 кВт",
-      powerMinKw: "13", powerMaxKw: "240",
+      powerMinKw: 13, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные", extra: "Не путать с одноимёнными марками бытовой техники или арматуры.\nДополнить существующую карточку котлов HANSA.",
@@ -5650,7 +5833,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hansa-heiztechnik-18", name: "18", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "HANSA Heiztechnik: Диапазон не сверен по текущему каталогу.\nHB 13–56 кВт; 5: 12–60; HBG 15–100; 18: 100–240 кВт",
-      powerMinKw: "13", powerMaxKw: "240",
+      powerMinKw: 13, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные", extra: "Не путать с одноимёнными марками бытовой техники или арматуры.\nДополнить существующую карточку котлов HANSA.",
@@ -5659,7 +5842,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hansa-heiztechnik-hsp", name: "HSP", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "HANSA Heiztechnik: Диапазон не сверен по текущему каталогу.\nHB 13–56 кВт; 5: 12–60; HBG 15–100; 18: 100–240 кВт",
-      powerMinKw: "13", powerMaxKw: "240",
+      powerMinKw: 13, powerMaxKw: 240,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные", extra: "Не путать с одноимёнными марками бытовой техники или арматуры.\nДополнить существующую карточку котлов HANSA.",
@@ -5675,7 +5858,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "heizomat-rhk-ak", name: "RHK-AK", categoryId: "water", kind: "Водогрейные на биомассе",
       image: "/catalog/firetube.jpg", summary: "Heizomat: RHK-AK: 30–990 кВт; HSK-RA: 15–200 кВт (заголовки каталогов)",
-      powerMinKw: "15", powerMaxKw: "990",
+      powerMinKw: 30, powerMaxKw: 990,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на биомассе", extra: "Обозначение RHK-AK 1000 не равно полезной мощности 1000 кВт: карточка указывает до 990 кВт.",
@@ -5684,7 +5867,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "heizomat-hsk-ra", name: "HSK-RA", categoryId: "water", kind: "Водогрейные на биомассе",
       image: "/catalog/firetube.jpg", summary: "Heizomat: RHK-AK: 30–990 кВт; HSK-RA: 15–200 кВт (заголовки каталогов)",
-      powerMinKw: "15", powerMaxKw: "990",
+      powerMinKw: 15, powerMaxKw: 200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на биомассе", extra: "Обозначение RHK-AK 1000 не равно полезной мощности 1000 кВт: карточка указывает до 990 кВт.",
@@ -5700,11 +5883,16 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "herz-energietechnik-firematic", name: "firematic", categoryId: "water", kind: "Водогрейные на биомассе",
       image: "/catalog/firetube.jpg", summary: "HERZ Energietechnik: firematic 20–60: номинальные типоразмеры 20/35/45/60 кВт; рабочий диапазон линейки 6–60 кВт",
-      powerMinKw: "6", powerMaxKw: "60",
+      powerMinKw: 6, powerMaxKw: 60,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на биомассе", extra: "Не путать котлы HERZ Energietechnik с одной только арматурой HERZ.",
-      sizes: [], sizesNote: "HERZ Energietechnik: firematic 20–60: номинальные типоразмеры 20/35/45/60 кВт; рабочий диапазон линейки 6–60 кВт", aliases: ["herz energietechnik", "herz"],
+      sizes: [
+      { id: "herz-energietechnik-firematic-s0", name: "firematic 20", powerKw: 20, steamKgH: null },
+      { id: "herz-energietechnik-firematic-s1", name: "firematic 35", powerKw: 35, steamKgH: null },
+      { id: "herz-energietechnik-firematic-s2", name: "firematic 45", powerKw: 45, steamKgH: null },
+      { id: "herz-energietechnik-firematic-s3", name: "firematic 60", powerKw: 60, steamKgH: null },
+    ], sizesNote: "HERZ Energietechnik: firematic 20–60: номинальные типоразмеры 20/35/45/60 кВт; рабочий диапазон линейки 6–60 кВт", aliases: ["herz energietechnik", "herz"],
     },
     ],
   },
@@ -5716,7 +5904,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hks-lazar-smartfire", name: "SmartFire", categoryId: "water", kind: "Водогрейные пеллетные",
       image: "/catalog/firetube.jpg", summary: "HKS Lazar: SmartFire: типоразмеры 11/15/22/31/41; SmartFire 11 — рабочая мощность 3,3–11 кВт",
-      powerMinKw: "3", powerMaxKw: "11",
+      powerMinKw: 3.3, powerMaxKw: 11,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные пеллетные", extra: "Доп. официальная карточка SmartFire 11/130 подтверждает рабочую мощность.",
@@ -5725,7 +5913,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hks-lazar-smartfire-combi", name: "SmartFire Combi", categoryId: "water", kind: "Водогрейные пеллетные",
       image: "/catalog/firetube.jpg", summary: "HKS Lazar: SmartFire: типоразмеры 11/15/22/31/41; SmartFire 11 — рабочая мощность 3,3–11 кВт",
-      powerMinKw: "3", powerMaxKw: "11",
+      powerMinKw: 3.3, powerMaxKw: 11,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные пеллетные", extra: "Доп. официальная карточка SmartFire 11/130 подтверждает рабочую мощность.",
@@ -5734,7 +5922,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hks-lazar-dspell", name: "DSpell", categoryId: "water", kind: "Водогрейные пеллетные",
       image: "/catalog/firetube.jpg", summary: "HKS Lazar: SmartFire: типоразмеры 11/15/22/31/41; SmartFire 11 — рабочая мощность 3,3–11 кВт",
-      powerMinKw: "3", powerMaxKw: "11",
+      powerMinKw: 3.3, powerMaxKw: 11,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные пеллетные", extra: "Доп. официальная карточка SmartFire 11/130 подтверждает рабочую мощность.",
@@ -5743,7 +5931,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hks-lazar-dscombi", name: "DSCombi", categoryId: "water", kind: "Водогрейные пеллетные",
       image: "/catalog/firetube.jpg", summary: "HKS Lazar: SmartFire: типоразмеры 11/15/22/31/41; SmartFire 11 — рабочая мощность 3,3–11 кВт",
-      powerMinKw: "3", powerMaxKw: "11",
+      powerMinKw: 3.3, powerMaxKw: 11,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные пеллетные", extra: "Доп. официальная карточка SmartFire 11/130 подтверждает рабочую мощность.",
@@ -5800,7 +5988,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ideal-heating-commercial-evomax-2", name: "Evomax 2", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Ideal Heating (Commercial): Evomax 2: 30–150 кВт; Evojet: 150–3000 кВт; Vanguard L: 420–7000 кВт (номиналы конкретных серий)",
-      powerMinKw: "30", powerMaxKw: "7000",
+      powerMinKw: 30, powerMaxKw: 150,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные, конденсационные", extra: "Мощность каскада не выдавать за мощность одного котла.",
@@ -5809,7 +5997,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ideal-heating-commercial-imax-xtra-2", name: "Imax Xtra 2", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Ideal Heating (Commercial): Evomax 2: 30–150 кВт; Evojet: 150–3000 кВт; Vanguard L: 420–7000 кВт (номиналы конкретных серий)",
-      powerMinKw: "30", powerMaxKw: "7000",
+      powerMinKw: 30, powerMaxKw: 7000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные, конденсационные", extra: "Мощность каскада не выдавать за мощность одного котла.",
@@ -5818,7 +6006,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ideal-heating-commercial-imax-xtra-el", name: "Imax Xtra EL", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Ideal Heating (Commercial): Evomax 2: 30–150 кВт; Evojet: 150–3000 кВт; Vanguard L: 420–7000 кВт (номиналы конкретных серий)",
-      powerMinKw: "30", powerMaxKw: "7000",
+      powerMinKw: 30, powerMaxKw: 7000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные, конденсационные", extra: "Мощность каскада не выдавать за мощность одного котла.",
@@ -5827,7 +6015,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ideal-heating-commercial-evomod", name: "Evomod", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Ideal Heating (Commercial): Evomax 2: 30–150 кВт; Evojet: 150–3000 кВт; Vanguard L: 420–7000 кВт (номиналы конкретных серий)",
-      powerMinKw: "30", powerMaxKw: "7000",
+      powerMinKw: 30, powerMaxKw: 7000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные, конденсационные", extra: "Мощность каскада не выдавать за мощность одного котла.",
@@ -5836,7 +6024,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ideal-heating-commercial-evojet", name: "Evojet", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Ideal Heating (Commercial): Evomax 2: 30–150 кВт; Evojet: 150–3000 кВт; Vanguard L: 420–7000 кВт (номиналы конкретных серий)",
-      powerMinKw: "30", powerMaxKw: "7000",
+      powerMinKw: 150, powerMaxKw: 3000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные, конденсационные", extra: "Мощность каскада не выдавать за мощность одного котла.",
@@ -5845,7 +6033,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ideal-heating-commercial-vanguard-l", name: "Vanguard L", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Ideal Heating (Commercial): Evomax 2: 30–150 кВт; Evojet: 150–3000 кВт; Vanguard L: 420–7000 кВт (номиналы конкретных серий)",
-      powerMinKw: "30", powerMaxKw: "7000",
+      powerMinKw: 420, powerMaxKw: 7000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные, конденсационные", extra: "Мощность каскада не выдавать за мощность одного котла.",
@@ -5895,7 +6083,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "immerheat-estia-e4-e6-e9-e12-e16-e20-e24", name: "ESTIA E4/E6/E9/E12/E16/E20/E24", categoryId: "water", kind: "Электрические водогрейные",
       image: "/catalog/firetube.jpg", summary: "IMMERHEAT: ESTIA 4–24 кВт",
-      powerMinKw: "4", powerMaxKw: "24",
+      powerMinKw: 4, powerMaxKw: 24,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические водогрейные", extra: "Официально назван суббрендом IMMERGAS, вывод линейки в РФ 11.06.2026. Отдельная товарная марка, общий владелец; не новая независимая фабрика.",
@@ -5970,7 +6158,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "intois-one", name: "One", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "Intois: Отдельные котлы3–68 кВт; миникотельные3–18 кВт.",
-      powerMinKw: "3", powerMaxKw: "68",
+      powerMinKw: 3, powerMaxKw: 68,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Каскад нескольких котлов не учитывать отдельной моделью производителя.",
@@ -5979,7 +6167,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "intois-comfort", name: "Comfort", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "Intois: Отдельные котлы3–68 кВт; миникотельные3–18 кВт.",
-      powerMinKw: "3", powerMaxKw: "68",
+      powerMinKw: 3, powerMaxKw: 68,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Каскад нескольких котлов не учитывать отдельной моделью производителя.",
@@ -5988,7 +6176,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "intois-optima", name: "Optima", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "Intois: Отдельные котлы3–68 кВт; миникотельные3–18 кВт.",
-      powerMinKw: "3", powerMaxKw: "68",
+      powerMinKw: 3, powerMaxKw: 68,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Каскад нескольких котлов не учитывать отдельной моделью производителя.",
@@ -6287,7 +6475,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kwb-pelletfire-plus", name: "Pelletfire Plus", categoryId: "water", kind: "Водогрейные на биомассе",
       image: "/catalog/firetube.jpg", summary: "KWB: Pelletfire Plus: 45–135 кВт",
-      powerMinKw: "45", powerMaxKw: "135",
+      powerMinKw: 45, powerMaxKw: 135,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на биомассе", extra: "Бренд KWB самостоятельной карточкой; мощность указана для Pelletfire Plus.",
@@ -6296,7 +6484,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kwb-easyfire", name: "Easyfire", categoryId: "water", kind: "Водогрейные на биомассе",
       image: "/catalog/firetube.jpg", summary: "KWB: Pelletfire Plus: 45–135 кВт",
-      powerMinKw: "45", powerMaxKw: "135",
+      powerMinKw: 45, powerMaxKw: 135,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на биомассе", extra: "Бренд KWB самостоятельной карточкой; мощность указана для Pelletfire Plus.",
@@ -6305,7 +6493,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kwb-multifire", name: "Multifire", categoryId: "water", kind: "Водогрейные на биомассе",
       image: "/catalog/firetube.jpg", summary: "KWB: Pelletfire Plus: 45–135 кВт",
-      powerMinKw: "45", powerMaxKw: "135",
+      powerMinKw: 45, powerMaxKw: 135,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на биомассе", extra: "Бренд KWB самостоятельной карточкой; мощность указана для Pelletfire Plus.",
@@ -6314,7 +6502,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kwb-powerfire", name: "Powerfire", categoryId: "water", kind: "Водогрейные на биомассе",
       image: "/catalog/firetube.jpg", summary: "KWB: Pelletfire Plus: 45–135 кВт",
-      powerMinKw: "45", powerMaxKw: "135",
+      powerMinKw: 45, powerMaxKw: 135,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на биомассе", extra: "Бренд KWB самостоятельной карточкой; мощность указана для Pelletfire Plus.",
@@ -6364,7 +6552,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "lavoro-eco-lavoro-pro-lr", name: "LR", categoryId: "water", kind: "Водогрейные твердотопливные",
       image: "/catalog/firetube.jpg", summary: "LAVORO ECO / Lavoro Pro: В промышленном каталоге фильтр32–1000 кВт; подтверждённые примеры на сайте LavoroPro100,300,350 и400 кВт.",
-      powerMinKw: "32", powerMaxKw: "1000",
+      powerMinKw: 32, powerMaxKw: 1000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные твердотопливные", extra: "Костромское производство. Связанные сайты https://www.lavoroeco.ru/ и https://lavoropro.ru/ не считать двумя заводами.",
@@ -6373,7 +6561,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "lavoro-eco-lavoro-pro-pro-p", name: "Pro P", categoryId: "water", kind: "Водогрейные твердотопливные",
       image: "/catalog/firetube.jpg", summary: "LAVORO ECO / Lavoro Pro: В промышленном каталоге фильтр32–1000 кВт; подтверждённые примеры на сайте LavoroPro100,300,350 и400 кВт.",
-      powerMinKw: "32", powerMaxKw: "1000",
+      powerMinKw: 32, powerMaxKw: 1000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные твердотопливные", extra: "Костромское производство. Связанные сайты https://www.lavoroeco.ru/ и https://lavoropro.ru/ не считать двумя заводами.",
@@ -6466,7 +6654,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "maktek-omega-lcd", name: "Omega LCD", categoryId: "water", kind: "Водогрейные газовые, электрические, твердотопливные и жидкотопливные",
       image: "/catalog/firetube.jpg", summary: "MAKTEK: Omega LCD: 6–100 кВт в проверенном каталоге",
-      powerMinKw: "6", powerMaxKw: "100",
+      powerMinKw: 6, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel", "solid"], feature: "Водогрейные газовые, электрические, твердотопливные и жидкотопливные", extra: "Доп. официальный каталог: https://maktek.com.tr/tr/wp-content/uploads/maktekkatalogen.pdf ; не подменять текущие паспорта старым сертификатом 2018 года.",
@@ -6475,7 +6663,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "maktek-drugie-lineyki-po-katalogu", name: "другие линейки по каталогу", categoryId: "water", kind: "Водогрейные газовые, электрические, твердотопливные и жидкотопливные",
       image: "/catalog/firetube.jpg", summary: "MAKTEK: Omega LCD: 6–100 кВт в проверенном каталоге",
-      powerMinKw: "6", powerMaxKw: "100",
+      powerMinKw: 6, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel", "solid"], feature: "Водогрейные газовые, электрические, твердотопливные и жидкотопливные", extra: "Доп. официальный каталог: https://maktek.com.tr/tr/wp-content/uploads/maktekkatalogen.pdf ; не подменять текущие паспорта старым сертификатом 2018 года.",
@@ -6559,7 +6747,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "metal-fach-technika-grzewcza-grand-pellet", name: "GRAND PELLET", categoryId: "water", kind: "Водогрейные пеллетные",
       image: "/catalog/firetube.jpg", summary: "METAL-FACH Technika Grzewcza: GRAND PELLET: 15–150 кВт в официальном описании",
-      powerMinKw: "15", powerMaxKw: "150",
+      powerMinKw: 15, powerMaxKw: 150,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные пеллетные", extra: "Использовать отопительное подразделение metalfachtg.com.pl; не сельхозмашины с похожим брендом.",
@@ -6579,7 +6767,14 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные пеллетные", extra: "RTB — продуктовая линия NBE; не дублировать изготовителя отдельной строкой RTB. Для ряда RTB фактическая мощность отличается от числа модели.",
-      sizes: [], sizesNote: "NBE: RTB Phoenix: в документации перечислены 10/16/30/50/80/100 кВт; модельный номер и полезную мощность сверять", aliases: ["nbe", "nordjysk bioenergi", "nbe production", "rtb"],
+      sizes: [
+      { id: "nbe-rtb-s0", name: "RTB 10", powerKw: 10, steamKgH: null },
+      { id: "nbe-rtb-s1", name: "RTB 16", powerKw: 16, steamKgH: null },
+      { id: "nbe-rtb-s2", name: "RTB 30", powerKw: 30, steamKgH: null },
+      { id: "nbe-rtb-s3", name: "RTB 50", powerKw: 50, steamKgH: null },
+      { id: "nbe-rtb-s4", name: "RTB 80", powerKw: 80, steamKgH: null },
+      { id: "nbe-rtb-s5", name: "RTB 100", powerKw: 100, steamKgH: null },
+    ], sizesNote: "NBE: RTB Phoenix: в документации перечислены 10/16/30/50/80/100 кВт; модельный номер и полезную мощность сверять", aliases: ["nbe", "nordjysk bioenergi", "nbe production", "rtb"],
     },
     {
       id: "nbe-rtb-phoenix", name: "RTB Phoenix", categoryId: "water", kind: "Водогрейные пеллетные",
@@ -6588,7 +6783,14 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные пеллетные", extra: "RTB — продуктовая линия NBE; не дублировать изготовителя отдельной строкой RTB. Для ряда RTB фактическая мощность отличается от числа модели.",
-      sizes: [], sizesNote: "NBE: RTB Phoenix: в документации перечислены 10/16/30/50/80/100 кВт; модельный номер и полезную мощность сверять", aliases: ["nbe", "nordjysk bioenergi", "nbe production", "rtb"],
+      sizes: [
+      { id: "nbe-rtb-phoenix-s0", name: "RTB Phoenix 10", powerKw: 10, steamKgH: null },
+      { id: "nbe-rtb-phoenix-s1", name: "RTB Phoenix 16", powerKw: 16, steamKgH: null },
+      { id: "nbe-rtb-phoenix-s2", name: "RTB Phoenix 30", powerKw: 30, steamKgH: null },
+      { id: "nbe-rtb-phoenix-s3", name: "RTB Phoenix 50", powerKw: 50, steamKgH: null },
+      { id: "nbe-rtb-phoenix-s4", name: "RTB Phoenix 80", powerKw: 80, steamKgH: null },
+      { id: "nbe-rtb-phoenix-s5", name: "RTB Phoenix 100", powerKw: 100, steamKgH: null },
+    ], sizesNote: "NBE: RTB Phoenix: в документации перечислены 10/16/30/50/80/100 кВт; модельный номер и полезную мощность сверять", aliases: ["nbe", "nordjysk bioenergi", "nbe production", "rtb"],
     },
     {
       id: "nbe-blackstar", name: "Blackstar", categoryId: "water", kind: "Водогрейные пеллетные",
@@ -6659,7 +6861,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "kofen-pellematic", name: "Pellematic", categoryId: "water", kind: "Водогрейные пеллетные",
       image: "/catalog/firetube.jpg", summary: "ÖkoFEN: Pellematic: 10–32 кВт в проверенном разделе документации",
-      powerMinKw: "10", powerMaxKw: "32",
+      powerMinKw: 10, powerMaxKw: 32,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные пеллетные", extra: "Не переносить предел 32 кВт на весь бренд: указан проверенный ряд Pellematic.",
@@ -7003,7 +7205,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "radiant-r1cr", name: "R1CR", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Radiant: R1CR/R2K: типоразмеры 24/28/34; полезная мощность зависит от модели и температурного режима. R1K: заявлено до 115 кВт; R1KG: модули 180/240 кВт.",
-      powerMinKw: null, powerMaxKw: "115",
+      powerMinKw: null, powerMaxKw: 115,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Каскад 50–960 кВт не считать мощностью одного настенного котла.",
@@ -7012,7 +7214,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "radiant-r2k", name: "R2K", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Radiant: R1CR/R2K: типоразмеры 24/28/34; полезная мощность зависит от модели и температурного режима. R1K: заявлено до 115 кВт; R1KG: модули 180/240 кВт.",
-      powerMinKw: null, powerMaxKw: "115",
+      powerMinKw: null, powerMaxKw: 115,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Каскад 50–960 кВт не считать мощностью одного настенного котла.",
@@ -7021,7 +7223,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "radiant-r2ka", name: "R2KA", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Radiant: R1CR/R2K: типоразмеры 24/28/34; полезная мощность зависит от модели и температурного режима. R1K: заявлено до 115 кВт; R1KG: модули 180/240 кВт.",
-      powerMinKw: null, powerMaxKw: "115",
+      powerMinKw: null, powerMaxKw: 115,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Каскад 50–960 кВт не считать мощностью одного настенного котла.",
@@ -7030,7 +7232,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "radiant-r1k", name: "R1K", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Radiant: R1CR/R2K: типоразмеры 24/28/34; полезная мощность зависит от модели и температурного режима. R1K: заявлено до 115 кВт; R1KG: модули 180/240 кВт.",
-      powerMinKw: null, powerMaxKw: "115",
+      powerMinKw: null, powerMaxKw: 115,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Каскад 50–960 кВт не считать мощностью одного настенного котла.",
@@ -7039,11 +7241,14 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "radiant-r1kg", name: "R1KG", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Radiant: R1CR/R2K: типоразмеры 24/28/34; полезная мощность зависит от модели и температурного режима. R1K: заявлено до 115 кВт; R1KG: модули 180/240 кВт.",
-      powerMinKw: null, powerMaxKw: "115",
+      powerMinKw: null, powerMaxKw: 115,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Каскад 50–960 кВт не считать мощностью одного настенного котла.",
-      sizes: [], sizesNote: "Radiant: R1CR/R2K: типоразмеры 24/28/34; полезная мощность зависит от модели и температурного режима. R1K: заявлено до 115 кВт; R1KG: модули 180/240 кВт.", aliases: ["radiant", "радиант"],
+      sizes: [
+      { id: "radiant-r1kg-s0", name: "R1KG 180", powerKw: 180, steamKgH: null },
+      { id: "radiant-r1kg-s1", name: "R1KG 240", powerKw: 240, steamKgH: null },
+    ], sizesNote: "Radiant: R1CR/R2K: типоразмеры 24/28/34; полезная мощность зависит от модели и температурного режима. R1K: заявлено до 115 кВт; R1KG: модули 180/240 кВт.", aliases: ["radiant", "радиант"],
     },
     ],
   },
@@ -7148,7 +7353,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "rendamax-r0000", name: "R0000", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Rendamax: R0000: 60–200 кВт; R600 EVO: 150–570 кВт; R3456 EVO: 650–2000 кВт",
-      powerMinKw: "60", powerMaxKw: "2000",
+      powerMinKw: 60, powerMaxKw: 200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные, конденсационные", extra: "Не объединять карточку бренда с ELCO/ATAG; владельца группы можно отдельным полем.",
@@ -7157,7 +7362,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "rendamax-r600-evo", name: "R600 EVO", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Rendamax: R0000: 60–200 кВт; R600 EVO: 150–570 кВт; R3456 EVO: 650–2000 кВт",
-      powerMinKw: "60", powerMaxKw: "2000",
+      powerMinKw: 150, powerMaxKw: 570,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные, конденсационные", extra: "Не объединять карточку бренда с ELCO/ATAG; владельца группы можно отдельным полем.",
@@ -7166,7 +7371,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "rendamax-r3456-evo", name: "R3456 EVO", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Rendamax: R0000: 60–200 кВт; R600 EVO: 150–570 кВт; R3456 EVO: 650–2000 кВт",
-      powerMinKw: "60", powerMaxKw: "2000",
+      powerMinKw: 650, powerMaxKw: 2000,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные, конденсационные", extra: "Не объединять карточку бренда с ELCO/ATAG; владельца группы можно отдельным полем.",
@@ -7250,7 +7455,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sas-zmk-sas-bio-compact", name: "BIO COMPACT", categoryId: "water", kind: "Водогрейные на твёрдом топливе",
       image: "/catalog/firetube.jpg", summary: "SAS / ZMK SAS: BIO SOLID (DM): 72–200 кВт; ECO-PELL (DM): 100–300 кВт; BIO COMPACT: 10–25 кВт",
-      powerMinKw: "10", powerMaxKw: "300",
+      powerMinKw: 10, powerMaxKw: 25,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на твёрдом топливе", extra: "Топливо и номиналы указывать по каждой серии отдельно.",
@@ -7259,7 +7464,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sas-zmk-sas-bio-solid", name: "BIO SOLID", categoryId: "water", kind: "Водогрейные на твёрдом топливе",
       image: "/catalog/firetube.jpg", summary: "SAS / ZMK SAS: BIO SOLID (DM): 72–200 кВт; ECO-PELL (DM): 100–300 кВт; BIO COMPACT: 10–25 кВт",
-      powerMinKw: "10", powerMaxKw: "300",
+      powerMinKw: 72, powerMaxKw: 200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на твёрдом топливе", extra: "Топливо и номиналы указывать по каждой серии отдельно.",
@@ -7268,7 +7473,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sas-zmk-sas-eco-pell", name: "ECO-PELL", categoryId: "water", kind: "Водогрейные на твёрдом топливе",
       image: "/catalog/firetube.jpg", summary: "SAS / ZMK SAS: BIO SOLID (DM): 72–200 кВт; ECO-PELL (DM): 100–300 кВт; BIO COMPACT: 10–25 кВт",
-      powerMinKw: "10", powerMaxKw: "300",
+      powerMinKw: 100, powerMaxKw: 300,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на твёрдом топливе", extra: "Топливо и номиналы указывать по каждой серии отдельно.",
@@ -7277,7 +7482,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "sas-zmk-sas-uwt", name: "UWT", categoryId: "water", kind: "Водогрейные на твёрдом топливе",
       image: "/catalog/firetube.jpg", summary: "SAS / ZMK SAS: BIO SOLID (DM): 72–200 кВт; ECO-PELL (DM): 100–300 кВт; BIO COMPACT: 10–25 кВт",
-      powerMinKw: "10", powerMaxKw: "300",
+      powerMinKw: 10, powerMaxKw: 300,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на твёрдом топливе", extra: "Топливо и номиналы указывать по каждой серии отдельно.",
@@ -7297,7 +7502,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные", extra: "Отдельный бренд группы Vaillant; не заменять карточкой Vaillant.",
-      sizes: [], sizesNote: "Saunier Duval: ThemaPlus Condens: отопление 20 / 25 / 29,8 кВт; 26 / 31 / 36 кВт относятся к ГВС.", aliases: ["saunier duval", "сонье дюваль"],
+      sizes: [
+      { id: "saunier-duval-themaplus-condens-s0", name: "ThemaPlus Condens 20", powerKw: 20, steamKgH: null },
+      { id: "saunier-duval-themaplus-condens-s1", name: "ThemaPlus Condens 25", powerKw: 25, steamKgH: null },
+      { id: "saunier-duval-themaplus-condens-s2", name: "ThemaPlus Condens 29.8", powerKw: 29.8, steamKgH: null },
+    ], sizesNote: "Saunier Duval: ThemaPlus Condens: отопление 20 / 25 / 29,8 кВт; 26 / 31 / 36 кВт относятся к ГВС.", aliases: ["saunier duval", "сонье дюваль"],
     },
     ],
   },
@@ -7347,7 +7556,12 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные пеллетные", extra: "Карточка серии включает 10 кВт, общий раздел перечисляет 15/20/24; для импорта брать паспорт типоразмера.",
-      sizes: [], sizesNote: "SOLARFOCUS: pelletelegance: 10/15/20/24 кВт на карточке серии", aliases: ["solarfocus", "solarfocus"],
+      sizes: [
+      { id: "solarfocus-pelletelegance-s0", name: "pelletelegance 10", powerKw: 10, steamKgH: null },
+      { id: "solarfocus-pelletelegance-s1", name: "pelletelegance 15", powerKw: 15, steamKgH: null },
+      { id: "solarfocus-pelletelegance-s2", name: "pelletelegance 20", powerKw: 20, steamKgH: null },
+      { id: "solarfocus-pelletelegance-s3", name: "pelletelegance 24", powerKw: 24, steamKgH: null },
+    ], sizesNote: "SOLARFOCUS: pelletelegance: 10/15/20/24 кВт на карточке серии", aliases: ["solarfocus", "solarfocus"],
     },
     ],
   },
@@ -7363,7 +7577,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные водогрейные с электрическим резервом", extra: "Официальный сайт ermak-termo.ru/.com вернул 429; первичный документ производителя на зеркале продавца. Собственный официальный видеоканал ERMAK дополнительно подтверждает марку и домен. Нельзя заменять паспортную мощность номером модели.",
-      sizes: [], sizesNote: "Stoker / Ермак: Pro 20-Э/25-Э/32-Э: паспортные номиналы 22/26/32 кВт", aliases: ["stoker / ермак", "stoker", "стокер", "ermak & stoker", "ермак"],
+      sizes: [
+      { id: "stoker-ermak-stoker-pro-s0", name: "Stoker Pro 22", powerKw: 22, steamKgH: null },
+      { id: "stoker-ermak-stoker-pro-s1", name: "Stoker Pro 26", powerKw: 26, steamKgH: null },
+      { id: "stoker-ermak-stoker-pro-s2", name: "Stoker Pro 32", powerKw: 32, steamKgH: null },
+    ], sizesNote: "Stoker / Ермак: Pro 20-Э/25-Э/32-Э: паспортные номиналы 22/26/32 кВт", aliases: ["stoker / ермак", "stoker", "стокер", "ermak & stoker", "ермак"],
     },
     {
       id: "stoker-ermak-stoker-aqua", name: "Stoker Aqua", categoryId: "water", kind: "Твердотопливные водогрейные с электрическим резервом",
@@ -7372,7 +7590,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные водогрейные с электрическим резервом", extra: "Официальный сайт ermak-termo.ru/.com вернул 429; первичный документ производителя на зеркале продавца. Собственный официальный видеоканал ERMAK дополнительно подтверждает марку и домен. Нельзя заменять паспортную мощность номером модели.",
-      sizes: [], sizesNote: "Stoker / Ермак: Pro 20-Э/25-Э/32-Э: паспортные номиналы 22/26/32 кВт", aliases: ["stoker / ермак", "stoker", "стокер", "ermak & stoker", "ермак"],
+      sizes: [
+      { id: "stoker-ermak-stoker-aqua-s0", name: "Stoker Aqua 22", powerKw: 22, steamKgH: null },
+      { id: "stoker-ermak-stoker-aqua-s1", name: "Stoker Aqua 26", powerKw: 26, steamKgH: null },
+      { id: "stoker-ermak-stoker-aqua-s2", name: "Stoker Aqua 32", powerKw: 32, steamKgH: null },
+    ], sizesNote: "Stoker / Ермак: Pro 20-Э/25-Э/32-Э: паспортные номиналы 22/26/32 кВт", aliases: ["stoker / ермак", "stoker", "стокер", "ermak & stoker", "ермак"],
     },
     {
       id: "stoker-ermak-aotv", name: "АОТВ", categoryId: "water", kind: "Твердотопливные водогрейные с электрическим резервом",
@@ -7393,7 +7615,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "strebel-s-cb", name: "S-CB+", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Strebel: S-CB+: 60–180 кВт; S-CBX: 85–155 кВт",
-      powerMinKw: "60", powerMaxKw: "180",
+      powerMinKw: 60, powerMaxKw: 180,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные, конденсационные", extra: "Официальный каталог ведёт Strebel Ltd, Англия. Страну изготовления конкретной модели определять по паспорту, не по адресу сайта; историческое происхождение бренда здесь не использовано как страна производства.",
@@ -7402,7 +7624,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "strebel-s-cbx", name: "S-CBX", categoryId: "water", kind: "Водогрейные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Strebel: S-CB+: 60–180 кВт; S-CBX: 85–155 кВт",
-      powerMinKw: "60", powerMaxKw: "180",
+      powerMinKw: 85, powerMaxKw: 155,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Водогрейные, конденсационные", extra: "Официальный каталог ведёт Strebel Ltd, Англия. Страну изготовления конкретной модели определять по паспорту, не по адресу сайта; историческое происхождение бренда здесь не использовано как страна производства.",
@@ -7422,7 +7644,14 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные длительного горения", extra: "Официальное руководство производителя: https://stropuva.lt/wp-content/uploads/2020/09/Stropuva-User-Manual.pdf. Не смешивать с Liepsnelė.",
-      sizes: [], sizesNote: "STROPUVA: В официальном руководстве размеры 7/10/12/20/30/40 кВт; топливные исполнения различаются", aliases: ["stropuva", "стропува", "stropuva ir ko"],
+      sizes: [
+      { id: "stropuva-stropuva-s0", name: "STROPUVA 7", powerKw: 7, steamKgH: null },
+      { id: "stropuva-stropuva-s1", name: "STROPUVA 10", powerKw: 10, steamKgH: null },
+      { id: "stropuva-stropuva-s2", name: "STROPUVA 12", powerKw: 12, steamKgH: null },
+      { id: "stropuva-stropuva-s3", name: "STROPUVA 20", powerKw: 20, steamKgH: null },
+      { id: "stropuva-stropuva-s4", name: "STROPUVA 30", powerKw: 30, steamKgH: null },
+      { id: "stropuva-stropuva-s5", name: "STROPUVA 40", powerKw: 40, steamKgH: null },
+    ], sizesNote: "STROPUVA: В официальном руководстве размеры 7/10/12/20/30/40 кВт; топливные исполнения различаются", aliases: ["stropuva", "стропува", "stropuva ir ko"],
     },
     {
       id: "stropuva-bio", name: "BIO", categoryId: "water", kind: "Твердотопливные длительного горения",
@@ -7816,7 +8045,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "vaillant-ecotec", name: "ecoTEC", categoryId: "water", kind: "Газовые традиционные и конденсационные",
       image: "/catalog/firetube.jpg", summary: "Vaillant: ecoTEC plus: группы 10–35, 48–65, 80–120 кВт",
-      powerMinKw: "80", powerMaxKw: "120",
+      powerMinKw: 80, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые традиционные и конденсационные", extra: "Бытовой и коммерческий сегменты.",
@@ -7825,7 +8054,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "vaillant-atmotec", name: "atmoTEC", categoryId: "water", kind: "Газовые традиционные и конденсационные",
       image: "/catalog/firetube.jpg", summary: "Vaillant: ecoTEC plus: группы 10–35, 48–65, 80–120 кВт",
-      powerMinKw: "80", powerMaxKw: "120",
+      powerMinKw: 80, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые традиционные и конденсационные", extra: "Бытовой и коммерческий сегменты.",
@@ -7834,7 +8063,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "vaillant-turbotec", name: "turboTEC", categoryId: "water", kind: "Газовые традиционные и конденсационные",
       image: "/catalog/firetube.jpg", summary: "Vaillant: ecoTEC plus: группы 10–35, 48–65, 80–120 кВт",
-      powerMinKw: "80", powerMaxKw: "120",
+      powerMinKw: 80, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые традиционные и конденсационные", extra: "Бытовой и коммерческий сегменты.",
@@ -7843,7 +8072,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "vaillant-ecocraft", name: "ecoCRAFT", categoryId: "water", kind: "Газовые традиционные и конденсационные",
       image: "/catalog/firetube.jpg", summary: "Vaillant: ecoTEC plus: группы 10–35, 48–65, 80–120 кВт",
-      powerMinKw: "80", powerMaxKw: "120",
+      powerMinKw: 80, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые традиционные и конденсационные", extra: "Бытовой и коммерческий сегменты.",
@@ -7852,7 +8081,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "vaillant-eloblock", name: "eloBLOCK", categoryId: "water", kind: "Газовые традиционные и конденсационные",
       image: "/catalog/firetube.jpg", summary: "Vaillant: ecoTEC plus: группы 10–35, 48–65, 80–120 кВт",
-      powerMinKw: "80", powerMaxKw: "120",
+      powerMinKw: 80, powerMaxKw: 120,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые традиционные и конденсационные", extra: "Бытовой и коммерческий сегменты.",
@@ -7868,7 +8097,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "v-rmebaronen-ep-g2", name: "EP G2", categoryId: "water", kind: "Водогрейные электрические",
       image: "/catalog/firetube.jpg", summary: "Värmebaronen: EP G2: 31–1500 кВт",
-      powerMinKw: "31", powerMaxKw: "1500",
+      powerMinKw: 31, powerMaxKw: 1500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные электрические", extra: "Сохранять отдельные линейки EP 31–63, 70–119, 150–350, 450–700 и 900–1500.",
@@ -7884,7 +8113,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "vinteplo-vin-vin", name: "ВИН", categoryId: "water", kind: "Электрические водогрейные",
       image: "/catalog/firetube.jpg", summary: "VINTEPLO / ВИН: Официальный подбор для промышленных объектов содержит40–500 кВт; бытовая часть вынесена отдельно.",
-      powerMinKw: "40", powerMaxKw: "500",
+      powerMinKw: 40, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические водогрейные", extra: "Ижевск. Не переносить рекламные утверждения об экономии как технически доказанные преимущества. Страница подбора: https://vinteplo.ru/.",
@@ -7893,7 +8122,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "vinteplo-vin-vin-prom", name: "ВИН-ПРОМ", categoryId: "water", kind: "Электрические водогрейные",
       image: "/catalog/firetube.jpg", summary: "VINTEPLO / ВИН: Официальный подбор для промышленных объектов содержит40–500 кВт; бытовая часть вынесена отдельно.",
-      powerMinKw: "40", powerMaxKw: "500",
+      powerMinKw: 40, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Электрические водогрейные", extra: "Ижевск. Не переносить рекламные утверждения об экономии как технически доказанные преимущества. Страница подбора: https://vinteplo.ru/.",
@@ -8011,7 +8240,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "windhager-biowin2-deluxe", name: "BioWIN2 DELUXE", categoryId: "water", kind: "Водогрейные на биомассе",
       image: "/catalog/firetube.jpg", summary: "Windhager: BioWIN2 DELUXE: проверены линейки 3–33 и 38–63 кВт; каскады отдельно",
-      powerMinKw: "38", powerMaxKw: "63",
+      powerMinKw: 38, powerMaxKw: 63,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на биомассе", extra: "Границы 3–33/38–63 из названий линеек; не представлять их как единый непрерывный номинальный модельный ряд.",
@@ -8020,7 +8249,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "windhager-biowin-edel", name: "BioWIN EDEL", categoryId: "water", kind: "Водогрейные на биомассе",
       image: "/catalog/firetube.jpg", summary: "Windhager: BioWIN2 DELUXE: проверены линейки 3–33 и 38–63 кВт; каскады отдельно",
-      powerMinKw: "38", powerMaxKw: "63",
+      powerMinKw: 38, powerMaxKw: 63,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные на биомассе", extra: "Границы 3–33/38–63 из названий линеек; не представлять их как единый непрерывный номинальный модельный ряд.",
@@ -8079,7 +8308,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "worcester-bosch-greenstar", name: "Greenstar", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Worcester Bosch: Condens 7000 WP: 50/65 кВт; жидкотопливные Greenstar Heatslave II: 12–32 кВт.",
-      powerMinKw: "12", powerMaxKw: "32",
+      powerMinKw: 12, powerMaxKw: 32,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные", extra: "Отдельная рыночная марка; не сводить всё к Bosch Industriekessel.",
@@ -8088,11 +8317,14 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "worcester-bosch-condens-7000-wp", name: "Condens 7000 WP", categoryId: "water", kind: "Водогрейные",
       image: "/catalog/firetube.jpg", summary: "Worcester Bosch: Condens 7000 WP: 50/65 кВт; жидкотопливные Greenstar Heatslave II: 12–32 кВт.",
-      powerMinKw: "12", powerMaxKw: "32",
+      powerMinKw: 12, powerMaxKw: 32,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Водогрейные", extra: "Отдельная рыночная марка; не сводить всё к Bosch Industriekessel.",
-      sizes: [], sizesNote: "Worcester Bosch: Condens 7000 WP: 50/65 кВт; жидкотопливные Greenstar Heatslave II: 12–32 кВт.", aliases: ["worcester bosch", "worcester", "вустер бош"],
+      sizes: [
+      { id: "worcester-bosch-condens-7000-wp-s0", name: "Condens 7000 WP 50", powerKw: 50, steamKgH: null },
+      { id: "worcester-bosch-condens-7000-wp-s1", name: "Condens 7000 WP 65", powerKw: 65, steamKgH: null },
+    ], sizesNote: "Worcester Bosch: Condens 7000 WP: 50/65 кВт; жидкотопливные Greenstar Heatslave II: 12–32 кВт.", aliases: ["worcester bosch", "worcester", "вустер бош"],
     },
     ],
   },
@@ -8396,7 +8628,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "keywarm-divi-i-dihi-100-200-350-500-700-1200", name: "DIVI и DIHI 100/200/350/500/700/1200", categoryId: "air", kind: "Газовые калориферы, стационарные теплогенераторы, лучистые обогреватели, газовые завесы",
       image: "/catalog/web-air.jpg", summary: "120–1170 кВт полная мощность указанных моделей",
-      powerMinKw: "120", powerMaxKw: "1170",
+      powerMinKw: 120, powerMaxKw: 1170,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Газовые калориферы, стационарные теплогенераторы, лучистые обогреватели, газовые завесы", extra: "Китайское происхождение указано на старом сайте марки. Сохранено по прямому запросу; не публиковать автоматически по прежнему географическому фильтру. NORTEC и KEYWARM имеют общего представителя, но изготовители всех изделий не установлены.",
@@ -8446,7 +8678,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "euronord-ecologic", name: "EcoLogic", categoryId: "auto", kind: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки",
       image: "/catalog/cabinet.jpg", summary: "Серия S: 100–326 кВт по каталогу поставщика",
-      powerMinKw: "100", powerMaxKw: "326",
+      powerMinKw: 100, powerMaxKw: 326,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки", extra: "Не приписывать поставщику изготовление каждой модели без паспортов.",
@@ -8455,7 +8687,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "euronord-forceheat", name: "ForceHeat", categoryId: "auto", kind: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки",
       image: "/catalog/cabinet.jpg", summary: "Серия S: 100–326 кВт по каталогу поставщика",
-      powerMinKw: "100", powerMaxKw: "326",
+      powerMinKw: 100, powerMaxKw: 326,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки", extra: "Не приписывать поставщику изготовление каждой модели без паспортов.",
@@ -8464,16 +8696,18 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "euronord-at-55", name: "AT-55", categoryId: "auto", kind: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки",
       image: "/catalog/cabinet.jpg", summary: "Серия S: 100–326 кВт по каталогу поставщика",
-      powerMinKw: "100", powerMaxKw: "326",
+      powerMinKw: 100, powerMaxKw: 326,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки", extra: "Не приписывать поставщику изготовление каждой модели без паспортов.",
-      sizes: [], sizesNote: "Серия S: 100–326 кВт по каталогу поставщика", aliases: ["euronord"],
+      sizes: [
+      { id: "euronord-at-55-s0", name: "AT-55", powerKw: 55, steamKgH: null },
+    ], sizesNote: "Серия S: 100–326 кВт по каталогу поставщика", aliases: ["euronord"],
     },
     {
       id: "euronord-kafer", name: "Kafer", categoryId: "auto", kind: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки",
       image: "/catalog/cabinet.jpg", summary: "Серия S: 100–326 кВт по каталогу поставщика",
-      powerMinKw: "100", powerMaxKw: "326",
+      powerMinKw: 100, powerMaxKw: 326,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки", extra: "Не приписывать поставщику изготовление каждой модели без паспортов.",
@@ -8482,7 +8716,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "euronord-k2c-g", name: "K2C-G", categoryId: "auto", kind: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки",
       image: "/catalog/cabinet.jpg", summary: "Серия S: 100–326 кВт по каталогу поставщика",
-      powerMinKw: "100", powerMaxKw: "326",
+      powerMinKw: 100, powerMaxKw: 326,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки", extra: "Не приписывать поставщику изготовление каждой модели без паспортов.",
@@ -8491,7 +8725,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "euronord-ng-l", name: "NG-L", categoryId: "auto", kind: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки",
       image: "/catalog/cabinet.jpg", summary: "Серия S: 100–326 кВт по каталогу поставщика",
-      powerMinKw: "100", powerMaxKw: "326",
+      powerMinKw: 100, powerMaxKw: 326,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки", extra: "Не приписывать поставщику изготовление каждой модели без паспортов.",
@@ -8500,7 +8734,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "euronord-mizar", name: "Mizar", categoryId: "auto", kind: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки",
       image: "/catalog/cabinet.jpg", summary: "Серия S: 100–326 кВт по каталогу поставщика",
-      powerMinKw: "100", powerMaxKw: "326",
+      powerMinKw: 100, powerMaxKw: 326,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки", extra: "Не приписывать поставщику изготовление каждой модели без паспортов.",
@@ -8509,7 +8743,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "euronord-antares", name: "Antares", categoryId: "auto", kind: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки",
       image: "/catalog/cabinet.jpg", summary: "Серия S: 100–326 кВт по каталогу поставщика",
-      powerMinKw: "100", powerMaxKw: "326",
+      powerMinKw: 100, powerMaxKw: 326,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Универсальные горелки, стационарные теплогенераторы, газовые и дизельные тепловые пушки", extra: "Не приписывать поставщику изготовление каждой модели без паспортов.",
@@ -8563,7 +8797,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле", extra: "Отдельные горелочные узлы уточнять по паспорту/комплектности, не считать самостоятельными моделями по одному фото.",
-      sizes: [], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
+      sizes: [
+      { id: "energylogic-el-200b-s0", name: "EL 200B 58.6", powerKw: 58.6, steamKgH: null },
+      { id: "energylogic-el-200b-s1", name: "EL 200B 109.9", powerKw: 109.9, steamKgH: null },
+      { id: "energylogic-el-200b-s2", name: "EL 200B 146.2", powerKw: 146.2, steamKgH: null },
+    ], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
     },
     {
       id: "energylogic-el-375b", name: "EL 375B", categoryId: "water", kind: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле",
@@ -8572,7 +8810,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле", extra: "Отдельные горелочные узлы уточнять по паспорту/комплектности, не считать самостоятельными моделями по одному фото.",
-      sizes: [], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
+      sizes: [
+      { id: "energylogic-el-375b-s0", name: "EL 375B 58.6", powerKw: 58.6, steamKgH: null },
+      { id: "energylogic-el-375b-s1", name: "EL 375B 109.9", powerKw: 109.9, steamKgH: null },
+      { id: "energylogic-el-375b-s2", name: "EL 375B 146.2", powerKw: 146.2, steamKgH: null },
+    ], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
     },
     {
       id: "energylogic-el-500b", name: "EL 500B", categoryId: "water", kind: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле",
@@ -8581,7 +8823,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле", extra: "Отдельные горелочные узлы уточнять по паспорту/комплектности, не считать самостоятельными моделями по одному фото.",
-      sizes: [], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
+      sizes: [
+      { id: "energylogic-el-500b-s0", name: "EL 500B 58.6", powerKw: 58.6, steamKgH: null },
+      { id: "energylogic-el-500b-s1", name: "EL 500B 109.9", powerKw: 109.9, steamKgH: null },
+      { id: "energylogic-el-500b-s2", name: "EL 500B 146.2", powerKw: 146.2, steamKgH: null },
+    ], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
     },
     {
       id: "energylogic-el75h", name: "EL75H", categoryId: "water", kind: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле",
@@ -8590,7 +8836,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле", extra: "Отдельные горелочные узлы уточнять по паспорту/комплектности, не считать самостоятельными моделями по одному фото.",
-      sizes: [], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
+      sizes: [
+      { id: "energylogic-el75h-s0", name: "EL75H 58.6", powerKw: 58.6, steamKgH: null },
+      { id: "energylogic-el75h-s1", name: "EL75H 109.9", powerKw: 109.9, steamKgH: null },
+      { id: "energylogic-el75h-s2", name: "EL75H 146.2", powerKw: 146.2, steamKgH: null },
+    ], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
     },
     {
       id: "energylogic-el140h", name: "EL140H", categoryId: "water", kind: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле",
@@ -8599,7 +8849,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле", extra: "Отдельные горелочные узлы уточнять по паспорту/комплектности, не считать самостоятельными моделями по одному фото.",
-      sizes: [], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
+      sizes: [
+      { id: "energylogic-el140h-s0", name: "EL140H 58.6", powerKw: 58.6, steamKgH: null },
+      { id: "energylogic-el140h-s1", name: "EL140H 109.9", powerKw: 109.9, steamKgH: null },
+      { id: "energylogic-el140h-s2", name: "EL140H 146.2", powerKw: 146.2, steamKgH: null },
+    ], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
     },
     {
       id: "energylogic-el200h", name: "EL200H", categoryId: "water", kind: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле",
@@ -8608,7 +8862,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле", extra: "Отдельные горелочные узлы уточнять по паспорту/комплектности, не считать самостоятельными моделями по одному фото.",
-      sizes: [], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
+      sizes: [
+      { id: "energylogic-el200h-s0", name: "EL200H 58.6", powerKw: 58.6, steamKgH: null },
+      { id: "energylogic-el200h-s1", name: "EL200H 109.9", powerKw: 109.9, steamKgH: null },
+      { id: "energylogic-el200h-s2", name: "EL200H 146.2", powerKw: 146.2, steamKgH: null },
+    ], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
     },
     {
       id: "energylogic-el350h", name: "EL350H", categoryId: "water", kind: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле",
@@ -8617,7 +8875,11 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Водогрейные котлы, воздушные отопители и горелочные узлы на отработанном масле", extra: "Отдельные горелочные узлы уточнять по паспорту/комплектности, не считать самостоятельными моделями по одному фото.",
-      sizes: [], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
+      sizes: [
+      { id: "energylogic-el350h-s0", name: "EL350H 58.6", powerKw: 58.6, steamKgH: null },
+      { id: "energylogic-el350h-s1", name: "EL350H 109.9", powerKw: 109.9, steamKgH: null },
+      { id: "energylogic-el350h-s2", name: "EL350H 146.2", powerKw: 146.2, steamKgH: null },
+    ], sizesNote: "Котлы 200 000 / 375 000 / 499 000 BTU/ч (ок. 58,6 / 109,9 / 146,2 кВт, указанный тепловой показатель, не приравнивать к полезной мощности)", aliases: ["energylogic"],
     },
     ],
   },
@@ -8846,7 +9108,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gk-atrium-pikinno-pikinno-ggb-gkb", name: "PikInno ГГБ, ГКБ", categoryId: "auto", kind: "Газовые, дизельные, мазутные, комбинированные горелки",
       image: "/catalog/cabinet.jpg", summary: "PikInno фильтр каталога 90–10900 кВт; RETEC RTCB 700 GD.ES 1500–11600 кВт",
-      powerMinKw: "90", powerMaxKw: "11600",
+      powerMinKw: 90, powerMaxKw: 10900,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel", "heavy"], feature: "Газовые, дизельные, мазутные, комбинированные горелки", extra: "Домен pikinno.com перенаправляет на Атриум. Одна карточка группы с обеими марками; точное юрлицо по конкретной модели. Котельные установки не доказывают собственное изготовление котла.",
@@ -8855,7 +9117,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gk-atrium-pikinno-retec-rtcb-g-gd", name: "RETEC RTCB G/GD", categoryId: "auto", kind: "Газовые, дизельные, мазутные, комбинированные горелки",
       image: "/catalog/cabinet.jpg", summary: "PikInno фильтр каталога 90–10900 кВт; RETEC RTCB 700 GD.ES 1500–11600 кВт",
-      powerMinKw: "90", powerMaxKw: "11600",
+      powerMinKw: 90, powerMaxKw: 11600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel", "heavy"], feature: "Газовые, дизельные, мазутные, комбинированные горелки", extra: "Домен pikinno.com перенаправляет на Атриум. Одна карточка группы с обеими марками; точное юрлицо по конкретной модели. Котельные установки не доказывают собственное изготовление котла.",
@@ -8864,7 +9126,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "gk-atrium-pikinno-iskra-avtomatika", name: "Iskra (автоматика)", categoryId: "auto", kind: "Газовые, дизельные, мазутные, комбинированные горелки",
       image: "/catalog/cabinet.jpg", summary: "PikInno фильтр каталога 90–10900 кВт; RETEC RTCB 700 GD.ES 1500–11600 кВт",
-      powerMinKw: "90", powerMaxKw: "11600",
+      powerMinKw: 90, powerMaxKw: 11600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel", "heavy"], feature: "Газовые, дизельные, мазутные, комбинированные горелки", extra: "Домен pikinno.com перенаправляет на Атриум. Одна карточка группы с обеими марками; точное юрлицо по конкретной модели. Котельные установки не доказывают собственное изготовление котла.",
@@ -8880,7 +9142,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "parpol-pl-pro-20-25-30-40-50-75-100", name: "PL-PRO 20/25/30/40/50/75/100", categoryId: "water", kind: "Твердотопливные котлы (исторический/непроверенный текущий ряд)",
       image: "/catalog/firetube.jpg", summary: "PL-PRO 20–100 кВт по каталогу продавца",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные котлы (исторический/непроверенный текущий ряд)", extra: "Текущая главная показывает только водонагреватели. Котельную серию не объявлять действующей без заводского паспорта.",
@@ -8889,7 +9151,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "parpol-nastennye-i-napolnye-vodonagrevateli", name: "настенные и напольные водонагреватели", categoryId: "water", kind: "Твердотопливные котлы (исторический/непроверенный текущий ряд)",
       image: "/catalog/firetube.jpg", summary: "PL-PRO 20–100 кВт по каталогу продавца",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные котлы (исторический/непроверенный текущий ряд)", extra: "Текущая главная показывает только водонагреватели. Котельную серию не объявлять действующей без заводского паспорта.",
@@ -8905,7 +9167,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ecosystem-l-20-25-30-35-40-50-60-80-100", name: "L 20/25/30/35/40/50/60/80/100", categoryId: "water", kind: "Твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Серия L: 20–100 кВт по обозначениям каталога; паспортная мощность уточняется",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные котлы", extra: "Старый региональный сайт имеет также газовые/пеллетные/электрокотлы и горелки. Не приписывать весь ассортимент поставщика марке Ecosystem.",
@@ -8914,7 +9176,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ecosystem-s2", name: "S2", categoryId: "water", kind: "Твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Серия L: 20–100 кВт по обозначениям каталога; паспортная мощность уточняется",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные котлы", extra: "Старый региональный сайт имеет также газовые/пеллетные/электрокотлы и горелки. Не приписывать весь ассортимент поставщика марке Ecosystem.",
@@ -8923,7 +9185,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ecosystem-ps", name: "PS", categoryId: "water", kind: "Твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Серия L: 20–100 кВт по обозначениям каталога; паспортная мощность уточняется",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные котлы", extra: "Старый региональный сайт имеет также газовые/пеллетные/электрокотлы и горелки. Не приписывать весь ассортимент поставщика марке Ecosystem.",
@@ -8932,7 +9194,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "ecosystem-ta-emkosti", name: "ТА (ёмкости)", categoryId: "water", kind: "Твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Серия L: 20–100 кВт по обозначениям каталога; паспортная мощность уточняется",
-      powerMinKw: "20", powerMaxKw: "100",
+      powerMinKw: 20, powerMaxKw: 100,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные котлы", extra: "Старый региональный сайт имеет также газовые/пеллетные/электрокотлы и горелки. Не приписывать весь ассортимент поставщика марке Ecosystem.",
@@ -8948,7 +9210,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-master-classic", name: "Classic", categoryId: "water", kind: "Автоматические и полуавтоматические твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Показанные модели 15–500 кВт, СППУ 15–250 кВт (отдельное устройство)",
-      powerMinKw: "15", powerMaxKw: "500",
+      powerMinKw: 15, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Автоматические и полуавтоматические твердотопливные котлы", extra: "Горелки/подаватели для твёрдого топлива, не относить к газовым вентиляторным горелкам. Полный ряд сверять с паспортом.",
@@ -8957,7 +9219,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-master-classic-plus", name: "Classic Plus", categoryId: "water", kind: "Автоматические и полуавтоматические твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Показанные модели 15–500 кВт, СППУ 15–250 кВт (отдельное устройство)",
-      powerMinKw: "15", powerMaxKw: "500",
+      powerMinKw: 15, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Автоматические и полуавтоматические твердотопливные котлы", extra: "Горелки/подаватели для твёрдого топлива, не относить к газовым вентиляторным горелкам. Полный ряд сверять с паспортом.",
@@ -8966,7 +9228,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-master-ultra", name: "Ultra", categoryId: "water", kind: "Автоматические и полуавтоматические твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Показанные модели 15–500 кВт, СППУ 15–250 кВт (отдельное устройство)",
-      powerMinKw: "15", powerMaxKw: "500",
+      powerMinKw: 15, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Автоматические и полуавтоматические твердотопливные котлы", extra: "Горелки/подаватели для твёрдого топлива, не относить к газовым вентиляторным горелкам. Полный ряд сверять с паспортом.",
@@ -8975,7 +9237,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-master-duo", name: "DUO", categoryId: "water", kind: "Автоматические и полуавтоматические твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Показанные модели 15–500 кВт, СППУ 15–250 кВт (отдельное устройство)",
-      powerMinKw: "15", powerMaxKw: "500",
+      powerMinKw: 15, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Автоматические и полуавтоматические твердотопливные котлы", extra: "Горелки/подаватели для твёрдого топлива, не относить к газовым вентиляторным горелкам. Полный ряд сверять с паспортом.",
@@ -8984,7 +9246,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-master-eco", name: "ECO", categoryId: "water", kind: "Автоматические и полуавтоматические твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Показанные модели 15–500 кВт, СППУ 15–250 кВт (отдельное устройство)",
-      powerMinKw: "15", powerMaxKw: "500",
+      powerMinKw: 15, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Автоматические и полуавтоматические твердотопливные котлы", extra: "Горелки/подаватели для твёрдого топлива, не относить к газовым вентиляторным горелкам. Полный ряд сверять с паспортом.",
@@ -8993,7 +9255,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-master-standart-pro", name: "Стандарт Про", categoryId: "water", kind: "Автоматические и полуавтоматические твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Показанные модели 15–500 кВт, СППУ 15–250 кВт (отдельное устройство)",
-      powerMinKw: "15", powerMaxKw: "500",
+      powerMinKw: 15, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Автоматические и полуавтоматические твердотопливные котлы", extra: "Горелки/подаватели для твёрдого топлива, не относить к газовым вентиляторным горелкам. Полный ряд сверять с паспортом.",
@@ -9002,7 +9264,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-master-maks-pro", name: "Макс Про", categoryId: "water", kind: "Автоматические и полуавтоматические твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Показанные модели 15–500 кВт, СППУ 15–250 кВт (отдельное устройство)",
-      powerMinKw: "15", powerMaxKw: "500",
+      powerMinKw: 15, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Автоматические и полуавтоматические твердотопливные котлы", extra: "Горелки/подаватели для твёрдого топлива, не относить к газовым вентиляторным горелкам. Полный ряд сверять с паспортом.",
@@ -9011,7 +9273,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-master-komfort-pro", name: "Комфорт Про", categoryId: "water", kind: "Автоматические и полуавтоматические твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Показанные модели 15–500 кВт, СППУ 15–250 кВт (отдельное устройство)",
-      powerMinKw: "15", powerMaxKw: "500",
+      powerMinKw: 15, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Автоматические и полуавтоматические твердотопливные котлы", extra: "Горелки/подаватели для твёрдого топлива, не относить к газовым вентиляторным горелкам. Полный ряд сверять с паспортом.",
@@ -9020,7 +9282,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-master-sppu-master", name: "СППУ Мастер", categoryId: "water", kind: "Автоматические и полуавтоматические твердотопливные котлы",
       image: "/catalog/firetube.jpg", summary: "Показанные модели 15–500 кВт, СППУ 15–250 кВт (отдельное устройство)",
-      powerMinKw: "15", powerMaxKw: "500",
+      powerMinKw: 15, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Автоматические и полуавтоматические твердотопливные котлы", extra: "Горелки/подаватели для твёрдого топлива, не относить к газовым вентиляторным горелкам. Полный ряд сверять с паспортом.",
@@ -9036,7 +9298,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "wirbel-eko", name: "EKO", categoryId: "water", kind: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ECO-CKS 150–500 кВт по техническим описаниям; прочие по паспорту",
-      powerMinKw: "150", powerMaxKw: "500",
+      powerMinKw: 150, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы", extra: "Домен со скриншота недоступен. СОК связывает марку с несколькими OEM, включая Centrometal; совпадение семейств не доказывает изготовителя каждой модели. Не считать новым самостоятельным заводом. Сохранить для поиска и дальнейшей паспортной",
@@ -9045,7 +9307,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "wirbel-eko-el", name: "EKO EL", categoryId: "water", kind: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ECO-CKS 150–500 кВт по техническим описаниям; прочие по паспорту",
-      powerMinKw: "150", powerMaxKw: "500",
+      powerMinKw: 150, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы", extra: "Домен со скриншота недоступен. СОК связывает марку с несколькими OEM, включая Centrometal; совпадение семейств не доказывает изготовителя каждой модели. Не считать новым самостоятельным заводом. Сохранить для поиска и дальнейшей паспортной",
@@ -9054,7 +9316,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "wirbel-eko-gs", name: "EKO-GS", categoryId: "water", kind: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ECO-CKS 150–500 кВт по техническим описаниям; прочие по паспорту",
-      powerMinKw: "150", powerMaxKw: "500",
+      powerMinKw: 150, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы", extra: "Домен со скриншота недоступен. СОК связывает марку с несколькими OEM, включая Centrometal; совпадение семейств не доказывает изготовителя каждой модели. Не считать новым самостоятельным заводом. Сохранить для поиска и дальнейшей паспортной",
@@ -9063,7 +9325,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "wirbel-eco-ck", name: "ECO-CK", categoryId: "water", kind: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ECO-CKS 150–500 кВт по техническим описаниям; прочие по паспорту",
-      powerMinKw: "150", powerMaxKw: "500",
+      powerMinKw: 150, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы", extra: "Домен со скриншота недоступен. СОК связывает марку с несколькими OEM, включая Centrometal; совпадение семейств не доказывает изготовителя каждой модели. Не считать новым самостоятельным заводом. Сохранить для поиска и дальнейшей паспортной",
@@ -9072,7 +9334,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "wirbel-eco-ckb", name: "ECO-CKB", categoryId: "water", kind: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ECO-CKS 150–500 кВт по техническим описаниям; прочие по паспорту",
-      powerMinKw: "150", powerMaxKw: "500",
+      powerMinKw: 150, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы", extra: "Домен со скриншота недоступен. СОК связывает марку с несколькими OEM, включая Centrometal; совпадение семейств не доказывает изготовителя каждой модели. Не считать новым самостоятельным заводом. Сохранить для поиска и дальнейшей паспортной",
@@ -9081,7 +9343,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "wirbel-eco-cks", name: "ECO-CKS", categoryId: "water", kind: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ECO-CKS 150–500 кВт по техническим описаниям; прочие по паспорту",
-      powerMinKw: "150", powerMaxKw: "500",
+      powerMinKw: 150, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы", extra: "Домен со скриншота недоступен. СОК связывает марку с несколькими OEM, включая Centrometal; совпадение семейств не доказывает изготовителя каждой модели. Не считать новым самостоятельным заводом. Сохранить для поиска и дальнейшей паспортной",
@@ -9090,7 +9352,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "wirbel-ck-plus", name: "CK Plus", categoryId: "water", kind: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ECO-CKS 150–500 кВт по техническим описаниям; прочие по паспорту",
-      powerMinKw: "150", powerMaxKw: "500",
+      powerMinKw: 150, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы", extra: "Домен со скриншота недоступен. СОК связывает марку с несколькими OEM, включая Centrometal; совпадение семейств не доказывает изготовителя каждой модели. Не считать новым самостоятельным заводом. Сохранить для поиска и дальнейшей паспортной",
@@ -9099,7 +9361,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "wirbel-ckb-plus", name: "CKB Plus", categoryId: "water", kind: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ECO-CKS 150–500 кВт по техническим описаниям; прочие по паспорту",
-      powerMinKw: "150", powerMaxKw: "500",
+      powerMinKw: 150, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы", extra: "Домен со скриншота недоступен. СОК связывает марку с несколькими OEM, включая Centrometal; совпадение семейств не доказывает изготовителя каждой модели. Не считать новым самостоятельным заводом. Сохранить для поиска и дальнейшей паспортной",
@@ -9108,7 +9370,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "wirbel-bio-tec", name: "BIO-TEC", categoryId: "water", kind: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ECO-CKS 150–500 кВт по техническим описаниям; прочие по паспорту",
-      powerMinKw: "150", powerMaxKw: "500",
+      powerMinKw: 150, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы", extra: "Домен со скриншота недоступен. СОК связывает марку с несколькими OEM, включая Centrometal; совпадение семейств не доказывает изготовителя каждой модели. Не считать новым самостоятельным заводом. Сохранить для поиска и дальнейшей паспортной",
@@ -9117,7 +9379,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "wirbel-elm", name: "ELM", categoryId: "water", kind: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ECO-CKS 150–500 кВт по техническим описаниям; прочие по паспорту",
-      powerMinKw: "150", powerMaxKw: "500",
+      powerMinKw: 150, powerMaxKw: 500,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Твердотопливные, комбинированные, пеллетные, пиролизные, электрические котлы", extra: "Домен со скриншота недоступен. СОК связывает марку с несколькими OEM, включая Centrometal; совпадение семейств не доказывает изготовителя каждой модели. Не считать новым самостоятельным заводом. Сохранить для поиска и дальнейшей паспортной",
@@ -9133,7 +9395,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "nortec-b70-100-150-200-250-300-350-400-500-600", name: "B70/100/150/200/250/300/350/400/500/600/700/800", categoryId: "water", kind: "Водогрейные котлы",
       image: "/catalog/firetube.jpg", summary: "B70: 30–70 кВт; B700: 600–700 кВт; WB: 12–1600 кВт по диапазонам моделей",
-      powerMinKw: "12", powerMaxKw: "1600",
+      powerMinKw: 600, powerMaxKw: 700,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["diesel", "furnace"], feature: "Водогрейные котлы", extra: "Не смешивать с Norgas/Нортех ПромИнжиниринг. Общий представитель с KEYWARM не равнозначен единому заводу.",
@@ -9142,7 +9404,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "nortec-wb-40s-sc-80s-sc-120s-sc-140s-sc-200s-24", name: "WB 40S/SC, 80S/SC, 120S/SC, 140S/SC, 200S, 240S, 400S, 500S, 650ST, 1200ST, 1500", categoryId: "water", kind: "Водогрейные котлы",
       image: "/catalog/firetube.jpg", summary: "B70: 30–70 кВт; B700: 600–700 кВт; WB: 12–1600 кВт по диапазонам моделей",
-      powerMinKw: "12", powerMaxKw: "1600",
+      powerMinKw: 12, powerMaxKw: 1600,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["diesel", "furnace"], feature: "Водогрейные котлы", extra: "Не смешивать с Norgas/Нортех ПромИнжиниринг. Общий представитель с KEYWARM не равнозначен единому заводу.",
@@ -9158,38 +9420,54 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "vezuviy-ko", name: "КО", categoryId: "water", kind: "Твердотопливные отопительные котлы",
       image: "/catalog/firetube.jpg", summary: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт",
-      powerMinKw: "10", powerMaxKw: "85",
+      powerMinKw: 10, powerMaxKw: 85,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные отопительные котлы", extra: "Банные печи не считать отопительными котлами.",
-      sizes: [], sizesNote: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт", aliases: ["везувий"],
+      sizes: [
+      { id: "vezuviy-ko-s0", name: "КО 10", powerKw: 10, steamKgH: null },
+      { id: "vezuviy-ko-s1", name: "КО 15", powerKw: 15, steamKgH: null },
+      { id: "vezuviy-ko-s2", name: "КО 20", powerKw: 20, steamKgH: null },
+    ], sizesNote: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт", aliases: ["везувий"],
     },
     {
       id: "vezuviy-elbrus", name: "Эльбрус", categoryId: "water", kind: "Твердотопливные отопительные котлы",
       image: "/catalog/firetube.jpg", summary: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт",
-      powerMinKw: "10", powerMaxKw: "85",
+      powerMinKw: 10, powerMaxKw: 85,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные отопительные котлы", extra: "Банные печи не считать отопительными котлами.",
-      sizes: [], sizesNote: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт", aliases: ["везувий"],
+      sizes: [
+      { id: "vezuviy-elbrus-s0", name: "Эльбрус 10", powerKw: 10, steamKgH: null },
+      { id: "vezuviy-elbrus-s1", name: "Эльбрус 15", powerKw: 15, steamKgH: null },
+      { id: "vezuviy-elbrus-s2", name: "Эльбрус 20", powerKw: 20, steamKgH: null },
+    ], sizesNote: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт", aliases: ["везувий"],
     },
     {
       id: "vezuviy-olimp", name: "Олимп", categoryId: "water", kind: "Твердотопливные отопительные котлы",
       image: "/catalog/firetube.jpg", summary: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт",
-      powerMinKw: "10", powerMaxKw: "85",
+      powerMinKw: 10, powerMaxKw: 85,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные отопительные котлы", extra: "Банные печи не считать отопительными котлами.",
-      sizes: [], sizesNote: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт", aliases: ["везувий"],
+      sizes: [
+      { id: "vezuviy-olimp-s0", name: "Олимп 10", powerKw: 10, steamKgH: null },
+      { id: "vezuviy-olimp-s1", name: "Олимп 15", powerKw: 15, steamKgH: null },
+      { id: "vezuviy-olimp-s2", name: "Олимп 20", powerKw: 20, steamKgH: null },
+    ], sizesNote: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт", aliases: ["везувий"],
     },
     {
       id: "vezuviy-titanium", name: "Титаниум", categoryId: "water", kind: "Твердотопливные отопительные котлы",
       image: "/catalog/firetube.jpg", summary: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт",
-      powerMinKw: "10", powerMaxKw: "85",
+      powerMinKw: 10, powerMaxKw: 85,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: [], feature: "Твердотопливные отопительные котлы", extra: "Банные печи не считать отопительными котлами.",
-      sizes: [], sizesNote: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт", aliases: ["везувий"],
+      sizes: [
+      { id: "vezuviy-titanium-s0", name: "Титаниум 10", powerKw: 10, steamKgH: null },
+      { id: "vezuviy-titanium-s1", name: "Титаниум 15", powerKw: 15, steamKgH: null },
+      { id: "vezuviy-titanium-s2", name: "Титаниум 20", powerKw: 20, steamKgH: null },
+    ], sizesNote: "10–85 кВт по фильтру заводского каталога; КО 10/15/20 кВт", aliases: ["везувий"],
     },
     ],
   },
@@ -9201,7 +9479,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hi-therm-hit-elektricheskie-vtorichnyy-istochnik", name: "HiT (электрические, вторичный источник)", categoryId: "water", kind: "Газовые традиционные/конденсационные",
       image: "/catalog/firetube.jpg", summary: "HiT 4–36 кВт по каталогу продавца; прочие не сводились",
-      powerMinKw: "4", powerMaxKw: "36",
+      powerMinKw: 4, powerMaxKw: 36,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые традиционные/конденсационные", extra: "Сведения о странах разнятся. Не назначать стране бренда происхождение всех изделий. Публикация только после проверки актуального паспорта и прежней географии.",
@@ -9210,7 +9488,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hi-therm-gazovye", name: "газовые", categoryId: "water", kind: "Газовые традиционные/конденсационные",
       image: "/catalog/firetube.jpg", summary: "HiT 4–36 кВт по каталогу продавца; прочие не сводились",
-      powerMinKw: "4", powerMaxKw: "36",
+      powerMinKw: 4, powerMaxKw: 36,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые традиционные/конденсационные", extra: "Сведения о странах разнятся. Не назначать стране бренда происхождение всех изделий. Публикация только после проверки актуального паспорта и прежней географии.",
@@ -9219,7 +9497,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hi-therm-tverdotoplivnye", name: "твердотопливные", categoryId: "water", kind: "Газовые традиционные/конденсационные",
       image: "/catalog/firetube.jpg", summary: "HiT 4–36 кВт по каталогу продавца; прочие не сводились",
-      powerMinKw: "4", powerMaxKw: "36",
+      powerMinKw: 4, powerMaxKw: 36,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые традиционные/конденсационные", extra: "Сведения о странах разнятся. Не назначать стране бренда происхождение всех изделий. Публикация только после проверки актуального паспорта и прежней географии.",
@@ -9235,7 +9513,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "mosoblgaztehnika-moguchi-gbl", name: "GBL", categoryId: "block", kind: "Газовые настенные и напольные, электрические котлы",
       image: "/catalog/skid.jpg", summary: "Настенные 11–40 кВт, напольные 7,5–30 кВт по странице компании",
-      powerMinKw: "7", powerMaxKw: "40",
+      powerMinKw: 7.5, powerMaxKw: 40,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные и напольные, электрические котлы", extra: "Сертификат газовой линии 2022 указывает DONGGUAN ARCIO HEAT ENERGY EQUIPMENT CO., LTD. (Китай) и марки MOGUCHI/CERVUS/DEIZER; связь касается документа, не всех котлов. Проверить актуальные декларации и страну каждой серии.",
@@ -9244,7 +9522,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "mosoblgaztehnika-moguchi-gbs", name: "GBS", categoryId: "block", kind: "Газовые настенные и напольные, электрические котлы",
       image: "/catalog/skid.jpg", summary: "Настенные 11–40 кВт, напольные 7,5–30 кВт по странице компании",
-      powerMinKw: "7", powerMaxKw: "40",
+      powerMinKw: 7.5, powerMaxKw: 40,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные и напольные, электрические котлы", extra: "Сертификат газовой линии 2022 указывает DONGGUAN ARCIO HEAT ENERGY EQUIPMENT CO., LTD. (Китай) и марки MOGUCHI/CERVUS/DEIZER; связь касается документа, не всех котлов. Проверить актуальные декларации и страну каждой серии.",
@@ -9253,7 +9531,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "mosoblgaztehnika-moguchi-gbn", name: "GBN", categoryId: "block", kind: "Газовые настенные и напольные, электрические котлы",
       image: "/catalog/skid.jpg", summary: "Настенные 11–40 кВт, напольные 7,5–30 кВт по странице компании",
-      powerMinKw: "7", powerMaxKw: "40",
+      powerMinKw: 7.5, powerMaxKw: 40,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные и напольные, электрические котлы", extra: "Сертификат газовой линии 2022 указывает DONGGUAN ARCIO HEAT ENERGY EQUIPMENT CO., LTD. (Китай) и марки MOGUCHI/CERVUS/DEIZER; связь касается документа, не всех котлов. Проверить актуальные декларации и страну каждой серии.",
@@ -9262,7 +9540,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "mosoblgaztehnika-moguchi-gbl-2022-i-gbn-2022-arhiv", name: "GBL 2022 и GBN 2022 — архив", categoryId: "block", kind: "Газовые настенные и напольные, электрические котлы",
       image: "/catalog/skid.jpg", summary: "Настенные 11–40 кВт, напольные 7,5–30 кВт по странице компании",
-      powerMinKw: "7", powerMaxKw: "40",
+      powerMinKw: 7.5, powerMaxKw: 40,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные и напольные, электрические котлы", extra: "Сертификат газовой линии 2022 указывает DONGGUAN ARCIO HEAT ENERGY EQUIPMENT CO., LTD. (Китай) и марки MOGUCHI/CERVUS/DEIZER; связь касается документа, не всех котлов. Проверить актуальные декларации и страну каждой серии.",
@@ -9271,7 +9549,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "mosoblgaztehnika-moguchi-napolnye-stalnye", name: "напольные стальные", categoryId: "block", kind: "Газовые настенные и напольные, электрические котлы",
       image: "/catalog/skid.jpg", summary: "Настенные 11–40 кВт, напольные 7,5–30 кВт по странице компании",
-      powerMinKw: "7", powerMaxKw: "40",
+      powerMinKw: 7.5, powerMaxKw: 40,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные и напольные, электрические котлы", extra: "Сертификат газовой линии 2022 указывает DONGGUAN ARCIO HEAT ENERGY EQUIPMENT CO., LTD. (Китай) и марки MOGUCHI/CERVUS/DEIZER; связь касается документа, не всех котлов. Проверить актуальные декларации и страну каждой серии.",
@@ -9280,7 +9558,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "mosoblgaztehnika-moguchi-elektricheskie", name: "электрические", categoryId: "block", kind: "Газовые настенные и напольные, электрические котлы",
       image: "/catalog/skid.jpg", summary: "Настенные 11–40 кВт, напольные 7,5–30 кВт по странице компании",
-      powerMinKw: "7", powerMaxKw: "40",
+      powerMinKw: 7.5, powerMaxKw: 40,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные и напольные, электрические котлы", extra: "Сертификат газовой линии 2022 указывает DONGGUAN ARCIO HEAT ENERGY EQUIPMENT CO., LTD. (Китай) и марки MOGUCHI/CERVUS/DEIZER; связь касается документа, не всех котлов. Проверить актуальные декларации и страну каждой серии.",
@@ -9296,7 +9574,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-bronya-termokontur-tkr-15u-30u-40u", name: "TKR-15U, 30U, 40U", categoryId: "water", kind: "Водогрейные твердотопливные котлы длительного горения",
       image: "/catalog/firetube.jpg", summary: "Котлы 15–40 кВт; печь отдельно 8 кВт",
-      powerMinKw: "15", powerMaxKw: "40",
+      powerMinKw: 15, powerMaxKw: 40,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные твердотопливные котлы длительного горения", extra: "Не приписывать мощность печи котлам; юридические реквизиты и паспорта уточнить.",
@@ -9305,7 +9583,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-bronya-termokontur-tkr-15d-20d-30d-40d", name: "TKR-15D, 20D, 30D, 40D", categoryId: "water", kind: "Водогрейные твердотопливные котлы длительного горения",
       image: "/catalog/firetube.jpg", summary: "Котлы 15–40 кВт; печь отдельно 8 кВт",
-      powerMinKw: "15", powerMaxKw: "40",
+      powerMinKw: 15, powerMaxKw: 40,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные твердотопливные котлы длительного горения", extra: "Не приписывать мощность печи котлам; юридические реквизиты и паспорта уточнить.",
@@ -9314,7 +9592,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "zavod-bronya-termokontur-pech-8-kvt", name: "печь 8 кВт", categoryId: "water", kind: "Водогрейные твердотопливные котлы длительного горения",
       image: "/catalog/firetube.jpg", summary: "Котлы 15–40 кВт; печь отдельно 8 кВт",
-      powerMinKw: "15", powerMaxKw: "40",
+      powerMinKw: 15, powerMaxKw: 40,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Водогрейные твердотопливные котлы длительного горения", extra: "Не приписывать мощность печи котлам; юридические реквизиты и паспорта уточнить.",
@@ -9330,7 +9608,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-royal-r30-r60-r120-r250", name: "ROYAL R30/R60/R120/R250", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 30, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9339,7 +9617,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-vector-25-36-50", name: "VECTOR 25/36/50", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9348,7 +9626,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-compact-20-40", name: "COMPACT 20/40", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9357,7 +9635,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-optiburn", name: "OPTIBURN", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9366,7 +9644,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-uniburn", name: "UNIBURN", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9375,7 +9653,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-x-burn", name: "X-BURN", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9384,7 +9662,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-discovery", name: "DISCOVERY", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9393,7 +9671,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-universal", name: "UNIVERSAL", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9402,7 +9680,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-ferrum", name: "FERRUM", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9411,7 +9689,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-profi", name: "PROFI", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9420,7 +9698,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-e-power", name: "E-POWER", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 12,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9429,7 +9707,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pelletron-pelletron-gorelki-burnmaster-modern-golfstream-alp", name: "горелки BURNMASTER, MODERN, GOLFSTREAM, ALPHA", categoryId: "water", kind: "Пеллетные, твердотопливные, электрические котлы",
       image: "/catalog/firetube.jpg", summary: "ROYAL 30–250 кВт; VECTOR 25–50; UNIVERSAL 25–60; E-POWER 6–12 кВт по сайту",
-      powerMinKw: "6", powerMaxKw: "250",
+      powerMinKw: 6, powerMaxKw: 250,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные, твердотопливные, электрические котлы", extra: "Старые V100, Long Fire 50 и T-38 обозначены снятыми с производства. Проверить действующий ассортимент по каждой модели.",
@@ -9445,7 +9723,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "svetlobor-avto-16-20-25", name: "АВТО 16/20/25", categoryId: "water", kind: "Пеллетные и щеповые водогрейные котлы",
       image: "/catalog/firetube.jpg", summary: "Прайс подтверждает отдельные котлы 16–200 кВт; более крупные исполнения — по паспорту; БМК до 2×1200 кВт",
-      powerMinKw: "16", powerMaxKw: "200",
+      powerMinKw: 16, powerMaxKw: 200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные и щеповые водогрейные котлы", extra: "Мощности БМК не переносить на один котёл.",
@@ -9454,7 +9732,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "svetlobor-eko-40-65-95-150-200", name: "ЭКО 40/65/95/150/200", categoryId: "water", kind: "Пеллетные и щеповые водогрейные котлы",
       image: "/catalog/firetube.jpg", summary: "Прайс подтверждает отдельные котлы 16–200 кВт; более крупные исполнения — по паспорту; БМК до 2×1200 кВт",
-      powerMinKw: "16", powerMaxKw: "200",
+      powerMinKw: 16, powerMaxKw: 200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные и щеповые водогрейные котлы", extra: "Мощности БМК не переносить на один котёл.",
@@ -9463,7 +9741,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "svetlobor-bmk", name: "БМК", categoryId: "water", kind: "Пеллетные и щеповые водогрейные котлы",
       image: "/catalog/firetube.jpg", summary: "Прайс подтверждает отдельные котлы 16–200 кВт; более крупные исполнения — по паспорту; БМК до 2×1200 кВт",
-      powerMinKw: "16", powerMaxKw: "200",
+      powerMinKw: 16, powerMaxKw: 200,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные и щеповые водогрейные котлы", extra: "Мощности БМК не переносить на один котёл.",
@@ -9479,7 +9757,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pereko-qmpell-evo-8-12-18", name: "QMPELL EVO 8/12/18", categoryId: "water", kind: "Пеллетные котлы отопления",
       image: "/catalog/firetube.jpg", summary: "Перечень номинальных исполнений 8–30 кВт; диапазоны регулирования по паспорту",
-      powerMinKw: "8", powerMaxKw: "30",
+      powerMinKw: 8, powerMaxKw: 30,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные котлы отопления", extra: "Другие линейки проверять в текущем заводском каталоге.",
@@ -9488,7 +9766,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pereko-pell-star-18", name: "PELL-STAR 18", categoryId: "water", kind: "Пеллетные котлы отопления",
       image: "/catalog/firetube.jpg", summary: "Перечень номинальных исполнений 8–30 кВт; диапазоны регулирования по паспорту",
-      powerMinKw: "8", powerMaxKw: "30",
+      powerMinKw: 8, powerMaxKw: 30,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные котлы отопления", extra: "Другие линейки проверять в текущем заводском каталоге.",
@@ -9497,7 +9775,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pereko-comfort-pell-10-15-20-25-30", name: "COMFORT-PELL 10/15/20/25/30", categoryId: "water", kind: "Пеллетные котлы отопления",
       image: "/catalog/firetube.jpg", summary: "Перечень номинальных исполнений 8–30 кВт; диапазоны регулирования по паспорту",
-      powerMinKw: "8", powerMaxKw: "30",
+      powerMinKw: 8, powerMaxKw: 30,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные котлы отопления", extra: "Другие линейки проверять в текущем заводском каталоге.",
@@ -9506,7 +9784,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "pereko-spark-evo-12-mini-14-18-22-29", name: "SPARK EVO 12 mini/14/18/22/29", categoryId: "water", kind: "Пеллетные котлы отопления",
       image: "/catalog/firetube.jpg", summary: "Перечень номинальных исполнений 8–30 кВт; диапазоны регулирования по паспорту",
-      powerMinKw: "8", powerMaxKw: "30",
+      powerMinKw: 8, powerMaxKw: 30,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Пеллетные котлы отопления", extra: "Другие линейки проверять в текущем заводском каталоге.",
@@ -9522,7 +9800,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-sever", name: "СЕВЕР", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9531,7 +9809,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-start-plus", name: "START PLUS", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9540,7 +9818,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-ultra-plus", name: "ULTRA PLUS", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9549,7 +9827,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-slim", name: "SLIM", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9558,7 +9836,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-auto-slim", name: "AUTO SLIM", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9567,7 +9845,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-auto-duo", name: "AUTO DUO", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9576,7 +9854,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-auto-max", name: "AUTO MAX", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9585,7 +9863,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-compact", name: "COMPACT", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9594,7 +9872,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-pellet-alpha", name: "PELLET ALPHA", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9603,7 +9881,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-premier", name: "PREMIER", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9612,7 +9890,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-pro-plus", name: "PRO PLUS", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9621,7 +9899,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "koloss-koloss-pro-auto", name: "PRO AUTO", categoryId: "water", kind: "Твердотопливные бытовые и промышленные котлы",
       image: "/catalog/firetube.jpg", summary: "Классические 10–20 кВт; полуавтоматические 10–50 кВт; промышленные номиналы уточнить",
-      powerMinKw: "10", powerMaxKw: "50",
+      powerMinKw: 10, powerMaxKw: 50,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["solid"], feature: "Твердотопливные бытовые и промышленные котлы", extra: "Не пересчитывать заявленную площадь в мощность; линейки PRO включены для поиска.",
@@ -9653,7 +9931,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hubert-agb-dy", name: "AGB DY", categoryId: "water", kind: "Газовые настенные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Каталог бренда: 10–99 кВт; российская сборка заявлена для 10–50 кВт",
-      powerMinKw: "10", powerMaxKw: "99",
+      powerMinKw: 10, powerMaxKw: 99,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, конденсационные", extra: "Старый скрин называл бренд шотландским; текущий сайт называет российским. Страну изготовления не распространять на все серии.",
@@ -9662,7 +9940,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hubert-dp", name: "DP", categoryId: "water", kind: "Газовые настенные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Каталог бренда: 10–99 кВт; российская сборка заявлена для 10–50 кВт",
-      powerMinKw: "10", powerMaxKw: "99",
+      powerMinKw: 10, powerMaxKw: 99,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, конденсационные", extra: "Старый скрин называл бренд шотландским; текущий сайт называет российским. Страну изготовления не распространять на все серии.",
@@ -9671,7 +9949,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hubert-dl", name: "DL", categoryId: "water", kind: "Газовые настенные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Каталог бренда: 10–99 кВт; российская сборка заявлена для 10–50 кВт",
-      powerMinKw: "10", powerMaxKw: "99",
+      powerMinKw: 10, powerMaxKw: 99,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, конденсационные", extra: "Старый скрин называл бренд шотландским; текущий сайт называет российским. Страну изготовления не распространять на все серии.",
@@ -9680,7 +9958,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hubert-dc", name: "DC", categoryId: "water", kind: "Газовые настенные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Каталог бренда: 10–99 кВт; российская сборка заявлена для 10–50 кВт",
-      powerMinKw: "10", powerMaxKw: "99",
+      powerMinKw: 10, powerMaxKw: 99,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, конденсационные", extra: "Старый скрин называл бренд шотландским; текущий сайт называет российским. Страну изготовления не распространять на все серии.",
@@ -9689,7 +9967,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hubert-wlb", name: "WLB", categoryId: "water", kind: "Газовые настенные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Каталог бренда: 10–99 кВт; российская сборка заявлена для 10–50 кВт",
-      powerMinKw: "10", powerMaxKw: "99",
+      powerMinKw: 10, powerMaxKw: 99,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, конденсационные", extra: "Старый скрин называл бренд шотландским; текущий сайт называет российским. Страну изготовления не распространять на все серии.",
@@ -9698,7 +9976,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
     {
       id: "hubert-ql", name: "QL", categoryId: "water", kind: "Газовые настенные, конденсационные",
       image: "/catalog/firetube.jpg", summary: "Каталог бренда: 10–99 кВт; российская сборка заявлена для 10–50 кВт",
-      powerMinKw: "10", powerMaxKw: "99",
+      powerMinKw: 10, powerMaxKw: 99,
       steamMinKgH: null, steamMaxKgH: null,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas"], feature: "Газовые настенные, конденсационные", extra: "Старый скрин называл бренд шотландским; текущий сайт называет российским. Страну изготовления не распространять на все серии.",
@@ -9871,7 +10149,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       id: "proinstrument-parogenerator-pee-pee", name: "ПЭЭ", categoryId: "steam", kind: "Парогенераторы, паровые котлы, мобильные установки",
       image: "/catalog/steam.jpg", summary: "Каталог поставок: электродные 15–1500 кг/ч, ТЭНовые 15–500, индукционные 10–1000, газовые/дизельные до 2500 кг/ч",
       powerMinKw: null, powerMaxKw: null,
-      steamMinKgH: "15", steamMaxKgH: "1500",
+      steamMinKgH: 15, steamMaxKgH: 1500,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Парогенераторы, паровые котлы, мобильные установки", extra: "Поставщик, не самостоятельный подтверждённый завод. ПЭЭ и ОРЛИК привязывать к изготовителю по паспорту.",
       sizes: [], sizesNote: "Каталог поставок: электродные 15–1500 кг/ч, ТЭНовые 15–500, индукционные 10–1000, газовые/дизельные до 2500 кг/ч", aliases: ["пээ", "орлик", "проинструмент", "парогенератор-пээ.рф"],
@@ -9880,7 +10158,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       id: "proinstrument-parogenerator-pee-pee-ush", name: "ПЭЭ-УШ", categoryId: "steam", kind: "Парогенераторы, паровые котлы, мобильные установки",
       image: "/catalog/steam.jpg", summary: "Каталог поставок: электродные 15–1500 кг/ч, ТЭНовые 15–500, индукционные 10–1000, газовые/дизельные до 2500 кг/ч",
       powerMinKw: null, powerMaxKw: null,
-      steamMinKgH: "15", steamMaxKgH: "1500",
+      steamMinKgH: 15, steamMaxKgH: 1500,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Парогенераторы, паровые котлы, мобильные установки", extra: "Поставщик, не самостоятельный подтверждённый завод. ПЭЭ и ОРЛИК привязывать к изготовителю по паспорту.",
       sizes: [], sizesNote: "Каталог поставок: электродные 15–1500 кг/ч, ТЭНовые 15–500, индукционные 10–1000, газовые/дизельные до 2500 кг/ч", aliases: ["пээ", "орлик", "проинструмент", "парогенератор-пээ.рф"],
@@ -9889,7 +10167,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       id: "proinstrument-parogenerator-pee-orlik", name: "ОРЛИК", categoryId: "steam", kind: "Парогенераторы, паровые котлы, мобильные установки",
       image: "/catalog/steam.jpg", summary: "Каталог поставок: электродные 15–1500 кг/ч, ТЭНовые 15–500, индукционные 10–1000, газовые/дизельные до 2500 кг/ч",
       powerMinKw: null, powerMaxKw: null,
-      steamMinKgH: "15", steamMaxKgH: "1500",
+      steamMinKgH: 15, steamMaxKgH: 1500,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Парогенераторы, паровые котлы, мобильные установки", extra: "Поставщик, не самостоятельный подтверждённый завод. ПЭЭ и ОРЛИК привязывать к изготовителю по паспорту.",
       sizes: [], sizesNote: "Каталог поставок: электродные 15–1500 кг/ч, ТЭНовые 15–500, индукционные 10–1000, газовые/дизельные до 2500 кг/ч", aliases: ["пээ", "орлик", "проинструмент", "парогенератор-пээ.рф"],
@@ -9898,7 +10176,7 @@ export const reestrNewEntries: ReestrNewEntry[] = [
       id: "proinstrument-parogenerator-pee-gazovye-dizelnye-vertikalnye-i-gorizonta", name: "газовые, дизельные, вертикальные и горизонтальные", categoryId: "steam", kind: "Парогенераторы, паровые котлы, мобильные установки",
       image: "/catalog/steam.jpg", summary: "Каталог поставок: электродные 15–1500 кг/ч, ТЭНовые 15–500, индукционные 10–1000, газовые/дизельные до 2500 кг/ч",
       powerMinKw: null, powerMaxKw: null,
-      steamMinKgH: "15", steamMaxKgH: "1500",
+      steamMinKgH: 15, steamMaxKgH: 1500,
       tempMaxC: null, pressureNote: null,
       fuels: ["gas", "diesel"], feature: "Парогенераторы, паровые котлы, мобильные установки", extra: "Поставщик, не самостоятельный подтверждённый завод. ПЭЭ и ОРЛИК привязывать к изготовителю по паспорту.",
       sizes: [], sizesNote: "Каталог поставок: электродные 15–1500 кг/ч, ТЭНовые 15–500, индукционные 10–1000, газовые/дизельные до 2500 кг/ч", aliases: ["пээ", "орлик", "проинструмент", "парогенератор-пээ.рф"],

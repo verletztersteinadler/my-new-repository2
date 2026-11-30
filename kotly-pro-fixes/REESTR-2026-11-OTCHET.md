@@ -9,13 +9,26 @@
 - Добавлено **222 новых производителя**: `src/data/reestr-new.ts` (один entry на бренд: категории, серии из колонки J, диапазоны мощности/пара из колонки M, топливо из L, вид из K, примечания из X/Z, источники R/S/T).
 - Проводка: +222 записи в `src/data/manufacturers.ts` (regex-совместимые, `published: true`, `priority: "C"`, origin = карточка реестра), `...reestrNewCatalogs` в `publishedCatalogs` и `seriesById(id, reestrNewSeries)` в `findSeries` (`series-index.ts`), динамический fallback `reestrNewBySlug.get(slug)` в `profileFor` (`catalog-page.tsx`) — отдельные pack-строки на 222 бренда не нужны.
 - Усилен гейт: оверлей `scripts/catalog-check.mjs` дополнительно валидирует slug из `reestr-new.ts` против реестра производителей.
-- Серии на уровне реестра: `sizes: []`, диапазоны — в `sizesNote` (типоразмеры подтянем паспортами позже, как с КОМПАС).
+- Серии на уровне реестра: per-series диапазоны мощности/паропроизводительности распарсены в `powerMinKw/powerMaxKw/steamMinKgH/steamMaxKgH` (МВт→кВт ×1000, т/ч→кг/ч ×1000), температура/давление — в `tempMaxC/pressureNote`; явные ряды — в `sizes` (см. «Линейки» ниже).
+
+## Линейки (типоразмеры, sizes) — фаза 2
+
+Колонка M у части жёлтых строк содержит явные ряды: `AUROS: 12/24/30 кВт`, `PREMIX: 26/35/49/60 кВт`, `КВр 0,4/0,47/0,63 МВт`, «типоразмеры 8/10/12/16/20», паровые ряды в т/ч. Распарсено в `sizes` серий `reestr-new.ts`:
+
+- клауза M, соответствующая серии (матч по токенам имени), → ряд чисел → sizes; МВт→×1000 кВт, т/ч→×1000 кг/ч;
+- ряд внутри имени серии (`A 11/14/18/24 кВт`);
+- модельный индекс в конце имени (`КСГ-16P`, `КВр-0,4`) — только при явной единице в тексте M и правдоподобном значении;
+- общебрендовая линейка (клауза без имён серий) — для серий без собственных чисел;
+- лимит 25 sizes на серию.
+
+**Итог: 929 серий, 68 с типоразмерами, всего 209 sizes, 29 брендов с линейками.** В реестре явные ряды есть лишь в 24 из 231 жёлтой строки, диапазоны `a–b` — в 81; остальные серии получают per-series диапазон и `sizesNote` = исходный текст M. Дальнейшее обогащение — по сниппетам сайтов производителей (веб-поиск).
+
 
 ## Цифры
 
 - Было: manufacturers=332, brands=332, modelRows=5176, searchIndex=4935, countries=23.
-- Стало: **manufacturers=554, brands=554, modelRows=6105, searchIndex=5858, countries=32** (+929 серий из реестра).
-- `catalog-check: ok`; статика пересобрана (sitemap.xml, sitemap-modeli.xml, sitemap-marki.xml, sitemap-strany.xml, modeli/*.json).
+- Стало: **manufacturers=554, brands=554, modelRows=6246, searchIndex=5999, countries=32** (+929 серий из реестра; после фазы 2 с линейками modelRows 6105→6246, searchIndex 5858→5999).
+- `catalog-check: ok`; `tsc --noEmit` чист; статика пересобрана (sitemap.xml, sitemap-modeli.xml, sitemap-marki.xml, sitemap-strany.xml, modeli/*.json).
 
 ## Примечание по цели «800»
 
