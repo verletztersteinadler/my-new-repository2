@@ -40,7 +40,7 @@ export const Route = createFileRoute("/modeli/")({
     q: read(search.q),
     cat: read(search.cat, 40),
     brand: read(search.brand, 60),
-    country: read(search.country, 4),
+    country: read(search.country, 12),
     maxPower: read(search.maxPower, 12),
     page: read(search.page, 6),
   }),

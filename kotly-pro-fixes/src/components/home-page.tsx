@@ -12,6 +12,7 @@ const openedSeries = new Set(publishedCatalogs.map((item) => item.slug));
 /** Типы оборудования — единый список с блоком подбора живого сайта. */
 const equipmentTypes: { id: string; label: string }[] = [
   { id: "all", label: "Все типы" },
+  { id: "boiler", label: "Котлы" },
   { id: "water", label: "Водогрейные котлы" },
   { id: "steam", label: "Паровые котлы" },
   { id: "oil", label: "Термомасляные котлы" },
@@ -21,7 +22,7 @@ const equipmentTypes: { id: string; label: string }[] = [
   { id: "auto", label: "Автоматика и управление" },
 ];
 
-const typeFilterIds = new Set(equipmentTypes.filter((item) => item.id !== "all").map((item) => item.id));
+const typeFilterIds = new Set(equipmentTypes.filter((item) => item.id !== "all" && item.id !== "boiler").map((item) => item.id));
 
 /** Типы подтверждённых серий производителя: отбор только по открытым сериям. */
 const typesBySlug = new Map<string, Set<string>>();
