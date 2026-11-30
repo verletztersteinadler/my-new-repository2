@@ -35,9 +35,9 @@ else cpSync(join(root, "public"), out, { recursive: true });
 // URL list: static routes, every published brand (app path; flat canonical path is written from the same HTML),
 // every model row, every brand pagination page, every country page.
 const STATIC_ROUTE_SLUGS = new Set([
-  "", "modeli", "manufacturers-catalog", "contact", "kotelnaya", "o-proekte", "politika", "soglasie", "strany",
+  "", "modeli", "manufacturers-catalog", "contact", "kotelnaya", "kalkulyatory", "o-proekte", "politika", "soglasie", "strany",
 ]);
-const urls = new Set(["/", "/modeli/", "/manufacturers-catalog/", "/contact/", "/kotelnaya/", "/o-proekte/", "/politika/", "/soglasie/", "/strany/"]);
+const urls = new Set(["/", "/modeli/", "/manufacturers-catalog/", "/contact/", "/kotelnaya/", "/kalkulyatory/", "/o-proekte/", "/politika/", "/soglasie/", "/strany/"]);
 for (const m of manufacturers) {
   if (!m.published) continue;
   urls.add(`/manufacturers/${m.slug}/`);
