@@ -1,4 +1,15 @@
 import { categoryById, norm, type Series } from "@/data/catalog";
+
+/** Транслитерация кириллицы в латиницу для поиска: «теплофор» находит TEPLOFOR, «kompas» — КОМПАС. */
+const TO_LATIN: Record<string, string> = {
+  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ж: "zh", з: "z", и: "i", й: "y",
+  к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u",
+  ф: "f", х: "h", ц: "c", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
+};
+
+export function foldSearch(value: string): string {
+  return norm(value).replace(/[а-я]/g, (ch) => TO_LATIN[ch] ?? ch);
+}
 import { manufacturers, type Manufacturer, type RegionId } from "@/data/manufacturers";
 import { publishedCatalogs } from "@/data/series-index";
 
@@ -279,18 +290,18 @@ export function brandsByCountry(code: string): { slug: string; title: string }[]
 }
 
 export function searchModels(query: string, limit = 8): ModelSearchEntry[] {
-  const q = norm(query);
+  const q = foldSearch(query);
   if (!q) return [];
   return modelSearchIndex()
-    .filter((entry) => norm([entry.model, entry.brand, entry.manufacturer, entry.series, entry.article, entry.productionCountry].filter(Boolean).join(" ")).includes(q))
+    .filter((entry) => foldSearch([entry.model, entry.brand, entry.manufacturer, entry.series, entry.article, entry.productionCountry].filter(Boolean).join(" ")).includes(q))
     .slice(0, limit);
 }
 
 export function searchManufacturers(query: string, limit = 8): Manufacturer[] {
-  const q = norm(query);
+  const q = foldSearch(query);
   if (!q) return [];
   return manufacturers
-    .filter((item) => norm(`${item.title} ${item.name} ${item.place}`).includes(q))
+    .filter((item) => foldSearch(`${item.title} ${item.name} ${item.place}`).includes(q))
     .sort((a, b) => Number(b.published) - Number(a.published) || a.title.localeCompare(b.title, "ru"))
     .slice(0, limit);
 }

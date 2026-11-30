@@ -1,3 +1,13 @@
+# Поиск: транслитерация + примеры с Теплофором — 30.11.2026
+
+- `src/data/model-catalog.ts`: новый `foldSearch()` — нормализация + транслитерация кириллицы в латиницу; `searchManufacturers` и `searchModels` матчат обе стороны через него. Теперь «теплофор» находит TEPLOFOR, «kompas» — КОМПАС, «Риелло» — Riello, «лаварт» — модели LAVART (раньше кириллица против латиницы не находила ничего).
+- `home-page.tsx`: фильтр по `q` переведён на `foldSearch`; под поиском по производителю — примеры-чипы «Теплофор · КОМПАС · Bosch» (клик = подстановка запроса); placeholder «Название — например, Теплофор, КОМПАС или Bosch».
+- `header-search.tsx`: в режиме «Производитель» placeholder «Введите название производителя — например, Теплофор, КОМПАС или Bosch».
+- `routes/modeli/index.tsx`: поиск моделей в /modeli/ — через `foldSearch`.
+- Проверено: `catalog-check: ok`; `build-static-export-data` — brands=554, modelRows=6260, searchIndex=6013; searchManufacturers("теплофор"/"teplofor") → TEPLOFOR, searchModels("теплофор") → модели TEPLOFOR Lex V2-D.
+
+---
+
 # Baltur — только горелки, полный ряд — 30.11.2026
 
 - Новый оверлей `src/data/baltur.ts`: карточка бренда целиком про горелки (`categoryId: "auto"` → вкладка «Горелки»; `line: "burner"` в `manufacturers.ts` уже был). Было 1 серия (TBML), стало **14 серий полного ряда**: BTG 17–600, BGN 500–5100, BTL 17–310, SPARKGAS 60–358, SPARK 178–391, TBG 80–11000 (включая промышленные TBG LX 4,9–7,5 МВт), TBL 160–2600, TBML 100–5200 (sizes: TBML 20/35 P/60 P), COMIST 80–3878, MINICOMIST 39–103, GI 350–22000, GI MIST 1581–10500, TS 973–17500, PYR 3900–50200 кВт. Источник: baltur.com/intl/series-application/industrial-burners + дилерские каталоги; в `extra` каждой серии пометка о сверке 30.11.2026.

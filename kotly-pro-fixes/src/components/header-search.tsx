@@ -77,7 +77,7 @@ export function HeaderSearch() {
               submit();
             }
           }}
-          placeholder={mode === "brand" ? "Найти производителя" : "Найти модель"}
+          placeholder={mode === "brand" ? "Введите название производителя — например, Теплофор, КОМПАС или Bosch" : "Найти модель"}
           aria-label={mode === "brand" ? "Поиск производителя" : "Поиск модели"}
           aria-expanded={open && suggestions.length > 0}
           autoComplete="off"

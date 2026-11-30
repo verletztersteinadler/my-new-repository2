@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_ORIGIN } from "@/data/catalog";
-import { brandNav, modelRows, type ModelRow } from "@/data/model-catalog";
+import { brandNav, foldSearch, modelRows, type ModelRow } from "@/data/model-catalog";
 import { manufacturers, type Manufacturer } from "@/data/manufacturers";
 import { publishedCatalogs } from "@/data/series-index";
 import { ManufacturerCard } from "@/components/manufacturer-card";
@@ -68,10 +68,8 @@ function matches(row: ModelRow, q: string, cat: string, brand: string, country: 
   }
   if (maxPower && !(row.power != null && row.power <= maxPower)) return false;
   if (q) {
-    const hay = `${row.model} ${row.brand} ${row.manufacturer} ${row.series} ${row.article ?? ""} ${row.productionCountry}`
-      .toLocaleLowerCase("ru")
-      .replace(/ё/g, "е");
-    if (!hay.includes(q.toLocaleLowerCase("ru").replace(/ё/g, "е"))) return false;
+    const hay = foldSearch(`${row.model} ${row.brand} ${row.manufacturer} ${row.series} ${row.article ?? ""} ${row.productionCountry}`);
+    if (!hay.includes(foldSearch(q))) return false;
   }
   return true;
 }

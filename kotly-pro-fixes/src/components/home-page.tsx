@@ -3,6 +3,7 @@ import { Link, getRouteApi, useNavigate } from "@tanstack/react-router";
 import { ManufacturerCard } from "@/components/manufacturer-card";
 import { SolutionBuilder } from "@/components/solution-builder";
 import { manufacturers, regions, lines, type RegionId } from "@/data/manufacturers";
+import { foldSearch } from "@/data/model-catalog";
 import { publishedCatalogs } from "@/data/series-index";
 
 const routeApi = getRouteApi("/");
@@ -51,7 +52,7 @@ export function HomePage() {
   const navigate = useNavigate({ from: "/" });
   const region = regions.some((item) => item.id === search.region) ? (search.region as RegionId) : undefined;
   const line = lines.some((item) => item.id === search.line) ? search.line : undefined;
-  const q = (search.q ?? "").trim().toLocaleLowerCase("ru");
+  const q = (search.q ?? "").trim();
 
   const rows = useMemo(() => {
     const found = manufacturers.filter((item) => {
@@ -59,7 +60,7 @@ export function HomePage() {
       if (line === "boiler" && item.line !== "boiler") return false;
       if (line && typeFilterIds.has(line) && !typesBySlug.get(item.slug)?.has(line)) return false;
       if (!q) return true;
-      return `${item.title} ${item.name} ${item.place}`.toLocaleLowerCase("ru").includes(q);
+      return foldSearch(`${item.title} ${item.name} ${item.place}`).includes(foldSearch(q));
     });
     return found.slice().sort((a, b) => Number(b.published) - Number(a.published) || a.title.localeCompare(b.title, "ru"));
   }, [q, region, line]);
@@ -108,10 +109,23 @@ export function HomePage() {
           <input
               value={search.q ?? ""}
               onChange={(event) => patch({ q: event.target.value })}
-              placeholder="Название"
+              placeholder="Название — например, Теплофор, КОМПАС или Bosch"
               aria-label="Поиск по производителю"
               className="h-12 w-full rounded-sm border border-line bg-surface px-5 text-sm"
             />
+          <div className="flex flex-wrap items-center gap-2" aria-label="Примеры запросов">
+            <span className="text-xs text-muted">Например:</span>
+            {["Теплофор", "КОМПАС", "Bosch"].map((example) => (
+              <button
+                key={example}
+                type="button"
+                onClick={() => patch({ q: example })}
+                className="h-8 rounded-full bg-chip px-3 text-xs text-ink hover:bg-accent hover:text-on-accent"
+              >
+                {example}
+              </button>
+            ))}
+          </div>
           <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Тип оборудования">
             {equipmentTypes.map((item) => {
               const active = (item.id === "all" && !line) || item.id === line;
