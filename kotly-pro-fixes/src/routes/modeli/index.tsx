@@ -2,6 +2,9 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_ORIGIN } from "@/data/catalog";
 import { brandNav, modelRows, type ModelRow } from "@/data/model-catalog";
+import { manufacturers, type Manufacturer } from "@/data/manufacturers";
+import { publishedCatalogs } from "@/data/series-index";
+import { ManufacturerCard } from "@/components/manufacturer-card";
 
 export type ModelsSearch = {
   q?: string;
@@ -20,6 +23,18 @@ function read(value: unknown, max = 80) {
 
 const PAGE_SIZE = 30;
 
+const openedSeries = new Set(publishedCatalogs.map((item) => item.slug));
+const makerBySlug = new Map(manufacturers.map((item) => [item.slug, item]));
+
+const CATEGORY_LABELS: Record<string, string> = {
+  water: "Водогрейные",
+  air: "Воздухонагреватели",
+};
+
+function categoryLabel(category: string) {
+  return CATEGORY_LABELS[category] ?? category;
+}
+
 export const Route = createFileRoute("/modeli/")({
   validateSearch: (search: Record<string, unknown>): ModelsSearch => ({
     q: read(search.q),
@@ -33,10 +48,10 @@ export const Route = createFileRoute("/modeli/")({
     links: [{ rel: "canonical", href: `${SITE_ORIGIN}/modeli/` }],
     meta: [
       {
-        title: "Каталог моделей котлов, насосов и оборудования — kotly.pro",
+        title: "Каталог оборудования по производителям — kotly.pro",
         name: "description",
         content:
-          "Поиск по моделям промышленных котлов, горелок и воздухонагревателей: мощность, давление, температура, страна производства.",
+          "Вкладки фильтруют тип оборудования, в выдаче — карточки производителей котлов, горелок и воздухонагревателей (как на главной). Поиск по модели открывает карточки моделей: мощность, давление, температура, топливо и страна производства.",
       },
     ],
   }),
@@ -86,6 +101,19 @@ function ModelsPage() {
     return rows.filter((row) => matches(row, q.trim(), cat, brand, country, power));
   }, [rows, q, cat, brand, country, maxPower]);
 
+  /** Производители, у которых есть подходящие модели, — как на стартовой странице. */
+  const makers = useMemo(() => {
+    const bySlug = new Map<string, Manufacturer>();
+    for (const row of filtered) {
+      const maker = makerBySlug.get(row.slug);
+      if (maker && !bySlug.has(row.slug)) bySlug.set(row.slug, maker);
+    }
+    return [...bySlug.values()].sort(
+      (a, b) => Number(b.published) - Number(a.published) || a.title.localeCompare(b.title, "ru"),
+    );
+  }, [filtered]);
+
+  const searching = q.trim().length > 0;
   const page = Math.max(1, Number(search.page) || 1);
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const shown = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -94,7 +122,8 @@ function ModelsPage() {
     <main className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">Модели оборудования</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted">
-        Каталог типоразмеров по производителям: мощность, давление, температура, топливо и страна производства.
+        Вкладки фильтруют тип оборудования — в выдаче карточки производителей, как на главной. Введите модель в поиске —
+        откроются карточки отдельных моделей: мощность, давление, температура, топливо и страна производства.
       </p>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -105,71 +134,105 @@ function ModelsPage() {
           aria-label="Поиск модели"
           className="h-11 rounded-sm border border-line bg-surface px-4 text-sm"
         />
-        <select value={cat} onChange={(event) => setCat(event.target.value)} aria-label="Тип оборудования" className="h-11 rounded-sm border border-line bg-surface px-3 text-sm">
-          <option value="">Все типы</option>
-          {categories.map((item) => (
-            <option key={item} value={item}>{item}</option>
-          ))}
-        </select>
         <select value={brand} onChange={(event) => setBrand(event.target.value)} aria-label="Производитель" className="h-11 rounded-sm border border-line bg-surface px-3 text-sm">
           <option value="">Все производители</option>
           {brands.map((item) => (
             <option key={item.slug} value={item.slug}>{item.title}</option>
           ))}
         </select>
-        <div className="flex gap-2">
-          <select value={country} onChange={(event) => setCountry(event.target.value)} aria-label="Страна производства" className="h-11 flex-1 rounded-sm border border-line bg-surface px-3 text-sm">
-            <option value="">Все страны</option>
-            {countries.map((code) => (
-              <option key={code} value={code}>{code === "unknown" ? "Страна уточняется" : code.toUpperCase()}</option>
-            ))}
-          </select>
-          <input
-            value={maxPower}
-            onChange={(event) => setMaxPower(event.target.value.replace(/[^0-9]/g, ""))}
-            placeholder="до кВт"
-            aria-label="Максимальная мощность, кВт"
-            inputMode="numeric"
-            className="h-11 w-24 rounded-sm border border-line bg-surface px-3 text-sm"
-          />
-        </div>
+        <select value={country} onChange={(event) => setCountry(event.target.value)} aria-label="Страна производства" className="h-11 rounded-sm border border-line bg-surface px-3 text-sm">
+          <option value="">Все страны</option>
+          {countries.map((code) => (
+            <option key={code} value={code}>{code === "unknown" ? "Страна уточняется" : code.toUpperCase()}</option>
+          ))}
+        </select>
+        <input
+          value={maxPower}
+          onChange={(event) => setMaxPower(event.target.value.replace(/[^0-9]/g, ""))}
+          placeholder="до кВт"
+          aria-label="Максимальная мощность, кВт"
+          inputMode="numeric"
+          className="h-11 rounded-sm border border-line bg-surface px-3 text-sm"
+        />
+      </div>
+
+      <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Тип оборудования">
+        <button
+          type="button"
+          aria-pressed={!cat}
+          className={
+            !cat
+              ? "h-10 shrink-0 rounded-sm bg-accent px-4 text-sm font-semibold text-on-accent"
+              : "h-10 shrink-0 rounded-sm bg-chip px-4 text-sm text-ink"
+          }
+          onClick={() => setCat("")}
+        >
+          Все
+        </button>
+        {categories.map((item) => {
+          const active = cat === item;
+          return (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={active}
+              className={
+                active
+                  ? "h-10 shrink-0 rounded-sm bg-accent px-4 text-sm font-semibold text-on-accent"
+                  : "h-10 shrink-0 rounded-sm bg-chip px-4 text-sm text-ink"
+              }
+              onClick={() => setCat(active ? "" : item)}
+            >
+              {categoryLabel(item)}
+            </button>
+          );
+        })}
       </div>
 
       <p className="mt-4 text-sm text-muted" role="status">
-        Найдено моделей: {filtered.length} · Показано {shown.length} из {filtered.length}
+        Найдено моделей: {filtered.length} · производителей: {makers.length}
+        {searching ? ` · показано ${shown.length} из ${filtered.length}` : ""}
       </p>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((row) => (
-          <Link
-            key={row.id}
-            to="/modeli/$id"
-            params={{ id: row.id }}
-            className="rounded-sm border border-line bg-surface p-4 transition hover:border-accent"
-          >
-            <div className="text-xs font-semibold uppercase tracking-wide text-muted">
-              {row.category} · {row.brand}
-            </div>
-            <h2 className="mt-1 text-lg font-bold">{row.model}</h2>
-            <p className="text-sm text-muted">{row.series}</p>
-            <p className="mt-1 text-xs text-muted">{row.productionCountry || "Страна производства уточняется"}</p>
-            <div className="mt-2 flex flex-wrap gap-2 text-xs">
-              {row.power != null && <span className="rounded-sm bg-chip px-2 py-1">{row.power.toLocaleString("ru-RU")} кВт</span>}
-              {row.steam != null && <span className="rounded-sm bg-chip px-2 py-1">{row.steam.toLocaleString("ru-RU")} кг/ч</span>}
-              {row.article && <span className="rounded-sm bg-chip px-2 py-1">Артикул {row.article}</span>}
-              {row.pressure != null && <span className="rounded-sm bg-chip px-2 py-1">{row.pressure} бар</span>}
-            </div>
-          </Link>
-        ))}
-      </div>
+      {searching ? (
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((row) => (
+            <Link
+              key={row.id}
+              to="/modeli/$id"
+              params={{ id: row.id }}
+              className="rounded-sm border border-line bg-surface p-4 transition hover:border-accent"
+            >
+              <div className="text-xs font-semibold uppercase tracking-wide text-muted">
+                {categoryLabel(row.category)} · {row.brand}
+              </div>
+              <h2 className="mt-1 text-lg font-bold">{row.model}</h2>
+              <p className="text-sm text-muted">{row.series}</p>
+              <p className="mt-1 text-xs text-muted">{row.productionCountry || "Страна производства уточняется"}</p>
+              <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                {row.power != null && <span className="rounded-sm bg-chip px-2 py-1">{row.power.toLocaleString("ru-RU")} кВт</span>}
+                {row.steam != null && <span className="rounded-sm bg-chip px-2 py-1">{row.steam.toLocaleString("ru-RU")} кг/ч</span>}
+                {row.article && <span className="rounded-sm bg-chip px-2 py-1">Артикул {row.article}</span>}
+                {row.pressure != null && <span className="rounded-sm bg-chip px-2 py-1">{row.pressure} бар</span>}
+              </div>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {makers.map((item) => (
+            <ManufacturerCard key={item.slug} item={item} hasSeries={openedSeries.has(item.slug)} />
+          ))}
+        </ul>
+      )}
 
       {filtered.length === 0 && (
         <p className="mt-6 rounded-sm border border-line bg-chip p-4 text-sm text-muted">
-          По выбранным фильтрам модели не найдены. Измените запрос.
+          По выбранным фильтрам производители не найдены. Измените запрос.
         </p>
       )}
 
-      {pages > 1 && (
+      {searching && pages > 1 && (
         <nav className="mt-6 flex flex-wrap gap-2" aria-label="Страницы каталога моделей">
           {Array.from({ length: pages }, (_, index) => index + 1).map((item) => (
             <Link
