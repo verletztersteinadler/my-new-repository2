@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://kotly.pro/sitemap.xml
+
+Sitemap: https://kotly.pro/sitemap-modeli.xml
+Sitemap: https://kotly.pro/sitemap-marki.xml
+Sitemap: https://kotly.pro/sitemap-strany.xml

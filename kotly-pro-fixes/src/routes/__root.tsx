@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { PickBar } from "@/components/pick-bar";
+import { SiteHeader } from "@/components/site-header";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -48,6 +49,7 @@ export const Route = createRootRoute({
         </noscript>
         <PreviewHostBridge />
         <AuthProvider>
+          <SiteHeader />
           <Outlet />
           <PickBar />
         </AuthProvider>

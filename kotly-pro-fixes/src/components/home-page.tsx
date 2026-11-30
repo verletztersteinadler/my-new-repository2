@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Link, getRouteApi, useNavigate } from "@tanstack/react-router";
-import { Logo } from "@/components/logo";
 import { ManufacturerCard } from "@/components/manufacturer-card";
 import { SolutionBuilder } from "@/components/solution-builder";
 import { manufacturers, regions, lines, type RegionId } from "@/data/manufacturers";
@@ -78,23 +77,6 @@ export function HomePage() {
 
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-30 border-b border-line bg-surface">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
-          <Logo />
-          <nav className="ml-auto hidden items-center gap-5 text-sm text-muted sm:flex" aria-label="Навигация">
-            <a href="#podbor" className="hover:text-ink">
-              Подбор
-            </a>
-            <a href="#manufacturers" className="hover:text-ink">
-              Производители
-            </a>
-            <Link to="/politika" className="hover:text-ink">
-              О проекте
-            </Link>
-          </nav>
-        </div>
-      </header>
-
       <main>
         <section className="mx-auto max-w-6xl px-4 pt-8 sm:pt-12">
           <div className="relative min-h-[22rem] overflow-hidden rounded-[2rem] sm:min-h-[26rem]">

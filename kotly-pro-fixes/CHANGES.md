@@ -1,3 +1,19 @@
+# Порт финальной сборки R26c в исходники — 30.11.2026
+
+См. `R26C-PORT.md` (карта «фича сборки → файл»). Кратко:
+
+1. **Модели**: `src/data/model-catalog.ts` (строки моделей из реестра + серий, хеш-id, страны, поисковый индекс) и роуты `/modeli/`, `/modeli/$id`, `/modeli/marki/$brand`.
+2. **Поиск в шапке** (два режима «Производитель»/«Модель», как в R26/R26b): `src/components/header-search.tsx` + `site-header.tsx` в `__root.tsx`; локальная шапка убрана из `home-page.tsx`.
+3. **Страны**: `/strany/`, `/strany/$cc` из кодов стран производителей.
+4. **Служебные страницы**: `/contact/`, `/o-proekte/`, `/manufacturers-catalog/`, `/kotelnaya/`.
+5. **Правовые тексты**: реальные `/politika/` (24.11.2026) и `/soglasie/`; `CONSENT_VERSION` → `kotly-consent-2026-11-24`.
+6. **SEO-статика**: `public/robots.txt` + `scripts/build-static-export-data.mjs` (category-index.json, catalog-data.json, model-search-index.json, brand-nav.json, 4 sitemap).
+7. **Деплой REG.RU**: `deploy/reg-ru/` (.htaccess, api/v1/leads.php + _server, install/setup-mail/smtp-diagnose, INSTALL.md); nginx и vercel.json дополнены legacy-редиректами.
+
+Проверено на оверлее: `node scripts/build-static-export-data.mjs` → brands=331, modelRows=5126, searchIndex=4885, countries=23; `catalog-check: ok`.
+
+---
+
 # Воздухонагреватели: 7 новых производителей — 28.11.2026 (замечание)
 
 Замечание: по воздухонагревателям не было ни одной новой карточки.
