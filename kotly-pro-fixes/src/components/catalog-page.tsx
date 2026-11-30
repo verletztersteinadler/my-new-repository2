@@ -905,7 +905,7 @@ export function CatalogPage() {
           </section>
         )}
         {shown < models.length ? (
-          <button type="button" className="mx-auto mt-4 flex h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold" onClick={() => setShown((value) => value + PAGE)}>
+          <button type="button" className="mx-auto mt-4 flex h-12 w-full max-w-md items-center justify-center rounded-full border border-line bg-surface px-6 text-sm font-semibold sm:w-auto sm:min-w-72" onClick={() => setShown((value) => value + PAGE)}>
             Показать ещё
           </button>
         ) : null}

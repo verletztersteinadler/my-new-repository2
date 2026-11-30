@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, getRouteApi, useNavigate } from "@tanstack/react-router";
 import { ManufacturerCard } from "@/components/manufacturer-card";
 import { SolutionBuilder } from "@/components/solution-builder";
@@ -21,6 +21,8 @@ const equipmentTypes: { id: string; label: string }[] = [
   { id: "burner", label: "Горелочное оборудование" },
   { id: "auto", label: "Автоматика и управление" },
 ];
+
+const PAGE_SIZE = 30;
 
 const typeFilterIds = new Set(equipmentTypes.filter((item) => item.id !== "all" && item.id !== "boiler").map((item) => item.id));
 
@@ -61,6 +63,9 @@ export function HomePage() {
     });
     return found.slice().sort((a, b) => Number(b.published) - Number(a.published) || a.title.localeCompare(b.title, "ru"));
   }, [q, region, line]);
+
+  const [shown, setShown] = useState(PAGE_SIZE);
+  useEffect(() => setShown(PAGE_SIZE), [q, region, line]);
 
   function patch(next: { q?: string; region?: string; line?: string }) {
     navigate({
@@ -155,11 +160,25 @@ export function HomePage() {
           </p>
         ) : (
           <ul className="mx-auto mt-4 grid max-w-6xl gap-3 px-4 sm:grid-cols-2 lg:grid-cols-3">
-            {rows.map((item) => (
+            {rows.slice(0, shown).map((item) => (
               <ManufacturerCard key={item.slug} item={item} hasSeries={openedSeries.has(item.slug)} />
             ))}
           </ul>
         )}
+        {rows.length > shown ? (
+          <div className="mx-auto mt-6 max-w-6xl px-4">
+            <p className="text-sm text-muted" role="status">
+              Показано {Math.min(shown, rows.length)} из {rows.length}
+            </p>
+            <button
+              type="button"
+              className="mt-3 flex h-12 w-full items-center justify-center rounded-sm bg-accent px-6 text-base font-semibold text-on-accent hover:bg-accent-hover sm:w-auto sm:min-w-72"
+              onClick={() => setShown((value) => value + PAGE_SIZE)}
+            >
+              Ещё
+            </button>
+          </div>
+        ) : null}
 
         <footer className="mx-auto mt-12 max-w-6xl px-4 py-8 text-xs leading-relaxed text-muted">
           <p>

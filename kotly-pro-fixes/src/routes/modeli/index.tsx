@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_ORIGIN } from "@/data/catalog";
 import { brandNav, modelRows, type ModelRow } from "@/data/model-catalog";
@@ -114,6 +114,9 @@ function ModelsPage() {
   }, [filtered]);
 
   const searching = q.trim().length > 0;
+  const [makerShown, setMakerShown] = useState(PAGE_SIZE);
+  useEffect(() => setMakerShown(PAGE_SIZE), [filtered]);
+  const visibleMakers = makers.slice(0, makerShown);
   const page = Math.max(1, Number(search.page) || 1);
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const shown = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -220,11 +223,25 @@ function ModelsPage() {
         </div>
       ) : (
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {makers.map((item) => (
+          {visibleMakers.map((item) => (
             <ManufacturerCard key={item.slug} item={item} hasSeries={openedSeries.has(item.slug)} />
           ))}
         </ul>
       )}
+      {!searching && makers.length > makerShown ? (
+        <div className="mt-6">
+          <p className="text-sm text-muted" role="status">
+            Показано {Math.min(makerShown, makers.length)} из {makers.length} производителей
+          </p>
+          <button
+            type="button"
+            className="mt-3 flex h-12 w-full items-center justify-center rounded-sm bg-accent px-6 text-base font-semibold text-on-accent hover:bg-accent-hover sm:w-auto sm:min-w-72"
+            onClick={() => setMakerShown((value) => value + PAGE_SIZE)}
+          >
+            Ещё
+          </button>
+        </div>
+      ) : null}
 
       {filtered.length === 0 && (
         <p className="mt-6 rounded-sm border border-line bg-chip p-4 text-sm text-muted">
