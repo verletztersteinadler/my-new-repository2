@@ -1,8 +1,8 @@
 # Поиск: транслитерация + примеры с Теплофором — 30.11.2026
 
 - `src/data/model-catalog.ts`: новый `foldSearch()` — нормализация + транслитерация кириллицы в латиницу; `searchManufacturers` и `searchModels` матчат обе стороны через него. Теперь «теплофор» находит TEPLOFOR, «kompas» — КОМПАС, «Риелло» — Riello, «лаварт» — модели LAVART (раньше кириллица против латиницы не находила ничего).
-- `home-page.tsx`: фильтр по `q` переведён на `foldSearch`; под поиском по производителю — примеры-чипы «Теплофор · КОМПАС · Bosch» (клик = подстановка запроса); placeholder «Название — например, Теплофор, КОМПАС или Bosch».
-- `header-search.tsx`: в режиме «Производитель» placeholder «Введите название производителя — например, Теплофор, КОМПАС или Bosch».
+- `home-page.tsx`: фильтр по `q` переведён на `foldSearch`; под поиском по производителю — примеры-чипы «Теплофор · Bosch» (клик = подстановка запроса; КОМПАС убран из примеров — карточка без внешней ссылки); placeholder «Название — например, Теплофор или Bosch».
+- `header-search.tsx`: в режиме «Производитель» placeholder «Введите название производителя — например, Теплофор или Bosch» (КОМПАС убран).
 - `routes/modeli/index.tsx`: поиск моделей в /modeli/ — через `foldSearch`.
 - Проверено: `catalog-check: ok`; `build-static-export-data` — brands=554, modelRows=6260, searchIndex=6013; searchManufacturers("теплофор"/"teplofor") → TEPLOFOR, searchModels("теплофор") → модели TEPLOFOR Lex V2-D.
 

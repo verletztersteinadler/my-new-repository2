@@ -109,13 +109,13 @@ export function HomePage() {
           <input
               value={search.q ?? ""}
               onChange={(event) => patch({ q: event.target.value })}
-              placeholder="Название — например, Теплофор, КОМПАС или Bosch"
+              placeholder="Название — например, Теплофор или Bosch"
               aria-label="Поиск по производителю"
               className="h-12 w-full rounded-sm border border-line bg-surface px-5 text-sm"
             />
           <div className="flex flex-wrap items-center gap-2" aria-label="Примеры запросов">
             <span className="text-xs text-muted">Например:</span>
-            {["Теплофор", "КОМПАС", "Bosch"].map((example) => (
+            {["Теплофор", "Bosch"].map((example) => (
               <button
                 key={example}
                 type="button"
