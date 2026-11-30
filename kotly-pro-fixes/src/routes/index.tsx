@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "canonical", href: `${SITE_ORIGIN}/` }],
     meta: [
-      { title: "KOTLY.SU — справочник промышленных котлов" },
+      { title: "Котлы.pro — справочник промышленных котлов, горелок и воздухонагревателей" },
       {
         name: "description",
         content: "Независимый справочник открытых серий. Не сайт производителя и не предложение о продаже.",

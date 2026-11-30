@@ -1,3 +1,14 @@
+# Запуск: статический пререндер + готовые блокировки ботов + LAUNCH.md — 30.11.2026
+
+- Новый скрипт `scripts/build-static-site.mjs`: пререндеривает все маршруты в статический пакет (`dist-static/`, как R26c) через прод-превью на loopback — копирует `.vercel/output/static` (ассеты + public), затем рендерит 7403 URL: главная, `/manufacturers/<slug>/` + плоский канонический `/<slug>/`, все `/modeli/<hash>/` (6260), `/modeli/marki/<brand>/`, `/strany/<cc>/`, сервисные страницы. Выход с кодом 1 при любой ошибке. Запуск: `npm run build` → `vite preview --host 127.0.0.1 --port 8081` → `KOTLY_APP_ROOT=$PWD KOTLY_BASE=http://127.0.0.1:8081 node --experimental-strip-types scripts/build-static-site.mjs`.
+- Готовые блокировки ботов (запрос «добавь готовые блокировки», Pulscen-style): новый `deploy/reg-ru/bot-check.html` (JS-челлендж: ставит cookie `kotly_chk` на 24 ч и перезагружает); `.htaccess` — 403 для известных ботов по UA, 503+челлендж для остальных без cookie (поисковые боты в allowlist, статические файлы и `/api/v1/leads` освобождены); `deploy/nginx-kotly-pro.conf` — те же правила через `map` (`$kotly_bad_bot`, `$kotly_se_bot`, `$kotly_challenge`) + `error_page 503`. Секция в `deploy/reg-ru/INSTALL.md`.
+- `public/404.html` — своя страница 404 для статического пакета (ссылки на главную/каталоги).
+- `LAUNCH.md` — runbook запуска: общая сборка (unzip базы + оверлей, npm install, catalog-check, build-static-export-data), вариант A — статический пакет на REG.RU (build → preview → build-static-site → site.zip = dist-static + deploy/reg-ru/* → INSTALL.md), вариант B — Vercel SSR (`npm run build`, vercel.json), локальный dev.
+- Брендинг для запуска: `<title>` в `__root.tsx`/`index.tsx` и футер главной — «Котлы.pro» вместо KOTLY.SU.
+- Проверено в песочнице: `vite build` → `.vercel/output`; `vite preview` 200; пререндер **7403/7403, failed=0**, пакет 187 МБ (6256 страниц моделей); статика поднята локально — главная/бренд/model 200, ассеты 200, hydration и client-side переходы работают, pageerror нет; `catalog-check: ok`; экспорт-данные без изменений (brands=554, modelRows=6260, searchIndex=6013).
+
+---
+
 # Кликабельность (мобильная версия) + destinations: лого → главная, CTA → форма — 30.11.2026
 
 - `src/routes/__root.tsx`: баг SSR — в `<noscript>` `style="..."` строкой; React 19 ронял SSR (HTTP 500 на всех страницах в dev). Теперь `style={{...}}` объектом. Добавлен `ClickGuard`: после каждого `onResolved` роутера сбрасывает `body/documentElement.style.pointerEvents` — страховка от залипания `pointer-events: none` (react-remove-scroll) после client-side навигации с открытым диалогом.

@@ -211,7 +211,7 @@ export function HomePage() {
 
         <footer className="mx-auto mt-12 max-w-6xl px-4 py-8 text-xs leading-relaxed text-muted">
           <p>
-            KOTLY.SU — независимый справочник. Названия производителей приведены для идентификации оборудования. Сведения о владельце и обработке данных — в правовом разделе.
+            Котлы.pro — независимый справочник. Названия производителей приведены для идентификации оборудования. Сведения о владельце и обработке данных — в правовом разделе.
           </p>
           <p className="mt-3 flex flex-wrap gap-4">
             <Link to="/politika" className="underline">
