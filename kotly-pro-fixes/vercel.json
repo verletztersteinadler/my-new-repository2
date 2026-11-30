@@ -16,6 +16,11 @@
       "source": "/manufacturers/:slug",
       "destination": "/manufacturers/:slug/",
       "permanent": true
+    },
+    {
+      "source": "/eco-par",
+      "destination": "/manufacturers/vecoster/",
+      "permanent": true
     }
   ]
 }

@@ -177,6 +177,7 @@ import { stemiCategories, stemiDocuments, stemiSeries } from "@/data/stemi";
 import { geyzerCategories, geyzerDocuments, geyzerSeries } from "@/data/geyzer";
 import { komkontCategories, komkontDocuments, komkontSeries } from "@/data/komkont";
 import { kommunCategories, kommunDocuments, kommunSeries } from "@/data/kommun";
+import { kompasCategories, kompasDocuments, kompasSeries } from "@/data/kompas";
 import { faciCategories, faciDocuments, faciSeries } from "@/data/faci";
 import { buranCategories, buranDocuments, buranSeries } from "@/data/buran";
 import { vulkanCategories, vulkanDocuments, vulkanSeries } from "@/data/vulkan";
@@ -229,6 +230,7 @@ import { pemCategories, pemDocuments, pemSeries } from "@/data/pem-energo";
 import { soyuzCategories, soyuzDocuments, soyuzSeries } from "@/data/geosoyuz";
 import { zkoCategories, zkoDocuments, zkoSeries } from "@/data/oaozko";
 import { fillBySlug } from "@/data/fill-rest";
+import { reestrNewBySlug } from "@/data/reestr-new";
 import { unigasCategories, unigasDocuments, unigasSeries } from "@/data/unigas";
 import { rileyCategories, rileyDocuments, rileySeries } from "@/data/riley";
 import { wansonCategories, wansonDocuments, wansonSeries } from "@/data/wanson";
@@ -565,6 +567,7 @@ function profileFor(slug: string) {
   if (slug === "geyzer") return pack("Гейзер", geyzerCategories, geyzerSeries, geyzerDocuments);
   if (slug === "komkont") return pack("KOMKONT", komkontCategories, komkontSeries, komkontDocuments);
   if (slug === "kommun") return pack("Вятские котлы", kommunCategories, kommunSeries, kommunDocuments);
+  if (slug === "kompas") return pack("КОМПАС", kompasCategories, kompasSeries, kompasDocuments);
   if (slug === "faci") return pack("FACI", faciCategories, faciSeries, faciDocuments);
   if (slug === "buran-boiler") return pack("Buran", buranCategories, buranSeries, buranDocuments);
   if (slug === "vulkan-rus") return pack("VULKAN", vulkanCategories, vulkanSeries, vulkanDocuments);
@@ -646,6 +649,8 @@ function profileFor(slug: string) {
   if (slug === "lb-white") return pack("L.B. White", lbwhiteCategories, lbwhiteSeries, lbwhiteDocuments);
   if (slug === "engineered-air") return pack("Engineered Air", engineeredAirCategories, engineeredAirSeries, engineeredAirDocuments);
   if (slug === "zzbo") return pack("ЗЗБО / TEPLO", zzboCategories, zzboSeries, zzboDocuments);
+  const generated = reestrNewBySlug.get(slug);
+  if (generated) return pack(generated.title, generated.categories, generated.series, generated.documents);
   const filled = fillBySlug(slug);
   if (filled) return pack(filled.title, filled.categories, filled.series, filled.documents);
   return emptyProfile(slug);
@@ -748,7 +753,7 @@ export function CatalogPage() {
 
   return (
     <div className="min-h-dvh bg-bg">
-      <header className="sticky top-0 z-30 bg-[#161616] text-white">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0c1520] text-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
           <Logo light />
           <nav className="ml-4 hidden items-center gap-5 text-sm text-white/75 lg:flex" aria-label="Навигация">
@@ -758,8 +763,8 @@ export function CatalogPage() {
             <Link to="/" hash="manufacturers" className="hover:text-white">Производители</Link>
             <Link to="/politika" className="hover:text-white">О каталоге</Link>
           </nav>
-          <Link to="/" hash="podbor" className="ml-auto inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover">
-            Подобрать модель
+          <Link to="/contact" className="ml-auto inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover">
+            Получить консультацию
           </Link>
         </div>
       </header>
@@ -903,7 +908,7 @@ export function CatalogPage() {
           </section>
         )}
         {shown < models.length ? (
-          <button type="button" className="mx-auto mt-4 flex h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold" onClick={() => setShown((value) => value + PAGE)}>
+          <button type="button" className="mx-auto mt-4 flex h-12 w-full max-w-md items-center justify-center rounded-full border border-line bg-surface px-6 text-sm font-semibold sm:w-auto sm:min-w-72" onClick={() => setShown((value) => value + PAGE)}>
             Показать ещё
           </button>
         ) : null}

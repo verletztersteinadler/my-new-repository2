@@ -1,15 +1,30 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { createRootRoute, HeadContent, Outlet, Scripts, useRouter } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { PickBar } from "@/components/pick-bar";
+import { SiteHeader } from "@/components/site-header";
 import appCss from "../styles.css?url";
+
+function ClickGuard() {
+  const router = useRouter();
+  useEffect(() => {
+    const clear = () => {
+      document.body.style.pointerEvents = "";
+      document.documentElement.style.pointerEvents = "";
+    };
+    clear();
+    return router.subscribe("onResolved", clear);
+  }, [router]);
+  return null;
+}
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "KOTLY.SU — справочник промышленных котлов" },
+      { title: "Котлы.pro — справочник промышленных котлов, горелок и воздухонагревателей" },
       { name: "description", content: "Независимый справочник открытых серий. Не сайт производителя и не предложение о продаже." },
       { name: "theme-color", content: "#161616" },
       { property: "og:title", content: "Котлы.pro — справочник промышленных котлов" },
@@ -38,7 +53,7 @@ export const Route = createRootRoute({
       </head>
       <body>
         <noscript>
-          <div style="padding:24px;font-family:sans-serif;line-height:1.6">
+          <div style={{ padding: "24px", fontFamily: "sans-serif", lineHeight: 1.6 }}>
             <strong>Для работы каталога включите JavaScript.</strong>
             <p>
               Каталог серий и фильтры загружаются скриптом. Без JavaScript
@@ -47,7 +62,9 @@ export const Route = createRootRoute({
           </div>
         </noscript>
         <PreviewHostBridge />
+        <ClickGuard />
         <AuthProvider>
+          <SiteHeader />
           <Outlet />
           <PickBar />
         </AuthProvider>

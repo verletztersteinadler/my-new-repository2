@@ -133,6 +133,8 @@ import { stemiSeries } from "@/data/stemi";
 import { geyzerSeries } from "@/data/geyzer";
 import { komkontSeries } from "@/data/komkont";
 import { kommunSeries } from "@/data/kommun";
+import { kompasSeries } from "@/data/kompas";
+import { reestrNewCatalogs, reestrNewSeries } from "@/data/reestr-new";
 import { faciSeries } from "@/data/faci";
 import { buranSeries } from "@/data/buran";
 import { vulkanSeries } from "@/data/vulkan";
@@ -433,6 +435,7 @@ export function findSeries(id: string | undefined) {
     seriesById(id, broxSeries) ??
     seriesById(id, geffenSeries) ??
     seriesById(id, huntelSeries) ??
+    seriesById(id, kompasSeries) ??
     seriesById(id, meteorSeries) ??
     seriesById(id, nobelSeries) ??
     seriesById(id, polykraftSeries) ??
@@ -441,6 +444,7 @@ export function findSeries(id: string | undefined) {
     seriesById(id, vetrosSeries) ??
     seriesById(id, webSeries) ??
     seriesById(id, zotaSeries) ??
+    seriesById(id, reestrNewSeries) ??
     fills.flatMap((item) => item.series).find((item) => item.id === id)
   );
 }
@@ -452,6 +456,8 @@ export const publishedCatalogs: { slug: string; title: string; series: Series[] 
   { slug: "brox", title: "BROX", series: broxSeries },
   { slug: "geffen", title: "GEFFEN", series: geffenSeries },
   { slug: "huntel", title: "HUNTEL", series: huntelSeries },
+  { slug: "kompas", title: "КОМПАС", series: kompasSeries },
+  ...reestrNewCatalogs,
   { slug: "meteor-thermo", title: "METEOR Thermo", series: meteorSeries },
   { slug: "nobel", title: "NOBEL", series: nobelSeries },
   { slug: "polykraft", title: "POLYKRAFT", series: polykraftSeries },

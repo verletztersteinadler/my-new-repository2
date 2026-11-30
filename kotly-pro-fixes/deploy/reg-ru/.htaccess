@@ -1,0 +1,59 @@
+Options -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+ErrorDocument 503 /bot-check.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Removed equipment landing and all its submenus.
+RewriteRule ^oborudovanie(?:/.*)?$ - [G,L]
+RewriteRule ^sitemap-oborudovanie\.xml$ - [G,L]
+# HTTPS is terminated by hosting proxy. Do not redirect here: REG.RU handles SSL.
+# Host/HTTPS canonicalization is configured in hosting control panel.
+# Protect server-side mail internals.
+RewriteRule ^api/v1/_server/ - [F,L]
+RewriteRule ^api/v1/leads/?$ api/v1/leads.php [END]
+# --- Bot protection (ready-made, Pulscen-style: UA blocklist + JS challenge) ---
+# Search-engine bots are allowlisted and are never blocked or challenged.
+# 1) Known bad agents -> 403.
+RewriteCond %{HTTP_USER_AGENT} (curl|wget|python-requests|python-urllib|scrapy|httpx|libwww-perl|java/|go-http-client|okhttp|node-fetch|axios|phantomjs|selenium|puppeteer|playwright|headlesschrome|headless|bot|crawler|spider|scraper|scraping) [NC]
+RewriteCond %{HTTP_USER_AGENT} !(googlebot|bingbot|yandex|duckduckbot|baiduspider|slurp|applebot|petalbot|vkbot|mail\.ru) [NC]
+RewriteRule ^ - [F,L]
+# 2) Everyone else without the verification cookie gets the JS challenge
+#    (503 + /bot-check.html, which sets kotly_chk and reloads). Real files are exempt.
+RewriteCond %{HTTP_COOKIE} !kotly_chk= [NC]
+RewriteCond %{HTTP_USER_AGENT} !(googlebot|bingbot|yandex|duckduckbot|baiduspider|slurp|applebot|petalbot|vkbot|mail\.ru) [NC]
+RewriteCond %{REQUEST_URI} !^/bot-check\.html$
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ - [R=503,L]
+# Legacy manufacturer paths.
+RewriteRule ^manufacturers/([^/]+)/?$ /$1/ [R=301,L,NE]
+RewriteRule ^eco-par/?$ /vecoster/ [R=301,L,NE]
+# One canonical trailing slash for HTML directories.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+# Real files/directories still served normally.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+# Missing files fall through to Apache 404; do not recursively append /index.html.
+</IfModule>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Ensure constructor changes are not hidden by a cached HTML document.
+<IfModule mod_headers.c>
+<FilesMatch "^(index-termoomaslo-261126\.js|kotelnaya-(termoomaslo-261126|FXLLwPW)\.js|routes-DA77Ovnb\.js|_slug-DrB9PcXk\.js|nasosy-D8RrewKW\.js|index-CjzUKyt9\.js|series-names-DrlwzL0I\.js|pumps-o5hmK846\.js|countries-geo-v2\.css|estimate-ui\.(css|js)|model-reference-links\.js)$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+</IfModule>
+
+# Revalidate HTML; versioned scripts use fresh paths rather than old cached chunks.
+<IfModule mod_headers.c>
+<Files "index.html">
+Header set Cache-Control "no-cache, must-revalidate"
+</Files>
+</IfModule>

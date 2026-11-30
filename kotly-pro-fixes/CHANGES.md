@@ -1,3 +1,139 @@
+# R26c: /kalkulyatory + фильтр стран вместо регионов — 30.11.2026
+
+- Новый роут `src/routes/kalkulyatory.tsx` по эталону R26c (страница из Drive-папки kalkulyatory/): «Инженерные калькуляторы и подбор оборудования», карточки «Подбор котлов» → `/#podbor`, «Конструктор котельной» → `/kotelnaya`. Ссылка «Инженерный калькулятор» добавлена в навигацию хедера (десктоп + мобильное меню).
+- Главная: чипы регионов (Россия/СНГ/США/Европа…) убраны, вместо них селект «Страна производства» как в R26c — все страны из `countriesWithBrands()` (32) с счётчиками брендов; новый search-параметр `?country=` (валидируется в `routes/index.tsx`), фильтрация по `countryCodesOf`; `?region=` по-прежнему принимается.
+- `scripts/build-static-site.mjs`: в пререндер добавлен `/kalkulyatory/`.
+- Проверено e2e (mobile 390): селект — 33 опции («Все страны» + 32 страны), `?country=jp` → 3 карточки (Kawasaki, MIURA, TAKUMA), `/kalkulyatory` отдаёт страницу, мобильное меню содержит «Инженерный калькулятор → /kalkulyatory», pageerror нет. `catalog-check: ok`; tsc — без новых ошибок. Пакет пересобран (7404/7404, failed=0) и обновлён в ветке `vibe/static-pack-20261130`.
+
+---
+
+# Дизайн: возврат вида R26c (тёмный хедер, старый hero, accent #d3123b) — 30.11.2026
+
+Пользователь показал скриншотами: нужен старый дизайн живого сайта, а не新设计 из базы. Сверено с эталоном R26c из Drive (index.html + assets/styles + kotly-header css):
+
+- `src/styles.css` (новый оверлей): `--color-accent: #d3123b`, `--color-accent-hover: #a80f30` — как в R26c; остальные токены (#f4f1ee, #1c1917, …) совпали.
+- `site-header.tsx`: тёмный хедер `bg-[#0c1520] border-white/10` как в R26c — логотип, навигация (Готовое решение / О проекте / Модели / Страны / Каталог / Контакты), поиск справа на десктопе; на мобильном — гамбургер-меню (6 ссылок) + строка поиска второй строкой.
+- `header-search.tsx`: тёмная форма (rounded-xl, border-white/20, bg-white/10, focus #d3123b), красная submit «Найти →», тёмный дропдаун; режимы «Производитель/Модель» и foldSearch-поиск сохранены.
+- `home-page.tsx`: hero как в R26c — `/catalog/hero-boiler.jpg` grayscale, тёмные оверлеи, eyebrow «Промышленные котельные решения» с красной чертой, h1 «Котлы и котельные для промышленности и инфраструктуры» (Unbounded), подзаголовок, CTA «Подобрать решение» → `#podbor` (красная #d3123b) и «Инженерный расчёт» → `/kotelnaya`, 4 блока преимуществ с красными иконками. Placeholder поиска: «Найти производителя: название, серия или модель». Фильтры/чипы/карточки остались прежними (в R26c они такие же).
+- `logo.tsx`: Manrope 900 22px, «Котлы» белым, «.pro» #ee315d — как в R26c; клик → `/` со скроллом вверх.
+- `pick-bar.tsx`: как в R26c — на мобильном нижняя красная плашка «Обсудить задачу с инженером» (fixed bottom, full width), на десктопе плавающая пилюля справа внизу; диалог с формой, закрытие при смене роута сохранено.
+- `catalog-page.tsx`: хедер страницы бренда `#161616` → `#0c1520`.
+- Проверено: скриншоты desktop 1280 и mobile 390 совпадают с эталоном (тёмный хедер #0c1520, hero, красные акценты, нижняя плашка на мобильном); e2e — CTA → #podbor, пикбар открывает/закрывает диалог (Escape, body pointer-events восстанавливается), гамбургер открывает меню, лого → `/` scrollY=0, pageerror нет; `catalog-check: ok`; tsc — без новых ошибок. Статический пакет пересобран и обновлён в ветке `vibe/static-pack-20261130`.
+
+---
+
+# Запуск: статический пререндер + готовые блокировки ботов + LAUNCH.md — 30.11.2026
+
+- Новый скрипт `scripts/build-static-site.mjs`: пререндеривает все маршруты в статический пакет (`dist-static/`, как R26c) через прод-превью на loopback — копирует `.vercel/output/static` (ассеты + public), затем рендерит 7403 URL: главная, `/manufacturers/<slug>/` + плоский канонический `/<slug>/`, все `/modeli/<hash>/` (6260), `/modeli/marki/<brand>/`, `/strany/<cc>/`, сервисные страницы. Выход с кодом 1 при любой ошибке. Запуск: `npm run build` → `vite preview --host 127.0.0.1 --port 8081` → `KOTLY_APP_ROOT=$PWD KOTLY_BASE=http://127.0.0.1:8081 node --experimental-strip-types scripts/build-static-site.mjs`.
+- Готовые блокировки ботов (запрос «добавь готовые блокировки», Pulscen-style): новый `deploy/reg-ru/bot-check.html` (JS-челлендж: ставит cookie `kotly_chk` на 24 ч и перезагружает); `.htaccess` — 403 для известных ботов по UA, 503+челлендж для остальных без cookie (поисковые боты в allowlist, статические файлы и `/api/v1/leads` освобождены); `deploy/nginx-kotly-pro.conf` — те же правила через `map` (`$kotly_bad_bot`, `$kotly_se_bot`, `$kotly_challenge`) + `error_page 503`. Секция в `deploy/reg-ru/INSTALL.md`.
+- `public/404.html` — своя страница 404 для статического пакета (ссылки на главную/каталоги).
+- `LAUNCH.md` — runbook запуска: общая сборка (unzip базы + оверлей, npm install, catalog-check, build-static-export-data), вариант A — статический пакет на REG.RU (build → preview → build-static-site → site.zip = dist-static + deploy/reg-ru/* → INSTALL.md), вариант B — Vercel SSR (`npm run build`, vercel.json), локальный dev.
+- Брендинг для запуска: `<title>` в `__root.tsx`/`index.tsx` и футер главной — «Котлы.pro» вместо KOTLY.SU.
+- Проверено в песочнице: `vite build` → `.vercel/output`; `vite preview` 200; пререндер **7403/7403, failed=0**, пакет 187 МБ (6256 страниц моделей); статика поднята локально — главная/бренд/model 200, ассеты 200, hydration и client-side переходы работают, pageerror нет; `catalog-check: ok`; экспорт-данные без изменений (brands=554, modelRows=6260, searchIndex=6013).
+
+---
+
+# Кликабельность (мобильная версия) + destinations: лого → главная, CTA → форма — 30.11.2026
+
+- `src/routes/__root.tsx`: баг SSR — в `<noscript>` `style="..."` строкой; React 19 ронял SSR (HTTP 500 на всех страницах в dev). Теперь `style={{...}}` объектом. Добавлен `ClickGuard`: после каждого `onResolved` роутера сбрасывает `body/documentElement.style.pointerEvents` — страховка от залипания `pointer-events: none` (react-remove-scroll) после client-side навигации с открытым диалогом.
+- `src/components/pick-bar.tsx` (новый оверлей): диалог «Получить готовое решение» теперь закрывается при смене роута (`router.subscribe("onResolved")`); на мобильных кнопка перенесена с середины правого края (`top-1/2 right-0`, перекрывала контент) вниз справа (`max-sm:bottom-24`, горизонтальная пилюля).
+- `src/components/logo.tsx`: лого — `Link to="/" search={{}}` без `resetScroll={false}` — клик ведёт на главную и скроллит вверх.
+- CTA-кнопки → форма обратной связи (`/contact`): хедер мобильной версии — новая кнопка «Заявка» (`lg:hidden`, т.к. навигация скрыта); шапка страницы бренда — «Подобрать модель» (`/?hash=podbor`) заменена на «Получить консультацию» → `/contact`; на главной в hero добавлены CTA «Получить консультацию» → `/contact` и «Подобрать оборудование» → `#podbor` (там форма `#konsultaciya`).
+- Проверено e2e (Playwright chromium, 390x844, touch): на `/`, `/modeli/`, `/manufacturers/baltur` hit-тесты по центру — лого, поиск, табы, карточки, обе hero-CTA, «Заявка», пикбар — все `hit=true`, `body.pointer-events=auto`; тап по лого со `/modeli/` → `/` со `scrollY=0`; тап по CTA → `/contact` с формой; пикбар-диалог при открытом состоянии: `goBack()` → диалог закрывается сам, `pointer-events` восстанавливается, карточки снова кликабельны; Escape закрывает диалог. Dev-сервер: все страницы 200 (был 500).
+- Проверено: `catalog-check: ok`; `build-static-export-data` — brands=554, modelRows=6260, searchIndex=6013, countries=32; `tsc --noEmit` — новых ошибок в изменённых файлах нет (остальные 32 — предсуществующие в базе: trailing-slash `/modeli/` и data-файлы).
+
+---
+
+# Поиск: транслитерация + примеры с Теплофором — 30.11.2026
+
+- `src/data/model-catalog.ts`: новый `foldSearch()` — нормализация + транслитерация кириллицы в латиницу; `searchManufacturers` и `searchModels` матчат обе стороны через него. Теперь «теплофор» находит TEPLOFOR, «kompas» — КОМПАС, «Риелло» — Riello, «лаварт» — модели LAVART (раньше кириллица против латиницы не находила ничего).
+- `home-page.tsx`: фильтр по `q` переведён на `foldSearch`; под поиском по производителю — примеры-чипы «Теплофор · Bosch» (клик = подстановка запроса; КОМПАС убран из примеров — карточка без внешней ссылки); placeholder «Название — например, Теплофор или Bosch».
+- `header-search.tsx`: в режиме «Производитель» placeholder «Введите название производителя — например, Теплофор или Bosch» (КОМПАС убран).
+- `routes/modeli/index.tsx`: поиск моделей в /modeli/ — через `foldSearch`.
+- Проверено: `catalog-check: ok`; `build-static-export-data` — brands=554, modelRows=6260, searchIndex=6013; searchManufacturers("теплофор"/"teplofor") → TEPLOFOR, searchModels("теплофор") → модели TEPLOFOR Lex V2-D.
+
+---
+
+# Baltur — только горелки, полный ряд — 30.11.2026
+
+- Новый оверлей `src/data/baltur.ts`: карточка бренда целиком про горелки (`categoryId: "auto"` → вкладка «Горелки»; `line: "burner"` в `manufacturers.ts` уже был). Было 1 серия (TBML), стало **14 серий полного ряда**: BTG 17–600, BGN 500–5100, BTL 17–310, SPARKGAS 60–358, SPARK 178–391, TBG 80–11000 (включая промышленные TBG LX 4,9–7,5 МВт), TBL 160–2600, TBML 100–5200 (sizes: TBML 20/35 P/60 P), COMIST 80–3878, MINICOMIST 39–103, GI 350–22000, GI MIST 1581–10500, TS 973–17500, PYR 3900–50200 кВт. Источник: baltur.com/intl/series-application/industrial-burners + дилерские каталоги; в `extra` каждой серии пометка о сверке 30.11.2026.
+- `manufacturers.ts`: примечание у Baltur — «только горелки полного ряда … котлов под маркой Baltur нет (котлы группы — Wiesberg)». Фильтры home-page/model-catalog проверены: при `line: "burner"` бренд не попадает во вкладку «Котлы».
+- Проверено: `catalog-check: ok`; `build-static-export-data` — brands=554, modelRows 6246→6260, searchIndex 5999→6013; у baltur 14 серий / 16 model rows, категория моделей — «Автоматика» (как у всех горелочных брендов).
+
+---
+
+# Линейки (типоразмеры) в карточках реестра — 30.11.2026
+
+- `src/data/reestr-new.ts` перегенерирован: в сериях новых 222 производителей заполнены `sizes` — явные ряды мощностей/паропроизводительности из колонки M реестра (`12/24/30 кВт`, `26/35/49/60 кВт`, `0,4/0,47/0,63 МВт`, т/ч-ряды → кг/ч, модельные индексы в имени серии вроде `КСГ-16P` при явной единице в M, общебрендовые линейки вида «типоразмеры 8/10/12/16/20»). Итог: **929 серий, из них 68 с типоразмерами, всего 209 sizes** (29 брендов). Дополнительно по каждой серии распарсены диапазоны `powerMinKw/powerMaxKw/steamMinKgH/steamMaxKgH` из её клаузы M (МВт→кВт ×1000, т/ч→кг/ч ×1000), температура/давление — из K+M; серии без явных рядов — с `sizes: []` + `sizesNote` = исходный текст M.
+- `manufacturers.ts`: блок реестра перезаписан, 222 записи.
+- Проверено: `catalog-check: ok`, статика пересобрана — brands=554, **modelRows 6105 → 6246, searchIndex 5858 → 5999**, стран 32 (`tsc` в песочнице недоступен — нет пакета typescript; проверка — catalog-check + прогон build-static-export-data). Подробнее: `REESTR-2026-11-OTCHET.md`.
+
+---
+
+# Доппарсинг единого реестра (жёлтые позиции, нет на сайте) — 222 новых производителя — 30.11.2026
+
+- Источник: `KOTLY_PRO_EDINY_REESTR_26-11-2026.xlsx` (лист «Единый реестр», жёлтая заливка FFF2A6 = 231 строка; 9 дублей уже на сайте).
+- Новое: `src/data/reestr-new.ts` (222 entry: категории, серии, диапазоны, топливо, примечания, источники); +222 записи в `manufacturers.ts`; `...reestrNewCatalogs` в `publishedCatalogs`; `reestrNewSeries` в `findSeries`; fallback `reestrNewBySlug` в `profileFor` (catalog-page.tsx); оверлей `scripts/catalog-check.mjs` валидирует и их.
+- Было 332 → стало **554 карточки производителя**, modelRows 5176 → 6105, searchIndex 4935 → 5858, стран 23 → 32. Подробнее: `REESTR-2026-11-OTCHET.md`.
+- Проверено: `catalog-check: ok`, статика пересобрана.
+
+---
+
+# Логотип в хедере — дисплейным шрифтом как заголовки — 30.11.2026
+
+- Добавлен `src/components/logo.tsx` в оверлее: логотип «Котлы.pro» явно на `font-display` (Unbounded, extrabold, `text-xl`) — тем же шрифтом, что и большие заголовки h1. Раньше компонент брался из базовой сборки, а на живом сайте R26c хедер рисует отдельный CSS с обычным шрифтом — после деплоя этой ветки логотип станет как h1.
+- Проверено: `catalog-check: ok`, статика пересобрана (brands=332, modelRows=5176, searchIndex=4935).
+
+---
+
+# Баг: узкая кнопка «Ещё» под порционной выдачей карточек — 30.11.2026
+
+- `src/components/home-page.tsx` и `src/routes/modeli/index.tsx`: сетка производителей теперь как на живом сайте — порциями по 30 («Показано N из M»), но кнопка «Ещё» широкая: `h-12 w-full` на мобильном, `sm:w-auto sm:min-w-72` на десктопе (раньше на живом сайте — маленькая красная кнопка, в неё не попасть с телефона). Счётчик сбрасывается при смене фильтров.
+- `src/components/catalog-page.tsx`: кнопка «Показать ещё» в списке моделей бренда расширена так же (`h-12`, `w-full max-w-md` → `sm:w-auto sm:min-w-72`).
+- Проверено: `catalog-check: ok`, статика пересобрана (brands=332, modelRows=5176, searchIndex=4935).
+
+---
+
+# Ещё два бага UI — 30.11.2026
+
+- `src/routes/modeli/index.tsx`: `country` в search-параметрах обрезался до 4 символов, поэтому ссылка «Страна уточняется» (`/modeli/?country=unknown`) со страницы `/strany/` вела на пустую выдачу — лимит поднят до 12 (сейчас таких моделей 2, производитель 1).
+- `src/components/home-page.tsx`: добавлена вкладка «Котлы» (`line=boiler`) — раньше переход из шапки страницы бренда на `/?line=boiler` применял фильтр, но ни одна вкладка не была активна; `boiler` исключён из `typeFilterIds`, чтобы не пересекаться с фильтром по типам серий (вкладка «Котлы» = 277 из 332 производителей).
+- Проверено: `catalog-check: ok`, статика пересобрана (brands=332, modelRows=5176, searchIndex=4935).
+
+---
+
+# Баг: на странице каталога `/modeli/` вкладки фильтрации показывали карточки отдельных моделей вместо карточек производителей — 30.11.2026
+
+- `src/routes/modeli/index.tsx`: фильтр по категории вынесен из select во вкладки (стили и поведение как на стартовой странице); без поискового запроса сетка — карточки производителей (`ManufacturerCard`, `hasSeries` из `publishedCatalogs`), как на главной; при `?q=` — прежняя выдача карточек моделей с пагинацией; счётчик «Найдено моделей: N · производителей: M»; подписи вкладок «Водогрейные»/«Воздухонагреватели» вместо сырых id `water`/`air`.
+- Проверено: `catalog-check: ok`, статика пересобрана (brands=332, modelRows=5176, searchIndex=4935).
+
+---
+
+# Доппарсинг: производитель КОМПАС (без внешней ссылки) — 30.11.2026
+
+- Новый производитель **КОМПАС** (ООО «КОМПАС», Таганрог / Ростов-на-Дону), slug `kompas`, `site: ""` — каталог размещён полностью, ссылка на сайт производителя не публикуется.
+- `src/data/kompas.ts`: 6 серий, 50 типоразмеров — RGT 40–800 кВт, RGT-НР 40–800 кВт, КСГ 40–100 кВт, КСГВ/АКГВ, КСГНР/АОГВНР 25–100 кВт, НР 10–35 кВт.
+- Регистрация: `manufacturers.ts`, `series-index.ts`, `catalog-page.tsx` → страница `/manufacturers/kompas/`, модели в `/modeli/` и поиске.
+- Отчёт: `KOMPAS-P1-OTCHET.md`. Проверено: `catalog-check: ok`, генератор статики пересобран.
+
+---
+
+# Порт финальной сборки R26c в исходники — 30.11.2026
+
+См. `R26C-PORT.md` (карта «фича сборки → файл»). Кратко:
+
+1. **Модели**: `src/data/model-catalog.ts` (строки моделей из реестра + серий, хеш-id, страны, поисковый индекс) и роуты `/modeli/`, `/modeli/$id`, `/modeli/marki/$brand`.
+2. **Поиск в шапке** (два режима «Производитель»/«Модель», как в R26/R26b): `src/components/header-search.tsx` + `site-header.tsx` в `__root.tsx`; локальная шапка убрана из `home-page.tsx`.
+3. **Страны**: `/strany/`, `/strany/$cc` из кодов стран производителей.
+4. **Служебные страницы**: `/contact/`, `/o-proekte/`, `/manufacturers-catalog/`, `/kotelnaya/`.
+5. **Правовые тексты**: реальные `/politika/` (24.11.2026) и `/soglasie/`; `CONSENT_VERSION` → `kotly-consent-2026-11-24`.
+6. **SEO-статика**: `public/robots.txt` + `scripts/build-static-export-data.mjs` (category-index.json, catalog-data.json, model-search-index.json, brand-nav.json, 4 sitemap).
+7. **Деплой REG.RU**: `deploy/reg-ru/` (.htaccess, api/v1/leads.php + _server, install/setup-mail/smtp-diagnose, INSTALL.md); nginx и vercel.json дополнены legacy-редиректами.
+
+Проверено на оверлее: `node scripts/build-static-export-data.mjs` → brands=331, modelRows=5126, searchIndex=4885, countries=23; `catalog-check: ok`.
+
+---
+
 # Воздухонагреватели: 7 новых производителей — 28.11.2026 (замечание)
 
 Замечание: по воздухонагревателям не было ни одной новой карточки.

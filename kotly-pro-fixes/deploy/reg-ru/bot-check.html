@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Проверка безопасности — kotly.pro</title>
+<style>
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #161616; color: #f4f1ee; font-family: system-ui, sans-serif; }
+  main { text-align: center; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #a39a90; font-size: 14px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #7a1f33; display: inline-block; margin-right: 8px; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.2; } }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="dot"></span>Проверка безопасности</h1>
+  <p>Один момент — проверяем ваш браузер. Страница откроется автоматически.</p>
+</main>
+<script>
+(function () {
+  function pass() {
+    try {
+      var ua = navigator.userAgent || "";
+      var seed = (Date.now() ^ ua.length ^ (navigator.hardwareConcurrency || 0) ^ (window.screen ? screen.width : 0)) >>> 0;
+      document.cookie = "kotly_chk=" + seed.toString(36) + "; path=/; max-age=86400; SameSite=Lax";
+    } catch (e) { /* cookie unavailable — reload anyway */ }
+    location.reload();
+  }
+  // Real browsers execute JS immediately; give a tiny beat so the message is visible.
+  setTimeout(pass, 350);
+})();
+</script>
+</body>
+</html>
