@@ -28,7 +28,7 @@
 
 - Было: manufacturers=332, brands=332, modelRows=5176, searchIndex=4935, countries=23.
 - Стало: **manufacturers=554, brands=554, modelRows=6246, searchIndex=5999, countries=32** (+929 серий из реестра; после фазы 2 с линейками modelRows 6105→6246, searchIndex 5858→5999).
-- `catalog-check: ok`; `tsc --noEmit` чист; статика пересобрана (sitemap.xml, sitemap-modeli.xml, sitemap-marki.xml, sitemap-strany.xml, modeli/*.json).
+- `catalog-check: ok`; статика пересобрана (`tsc` в песочнице недоступен — нет пакета typescript) (sitemap.xml, sitemap-modeli.xml, sitemap-marki.xml, sitemap-strany.xml, modeli/*.json).
 
 ## Примечание по цели «800»
 
