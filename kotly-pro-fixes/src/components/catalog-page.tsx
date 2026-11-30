@@ -763,8 +763,8 @@ export function CatalogPage() {
             <Link to="/" hash="manufacturers" className="hover:text-white">Производители</Link>
             <Link to="/politika" className="hover:text-white">О каталоге</Link>
           </nav>
-          <Link to="/" hash="podbor" className="ml-auto inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover">
-            Подобрать модель
+          <Link to="/contact" className="ml-auto inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover">
+            Получить консультацию
           </Link>
         </div>
       </header>

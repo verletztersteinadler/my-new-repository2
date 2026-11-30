@@ -18,6 +18,12 @@ export function SiteHeader() {
           <Link to="/o-proekte" className="hover:text-ink">О проекте</Link>
           <Link to="/contact" className="hover:text-ink">Контакты</Link>
         </nav>
+        <Link
+          to="/contact"
+          className="ml-auto inline-flex h-9 items-center rounded-full bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover lg:hidden"
+        >
+          Заявка
+        </Link>
       </div>
       <div className="border-t border-line px-4 py-2 sm:hidden">
         <HeaderSearch />

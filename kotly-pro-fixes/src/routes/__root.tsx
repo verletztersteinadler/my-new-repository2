@@ -1,9 +1,23 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { createRootRoute, HeadContent, Outlet, Scripts, useRouter } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { PickBar } from "@/components/pick-bar";
 import { SiteHeader } from "@/components/site-header";
 import appCss from "../styles.css?url";
+
+function ClickGuard() {
+  const router = useRouter();
+  useEffect(() => {
+    const clear = () => {
+      document.body.style.pointerEvents = "";
+      document.documentElement.style.pointerEvents = "";
+    };
+    clear();
+    return router.subscribe("onResolved", clear);
+  }, [router]);
+  return null;
+}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -39,7 +53,7 @@ export const Route = createRootRoute({
       </head>
       <body>
         <noscript>
-          <div style="padding:24px;font-family:sans-serif;line-height:1.6">
+          <div style={{ padding: "24px", fontFamily: "sans-serif", lineHeight: 1.6 }}>
             <strong>Для работы каталога включите JavaScript.</strong>
             <p>
               Каталог серий и фильтры загружаются скриптом. Без JavaScript
@@ -48,6 +62,7 @@ export const Route = createRootRoute({
           </div>
         </noscript>
         <PreviewHostBridge />
+        <ClickGuard />
         <AuthProvider>
           <SiteHeader />
           <Outlet />

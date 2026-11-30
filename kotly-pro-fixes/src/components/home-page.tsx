@@ -95,6 +95,21 @@ export function HomePage() {
                   <span className="block text-white">Промышленные</span>
                   <span className="mt-1 block text-[#f0c4cc]">котлы</span>
                 </h1>
+                <div className="relative z-10 mt-5 flex flex-wrap gap-3">
+                  <Link
+                    to="/contact"
+                    className="inline-flex h-12 items-center rounded-full bg-accent px-6 text-sm font-bold text-on-accent hover:bg-accent-hover"
+                  >
+                    Получить консультацию
+                  </Link>
+                  <Link
+                    to="/"
+                    hash="podbor"
+                    className="inline-flex h-12 items-center rounded-full border border-white/50 px-6 text-sm font-bold text-white hover:bg-white/10"
+                  >
+                    Подобрать оборудование
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

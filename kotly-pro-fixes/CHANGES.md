@@ -1,3 +1,14 @@
+# Кликабельность (мобильная версия) + destinations: лого → главная, CTA → форма — 30.11.2026
+
+- `src/routes/__root.tsx`: баг SSR — в `<noscript>` `style="..."` строкой; React 19 ронял SSR (HTTP 500 на всех страницах в dev). Теперь `style={{...}}` объектом. Добавлен `ClickGuard`: после каждого `onResolved` роутера сбрасывает `body/documentElement.style.pointerEvents` — страховка от залипания `pointer-events: none` (react-remove-scroll) после client-side навигации с открытым диалогом.
+- `src/components/pick-bar.tsx` (новый оверлей): диалог «Получить готовое решение» теперь закрывается при смене роута (`router.subscribe("onResolved")`); на мобильных кнопка перенесена с середины правого края (`top-1/2 right-0`, перекрывала контент) вниз справа (`max-sm:bottom-24`, горизонтальная пилюля).
+- `src/components/logo.tsx`: лого — `Link to="/" search={{}}` без `resetScroll={false}` — клик ведёт на главную и скроллит вверх.
+- CTA-кнопки → форма обратной связи (`/contact`): хедер мобильной версии — новая кнопка «Заявка» (`lg:hidden`, т.к. навигация скрыта); шапка страницы бренда — «Подобрать модель» (`/?hash=podbor`) заменена на «Получить консультацию» → `/contact`; на главной в hero добавлены CTA «Получить консультацию» → `/contact` и «Подобрать оборудование» → `#podbor` (там форма `#konsultaciya`).
+- Проверено e2e (Playwright chromium, 390x844, touch): на `/`, `/modeli/`, `/manufacturers/baltur` hit-тесты по центру — лого, поиск, табы, карточки, обе hero-CTA, «Заявка», пикбар — все `hit=true`, `body.pointer-events=auto`; тап по лого со `/modeli/` → `/` со `scrollY=0`; тап по CTA → `/contact` с формой; пикбар-диалог при открытом состоянии: `goBack()` → диалог закрывается сам, `pointer-events` восстанавливается, карточки снова кликабельны; Escape закрывает диалог. Dev-сервер: все страницы 200 (был 500).
+- Проверено: `catalog-check: ok`; `build-static-export-data` — brands=554, modelRows=6260, searchIndex=6013, countries=32; `tsc --noEmit` — новых ошибок в изменённых файлах нет (остальные 32 — предсуществующие в базе: trailing-slash `/modeli/` и data-файлы).
+
+---
+
 # Поиск: транслитерация + примеры с Теплофором — 30.11.2026
 
 - `src/data/model-catalog.ts`: новый `foldSearch()` — нормализация + транслитерация кириллицы в латиницу; `searchManufacturers` и `searchModels` матчат обе стороны через него. Теперь «теплофор» находит TEPLOFOR, «kompas» — КОМПАС, «Риелло» — Riello, «лаварт» — модели LAVART (раньше кириллица против латиницы не находила ничего).
