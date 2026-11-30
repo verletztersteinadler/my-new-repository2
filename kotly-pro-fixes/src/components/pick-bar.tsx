@@ -13,12 +13,10 @@ export function PickBar() {
     <>
       <button
         type="button"
-        className="fixed top-1/2 right-0 z-40 -translate-y-1/2 rounded-l-2xl bg-accent px-3 py-5 text-sm font-extrabold tracking-[0.12em] text-on-accent uppercase shadow-lg hover:bg-accent-hover max-sm:top-auto max-sm:bottom-24 max-sm:translate-y-0 max-sm:rounded-full max-sm:px-4 max-sm:py-3 max-sm:normal-case max-sm:tracking-normal"
+        className="fixed inset-x-0 bottom-0 z-40 flex min-h-16 w-full items-center justify-center border-t border-white/20 bg-accent px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-base font-extrabold text-on-accent shadow-[0_-8px_24px_rgba(0,0,0,.16)] hover:bg-accent-hover sm:inset-x-auto sm:right-4 sm:bottom-4 sm:min-h-12 sm:w-auto sm:rounded-2xl sm:border-0 sm:px-6 sm:py-3 sm:shadow-lg"
         onClick={() => setOpen(true)}
       >
-        <span className="block [writing-mode:vertical-rl] rotate-180 max-sm:[writing-mode:horizontal-tb] max-sm:rotate-0">
-          Получить готовое решение
-        </span>
+        Обсудить задачу с инженером
       </button>
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>

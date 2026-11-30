@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, getRouteApi, useNavigate } from "@tanstack/react-router";
+import { ArrowRight, Calculator, Clock3, Headset, Settings2, ShieldCheck } from "lucide-react";
 import { ManufacturerCard } from "@/components/manufacturer-card";
 import { SolutionBuilder } from "@/components/solution-builder";
 import { manufacturers, regions, lines, type RegionId } from "@/data/manufacturers";
@@ -85,37 +86,66 @@ export function HomePage() {
   return (
     <div className="min-h-dvh">
       <main>
-        <section className="mx-auto max-w-6xl px-4 pt-8 sm:pt-12">
-          <div className="relative min-h-[22rem] overflow-hidden rounded-[2rem] sm:min-h-[26rem]">
-            <img src="/catalog/hero-boiler.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[28%_center]" />
-            <div className="relative flex min-h-[22rem] items-end sm:min-h-[26rem]">
-              <div className="glass-plaque z-10 w-full rounded-none! rounded-b-[2rem]! px-5 py-5 sm:px-8 sm:py-7">
-                <p className="relative z-10 text-xs font-semibold uppercase tracking-[0.14em] text-white/80">Независимый справочник</p>
-                <h1 className="relative z-10 mt-3 font-display text-4xl leading-[0.88] font-extrabold tracking-[-0.04em] sm:text-6xl">
-                  <span className="block text-white">Промышленные</span>
-                  <span className="mt-1 block text-[#f0c4cc]">котлы</span>
-                </h1>
-                <div className="relative z-10 mt-5 flex flex-wrap gap-3">
-                  <Link
-                    to="/contact"
-                    className="inline-flex h-12 items-center rounded-full bg-accent px-6 text-sm font-bold text-on-accent hover:bg-accent-hover"
-                  >
-                    Получить консультацию
-                  </Link>
-                  <Link
-                    to="/"
-                    hash="podbor"
-                    className="inline-flex h-12 items-center rounded-full border border-white/50 px-6 text-sm font-bold text-white hover:bg-white/10"
-                  >
-                    Подобрать оборудование
-                  </Link>
-                </div>
+        <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#0b1520] text-white">
+          <img
+            src="/catalog/hero-boiler.jpg"
+            alt="Промышленный котёл с трубопроводами и арматурой"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-[58%_center] grayscale contrast-[1.08] lg:object-[center_45%]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[#0b1520]/55 lg:bg-[linear-gradient(90deg,#0b1520_0%,rgba(11,21,32,.96)_30%,rgba(11,21,32,.75)_49%,rgba(11,21,32,.16)_78%,rgba(11,21,32,.1)_100%)]"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#0b1520] to-transparent" />
+          <div className="relative mx-auto flex min-h-[40rem] max-w-[1536px] flex-col justify-between px-4 pt-16 pb-10 sm:min-h-[44rem] sm:px-8 lg:min-h-[min(52rem,calc(100svh-5rem))] lg:px-10 lg:pt-20 lg:pb-12 xl:px-16">
+            <div className="max-w-[48rem]">
+              <p className="flex items-center gap-3 text-[0.7rem] font-bold tracking-[0.13em] text-white/90 uppercase sm:text-xs lg:text-sm">
+                <span aria-hidden="true" className="h-1 w-9 shrink-0 rounded-full bg-[#d3123b] sm:w-12" />
+                Промышленные котельные решения
+              </p>
+              <h1
+                id="hero-title"
+                className="mt-7 max-w-3xl font-display text-[clamp(2rem,5vw,3.25rem)] leading-[1.12] font-extrabold tracking-[-0.045em] text-balance sm:mt-9 lg:text-[clamp(2.65rem,3.7vw,4.25rem)]"
+              >
+                Котлы и котельные для промышленности и инфраструктуры
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg lg:mt-8 lg:text-xl">
+                Подбор оборудования, инженерные расчёты и технические решения под вашу задачу.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap">
+                <Link
+                  to="/"
+                  hash="podbor"
+                  className="inline-flex min-h-13 items-center justify-center gap-3 rounded-2xl bg-[#d3123b] px-6 py-3 text-center text-base font-extrabold text-white shadow-lg shadow-black/25 transition-colors hover:bg-[#a80f30]"
+                >
+                  Подобрать решение <ArrowRight className="size-5" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/kotelnaya"
+                  className="inline-flex min-h-13 items-center justify-center gap-3 rounded-2xl border-2 border-white/85 bg-[#0b1520]/35 px-6 py-3 text-center text-base font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+                >
+                  <Calculator className="size-5" aria-hidden="true" /> Инженерный расчёт
+                </Link>
               </div>
             </div>
+            <div className="mt-16 grid grid-cols-2 gap-x-5 gap-y-8 border-t border-white/15 pt-8 sm:grid-cols-4 lg:mt-20 lg:gap-0 lg:border-t-0 lg:pt-0">
+              {[
+                { icon: Settings2, label: "Инженерный подбор", first: true },
+                { icon: Clock3, label: "Быстрая реализация" },
+                { icon: ShieldCheck, label: "Надёжная эксплуатация" },
+                { icon: Headset, label: "Комплексная поддержка" },
+              ].map((f) => (
+                <div
+                  key={f.label}
+                  className={`min-w-0 lg:flex lg:items-center lg:gap-5 lg:px-8 ${f.first ? "lg:pl-0" : "lg:border-l lg:border-white/20"}`}
+                >
+                  <f.icon className="mb-3 size-8 shrink-0 text-[#d3123b] sm:size-10 lg:mb-0 lg:size-11" aria-hidden="true" />
+                  <p className="max-w-[12rem] text-sm leading-snug font-bold text-white sm:text-base lg:text-lg">{f.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <p className="mt-6 max-w-xl text-base text-muted">
-            Открытые серии можно отфильтровать и запросить консультацию, подбор оборудования или готовое инженерное решение. Это не покупка и не сайт производителя.
-          </p>
         </section>
 
         <SolutionBuilder />
@@ -124,7 +154,7 @@ export function HomePage() {
           <input
               value={search.q ?? ""}
               onChange={(event) => patch({ q: event.target.value })}
-              placeholder="Название — например, Теплофор или Bosch"
+              placeholder="Найти производителя: название, серия или модель"
               aria-label="Поиск по производителю"
               className="h-12 w-full rounded-sm border border-line bg-surface px-5 text-sm"
             />

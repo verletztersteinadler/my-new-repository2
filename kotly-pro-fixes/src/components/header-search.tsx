@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowRight, Search } from "lucide-react";
 import { searchManufacturers, searchModels } from "@/data/model-catalog";
 
 type Mode = "brand" | "model";
@@ -59,8 +60,16 @@ export function HeaderSearch() {
   }
 
   return (
-    <div ref={boxRef} className="relative w-full max-w-md">
-      <div className="flex h-10 items-center overflow-hidden rounded-sm border border-line bg-surface focus-within:border-accent">
+    <div ref={boxRef} className="relative w-full min-w-0">
+      <form
+        role="search"
+        className="relative flex h-11 min-w-0 items-center overflow-hidden rounded-xl border border-white/20 bg-white/10 text-white transition-colors focus-within:border-[#d3123b] focus-within:bg-white/15"
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
+      >
+        <Search className="ml-3 size-[18px] shrink-0 text-white/65" aria-hidden="true" />
         <input
           ref={inputRef}
           type="search"
@@ -77,18 +86,18 @@ export function HeaderSearch() {
               submit();
             }
           }}
-          placeholder={mode === "brand" ? "Введите название производителя — например, Теплофор или Bosch" : "Найти модель"}
+          placeholder={mode === "brand" ? "Найти производителя — например, Теплофор или Bosch" : "Найти модель"}
           aria-label={mode === "brand" ? "Поиск производителя" : "Поиск модели"}
           aria-expanded={open && suggestions.length > 0}
           autoComplete="off"
-          className="h-full min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/55 [&::-webkit-search-cancel-button]:hidden"
         />
         <div className="flex h-full shrink-0" role="group" aria-label="Режим поиска">
           <button
             type="button"
             aria-pressed={mode === "brand"}
             onClick={() => setMode("brand")}
-            className={mode === "brand" ? "h-full bg-accent px-3 text-xs font-semibold text-on-accent" : "h-full bg-chip px-3 text-xs text-ink"}
+            className={mode === "brand" ? "h-full bg-white/20 px-3 text-xs font-semibold text-white" : "h-full bg-white/5 px-3 text-xs text-white/75"}
           >
             Производитель
           </button>
@@ -96,15 +105,23 @@ export function HeaderSearch() {
             type="button"
             aria-pressed={mode === "model"}
             onClick={() => setMode("model")}
-            className={mode === "model" ? "h-full bg-accent px-3 text-xs font-semibold text-on-accent" : "h-full bg-chip px-3 text-xs text-ink"}
+            className={mode === "model" ? "h-full bg-white/20 px-3 text-xs font-semibold text-white" : "h-full bg-white/5 px-3 text-xs text-white/75"}
           >
             Модель
           </button>
         </div>
-      </div>
+        <button
+          type="submit"
+          aria-label="Найти"
+          className="flex h-full shrink-0 items-center gap-1 border-l border-white/15 bg-[#d3123b] px-3 font-semibold text-white transition-colors hover:bg-[#a80f30]"
+        >
+          <span className="hidden text-xs xl:inline">Найти</span>
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </button>
+      </form>
       {open && suggestions.length > 0 && (
         <ul
-          className="absolute left-0 right-0 top-full z-40 mt-1 max-h-80 overflow-y-auto rounded-sm border border-line bg-surface py-1 shadow-lg"
+          className="absolute left-0 right-0 top-full z-40 mt-1 max-h-80 overflow-y-auto rounded-xl border border-white/15 bg-[#0c1520] py-1 text-white shadow-lg"
           role="listbox"
           aria-label="Подсказки поиска"
         >
@@ -114,11 +131,11 @@ export function HeaderSearch() {
                 to={item.link.to}
                 params={item.link.params}
                 onClick={() => setOpen(false)}
-                className="block px-3 py-2 text-sm hover:bg-chip"
+                className="block px-3 py-2 text-sm hover:bg-white/10"
                 role="option"
               >
                 <span className="font-semibold">{item.title}</span>
-                {item.note && <span className="ml-2 text-xs text-muted">{item.note}</span>}
+                {item.note && <span className="ml-2 text-xs text-white/60">{item.note}</span>}
               </Link>
             </li>
           ))}
@@ -126,7 +143,7 @@ export function HeaderSearch() {
             <button
               type="button"
               onClick={submit}
-              className="block w-full px-3 py-2 text-left text-sm font-semibold text-accent hover:bg-chip"
+              className="block w-full px-3 py-2 text-left text-sm font-semibold text-[#ff9bb3] hover:bg-white/10"
             >
               {mode === "brand" ? "Все производители в каталоге" : "Все модели в каталоге"} →
             </button>

@@ -753,7 +753,7 @@ export function CatalogPage() {
 
   return (
     <div className="min-h-dvh bg-bg">
-      <header className="sticky top-0 z-30 bg-[#161616] text-white">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0c1520] text-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
           <Logo light />
           <nav className="ml-4 hidden items-center gap-5 text-sm text-white/75 lg:flex" aria-label="Навигация">
