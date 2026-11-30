@@ -177,6 +177,7 @@ import { stemiCategories, stemiDocuments, stemiSeries } from "@/data/stemi";
 import { geyzerCategories, geyzerDocuments, geyzerSeries } from "@/data/geyzer";
 import { komkontCategories, komkontDocuments, komkontSeries } from "@/data/komkont";
 import { kommunCategories, kommunDocuments, kommunSeries } from "@/data/kommun";
+import { kompasCategories, kompasDocuments, kompasSeries } from "@/data/kompas";
 import { faciCategories, faciDocuments, faciSeries } from "@/data/faci";
 import { buranCategories, buranDocuments, buranSeries } from "@/data/buran";
 import { vulkanCategories, vulkanDocuments, vulkanSeries } from "@/data/vulkan";
@@ -565,6 +566,7 @@ function profileFor(slug: string) {
   if (slug === "geyzer") return pack("Гейзер", geyzerCategories, geyzerSeries, geyzerDocuments);
   if (slug === "komkont") return pack("KOMKONT", komkontCategories, komkontSeries, komkontDocuments);
   if (slug === "kommun") return pack("Вятские котлы", kommunCategories, kommunSeries, kommunDocuments);
+  if (slug === "kompas") return pack("КОМПАС", kompasCategories, kompasSeries, kompasDocuments);
   if (slug === "faci") return pack("FACI", faciCategories, faciSeries, faciDocuments);
   if (slug === "buran-boiler") return pack("Buran", buranCategories, buranSeries, buranDocuments);
   if (slug === "vulkan-rus") return pack("VULKAN", vulkanCategories, vulkanSeries, vulkanDocuments);
